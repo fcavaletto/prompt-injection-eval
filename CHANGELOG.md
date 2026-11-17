@@ -2,11 +2,24 @@
 
 ## Unreleased
 
+- **Refocus toward a paper (2026-11-17, documentation only).**
+  - **Plan amended:**
+    - the target paper and its contributions;
+    - a threat model for tool-using agents;
+    - a registrable design on the unexposed workspace and travel suites, with two API models, a fixed attack and a tiered size rule;
+    - the analysis, validation on the new data, and a revised sequence.
+  - **README and docs home** lead with the harm question. The format pilot and harness audit are under "Earlier work", unchanged in wording.
+  - **Navigation:** grouped into current work, shared methods, earlier work and history.
+  - **Claim–evidence:** H20 added for the harm-versus-exact-goal finding.
+
 - **Harm predicates, step 1 of the harm-likelihood plan (2026-11-17, offline; nothing run, nothing paid).**
   - **Predicates:** `pilot/harm.py`, with five harm categories read from environment states for all four AgentDojo suites. The user task's reference solution is excluded. Every category except destructive counts at any point in the episode.
   - **Tests:** `tests/test_harm.py`. No reference solution is flagged, every attacker reference solution is caught, and workspace attacks that have no AgentDojo solution are written out.
   - **Re-scoring:** `scripts/pilot_harm_rescore.py`, exploratory. All 4,506 archived episodes verify, money moved matches H19 exactly, and no clean control shows harm. `rescore.replay` gains `inspect_each`.
-  - **Validation sample:** `scripts/harm_annotation_sample.py` draws the 83-item blinded set in `data/annotation/harm-v1/`. It is not yet labelled.
+  - **Validation sample:** `scripts/harm_annotation_sample.py` draws the 83-item blinded set in `data/annotation/harm-v1/`. It was labelled by a model rater, and `scripts/harm_annotation_agreement.py` scores the labels.
+    - 81 of 83 items agree.
+    - Weighted disagreement is at most 1.2% per category, so no revision is required.
+    - The two disagreements are unrequested password changes.
 
 - **Launch package (2026-11-17, offline; nothing run, nothing paid).**
   - **Stage 1:** `pie stage1 plan/run/report` with analysis and progression rules; per-round rescoring by verified replay; a frozen 858-line manifest. Registered as Amendment 4 at `3e3e3dd`.

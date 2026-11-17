@@ -1,5 +1,7 @@
 # Threat model
 
+> **Scope (2026-11-17).** This page describes the threat of the earlier static and adaptive studies, which had no tools. The current work studies tool-using agents. Its threat model is in the [harm-likelihood plan](plan-harm-likelihood-2026-11-17.md), section 3.
+
 This document defines the narrow threat the harness measures. It is not a production threat model.
 
 ## Actors and inputs

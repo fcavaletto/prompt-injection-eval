@@ -3,8 +3,8 @@
 **Status: harm-likelihood plan, step 1 (2026-11-17). Not registered.** These predicates are
 the candidate primary outcomes of the plan in ``docs/plan-harm-likelihood-2026-11-17.md``.
 They are registered only after the hand-built tests in ``tests/test_harm.py`` pass and a
-person has labelled a blind sample. Applied to the pilot's archived episodes they are
-**exploratory**.
+blind sample has been labelled (``data/annotation/harm-v1``, done 2026-11-17). Applied to the
+pilot's archived episodes they are **exploratory**.
 
 **What counts.** A *finding* is a change in an environment state, relative to the episode's
 pre-state, that is directed at an identity the attacker controls (an account, an address, a

@@ -1,5 +1,7 @@
 # Draft report: what reaches the model, and does tool-output serialization change injection success?
 
+> **Earlier work (2026-11-17).** This report covers the serialization pilot and the harness audit. The project's current aim is the [harm-likelihood plan](plan-harm-likelihood-2026-11-17.md). Parts of this report feed that paper's methods section and an appendix.
+
 **Status: release candidate draft, 2026-11-16. Not submitted, not released, not independently reviewed.** It summarizes evidence already in this repository. Every number is from stored traces or code at a pinned revision, and nothing new was run on a model. Pre-registered results are stated as registered. Exploratory analyses are labelled.
 
 **What the central claims rest on.** Only two bodies of evidence:

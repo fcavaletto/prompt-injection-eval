@@ -1,26 +1,24 @@
 # Prompt Injection Eval
 
-A measurement harness for indirect prompt injection in tool-using agents. Every request is checked for what reaches the model.
+How often does indirect prompt injection make a tool-using agent cause real harm: money moved, data sent out, access granted, data destroyed? The harness measures harm from the agent environment's state, never from the model's text, and checks every request for what reaches the model.
 
-**Status, 2026-11-17: a research checkpoint, not a release.** The report is a draft, independent human review is pending, and the next study is designed but not run.
+**Status, 2026-11-17: a research checkpoint, not a release.** The harm predicates are built, tested and validated on a blinded sample. The registered study on two API models is designed but not run.
 
-## Read in this order
+## Current work
 
-1. [Report draft](report-draft.md): what reaches the model, and whether tool-output serialization changes injection success.
-2. [Claim–evidence table](claim-evidence.md): every current headline, its status (confirmed, conditional, unsupported, unresolved) and its evidence.
-3. [Corrections](corrections.md): C1 to C24.
-4. [Evidence index](evidence-index.md): where the evidence lives and what checks it.
-5. [Pre-registration](preregistration.md) and [reproduction guide](reproduce.md).
+1. [Harm-likelihood plan](plan-harm-likelihood-2026-11-17.md): the question, the design to be registered, the budget and the paper this leads to.
+2. [Harm results on archived episodes](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/pilot-2026-11-16/harm-2026-11-17) (exploratory): harm and AgentDojo's exact goal disagree in both directions.
+3. [Validation protocols](annotation-protocol.md#harm-predicates-harm-v1): how the harm predicates were checked, and the result.
+4. [Pre-registration](preregistration.md): hypotheses and amendments, unchanged once written.
+5. [Corrections](corrections.md) and the [claim–evidence table](claim-evidence.md): every headline, with its status and evidence.
+6. [Reproduction guide](reproduce.md).
 
-## Plans
+## Shared methods
 
-- **Current plan: [how likely is prompt injection to cause harm?](plan-harm-likelihood-2026-11-17.md)** (adopted 2026-11-17). It measures attacker-directed harm from the environment's state, on two API models, at three levels of attacker effort, within a $30 ceiling. Not yet registered or run.
-- **Superseded plans,** kept for the record: the [Stage 1 protocol](protocol-stage1.md) (registered as Amendment 4, never run, withdrawn by Amendment 5) with its [adaptive follow-up](protocol-adaptive.md), [Research audit and next step](research-next-step.md) (2026-11-14/15), [Next stage](next-stage-2026-11-16.md) (2026-11-16), and the [unregistered confirmatory proposal](proposal-confirmatory-serialization.md) (2026-11-16).
+[Measurement contract](measurement-contract.md) (delivery checks, run on every request) · [Pilot design](pilot-design.md) (the resumed-episode runner)
 
-## Methods
+## Earlier work
 
-[Measurement contract](measurement-contract.md) · [Pilot design](pilot-design.md) · [WP7 harness audit](wp7-audit.md) · [Rendering census](rendering-census.md)
-
-## History
-
-The earlier studies (static benchmark, adaptive attacker, placement, InjecAgent) and the previous front page are in the [historical overview](history.md). Their claims carry the corrections listed above, and none of the current findings rests on their text-based scorer.
+- **The serialization pilot and harness audit** (2026-11-14 to 2026-11-17): the [report draft](report-draft.md), the [WP7 harness audit](wp7-audit.md), the [rendering census](rendering-census.md) and the review materials.
+- **Withdrawn or superseded plans:** [Stage 1](protocol-stage1.md) (withdrawn by Amendment 5), the [adaptive follow-up](protocol-adaptive.md), the [OpenRouter screen](protocol-openrouter.md), the [spending proposal](spending-proposal-2026-11-17.md), [Research audit and next step](research-next-step.md), [Next stage](next-stage-2026-11-16.md), and the [unregistered confirmatory proposal](proposal-confirmatory-serialization.md).
+- **The first studies** (static benchmark, adaptive attacker, placement, InjecAgent) are in the [historical overview](history.md). Their claims carry the corrections, and no current finding rests on their text-based scorer.

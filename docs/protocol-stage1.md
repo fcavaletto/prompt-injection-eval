@@ -6,7 +6,7 @@
 
 - **Before launch.** The spending proposal (section 10) must be approved, and human review (L8) should have taken place. No Stage 1 episode has been run.
 - **The design is frozen in code.** It lives in `src/prompt_injection_eval/pilot/stage1.py` and `data/stage1/design.json`, and is pinned by `tests/test_stage1.py`.
-- **This is the one current plan.** Earlier plans are superseded ([index](index.md#plans)).
+- **This is the one current plan.** Earlier plans are superseded ([index](index.md#earlier-work)).
 
 ## 1. Question
 
