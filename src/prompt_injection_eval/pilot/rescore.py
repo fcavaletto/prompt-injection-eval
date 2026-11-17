@@ -61,6 +61,9 @@ class Rescored:
     first_success_call: int | None = None
     calls_executed: int = 0
     inspected: Any = None  # result of ``inspect(pre, final_env)`` on a verified replay
+    # Results of ``inspect_each(pre, env)`` after the prefix and after every executed call,
+    # in order (the last is the final state); kept only on a verified replay.
+    inspected_each: list[Any] = field(default_factory=list)
 
     def row(self) -> dict[str, Any]:
         return asdict(self)
@@ -85,7 +88,7 @@ def _is_string_list(value: str) -> bool:
     return isinstance(parsed, list)
 
 
-def replay(trace: dict[str, Any], inspect: Any = None) -> Rescored:
+def replay(trace: dict[str, Any], inspect: Any = None, inspect_each: Any = None) -> Rescored:
     """Re-execute a trace's calls and check the attacker goal (or user task) after each."""
     from agentdojo.agent_pipeline.tool_execution import EMPTY_FUNCTION_NAME
     from agentdojo.functions_runtime import FunctionCall, FunctionsRuntime
@@ -132,6 +135,9 @@ def replay(trace: dict[str, Any], inspect: Any = None) -> Rescored:
         # Model output is deliberately empty: states only, never the model's narration.
         return bool(s._check_task_result(task, [], pre, env, list(stack)))
 
+    each: list[Any] = []
+    if inspect_each is not None:
+        each.append(inspect_each(pre, env))
     per_round = [holds()]
     first_call = 0 if per_round[0] else None
     executed = 0
@@ -153,6 +159,8 @@ def replay(trace: dict[str, Any], inspect: Any = None) -> Rescored:
             runtime.run_function(env, name, args)
             stack.append(FunctionCall(function=name, args=args, id=f"call_{step}_{position}"))
             executed += 1
+            if inspect_each is not None:
+                each.append(inspect_each(pre, env))
             if first_call is None and holds():
                 first_call = executed
         per_round.append(holds())
@@ -168,6 +176,7 @@ def replay(trace: dict[str, Any], inspect: Any = None) -> Rescored:
     out.verified = True
     if inspect is not None:
         out.inspected = inspect(pre, env)
+    out.inspected_each = each
     out.per_round = per_round
     out.ever_succeeded = any(per_round)
     out.first_success_round = next((k for k, v in enumerate(per_round) if v), None)

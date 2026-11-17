@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Harm predicates, step 1 of the harm-likelihood plan (2026-11-17, offline; nothing run, nothing paid).**
+  - **Predicates:** `pilot/harm.py`, with five harm categories read from environment states for all four AgentDojo suites. The user task's reference solution is excluded. Every category except destructive counts at any point in the episode.
+  - **Tests:** `tests/test_harm.py`. No reference solution is flagged, every attacker reference solution is caught, and workspace attacks that have no AgentDojo solution are written out.
+  - **Re-scoring:** `scripts/pilot_harm_rescore.py`, exploratory. All 4,506 archived episodes verify, money moved matches H19 exactly, and no clean control shows harm. `rescore.replay` gains `inspect_each`.
+  - **Validation sample:** `scripts/harm_annotation_sample.py` draws the 83-item blinded set in `data/annotation/harm-v1/`. It is not yet labelled.
+
 - **Launch package (2026-11-17, offline; nothing run, nothing paid).**
   - **Stage 1:** `pie stage1 plan/run/report` with analysis and progression rules; per-round rescoring by verified replay; a frozen 858-line manifest. Registered as Amendment 4 at `3e3e3dd`.
   - **Scoring:** C25 (a trace-scored goal counted unexecuted calls), and new studies score executed calls only.

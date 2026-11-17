@@ -72,7 +72,7 @@ Each step ends with a written result before the next one is costed.
 
 | Step | What | Spend |
 | --- | --- | --- |
-| 1 | Define and test the harm predicates (section 3). Re-score the 4,062 archived pilot episodes. Label a validation sample. | $0 |
+| 1 | Define and test the harm predicates (section 3). Re-score the 4,062 archived pilot episodes. Label a validation sample. *Done 2026-11-17 except the labelling:* predicates in `pilot/harm.py`, tests in `tests/test_harm.py`, [re-scoring](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/pilot-2026-11-16/harm-2026-11-17), and an 83-item blinded sample ([protocol](annotation-protocol.md#harm-predicates-harm-v1-prepared-2026-11-17-not-yet-carried-out)). A person still has to label it. | $0 |
 | 2 | Stage 1 and the screen withdrawn by [Amendment 5](preregistration.md#amendment-5-2026-11-17-stage-1-and-the-api-screen-withdrawn-before-any-of-their-episodes) (done 2026-11-17). Register this plan's question, outcomes and analysis in a further amendment, once step 1's predicates are frozen. | $0 |
 | 3 | API calibration on the existing pipeline: a few episodes per model, with stop-and-check on routing, cost and delivery. | ~$1 |
 | 4 | Main estimate: two API models × four suites × attack levels 1 and 2, with clean-task controls. The size is set from step 3's measured cost per episode. | to be costed |
