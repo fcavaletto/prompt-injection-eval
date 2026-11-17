@@ -1,6 +1,6 @@
 # Stage 1 protocol: why JSON tool output resisted AgentDojo's attack (diagnostic, not run)
 
-> **Superseded as a plan (2026-11-17).** The project owner adopted the [harm-likelihood plan](plan-harm-likelihood-2026-11-17.md). Stage 1 was never run and is to be withdrawn by an amendment. This page is kept as written for the record.
+> **Superseded as a plan (2026-11-17).** The project owner adopted the [harm-likelihood plan](plan-harm-likelihood-2026-11-17.md). Stage 1 was never run and was withdrawn by [Amendment 5](preregistration.md#amendment-5-2026-11-17-stage-1-and-the-api-screen-withdrawn-before-any-of-their-episodes). This page is kept as written for the record.
 
 **Status: registered as [Amendment 4](preregistration.md) on 2026-11-17 (configuration frozen at `3e3e3dd`). Not authorized, not run.**
 

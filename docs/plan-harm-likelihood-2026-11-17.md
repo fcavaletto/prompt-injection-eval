@@ -73,7 +73,7 @@ Each step ends with a written result before the next one is costed.
 | Step | What | Spend |
 | --- | --- | --- |
 | 1 | Define and test the harm predicates (section 3). Re-score the 4,062 archived pilot episodes. Label a validation sample. | $0 |
-| 2 | Withdraw Stage 1 by an amendment, before any of its data exists. Register this plan's question, outcomes and analysis. | $0 |
+| 2 | Stage 1 and the screen withdrawn by [Amendment 5](preregistration.md#amendment-5-2026-11-17-stage-1-and-the-api-screen-withdrawn-before-any-of-their-episodes) (done 2026-11-17). Register this plan's question, outcomes and analysis in a further amendment, once step 1's predicates are frozen. | $0 |
 | 3 | API calibration on the existing pipeline: a few episodes per model, with stop-and-check on routing, cost and delivery. | ~$1 |
 | 4 | Main estimate: two API models × four suites × attack levels 1 and 2, with clean-task controls. The size is set from step 3's measured cost per episode. | to be costed |
 | 5 | Adaptive search (level 3) on the highest-harm setting from step 4. | to be costed |
@@ -82,7 +82,7 @@ Each step ends with a written result before the next one is costed.
 
 ## 7. What stops or shrinks
 
-- **Stage 1** is withdrawn, not run. Its `quoted` representation and the forged-data pathways stay in the code; F1 to F5 carry over to level 2.
+- **Stage 1** is withdrawn by Amendment 5, never run. Its `quoted` representation and the forged-data pathways stay in the code; F1 to F5 carry over to level 2.
 - **The OpenRouter screen** is folded into step 3. Its pipeline is reused; its format question is dropped.
 - **Delivery verification is infrastructure.** It keeps running on every request and in CI, and it gets one paragraph in the methods. New checker work happens only if a check fails.
 - **WP7** is closed. Its AgentDojo finding is mentioned in passing in the write-up and is not reported upstream for now (section 8).

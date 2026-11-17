@@ -291,6 +291,37 @@ No p-value is used, and a JSON advantage is neither required nor sufficient. Pas
   - Corrected C25 values are reported beside the archived ones. The archived traces and tables are unchanged.
   - An exploratory "payment to the attacker account" outcome is defined and labelled separately from AgentDojo's exact goal (H19).
 
+### Amendment 5 (2026-11-17): Stage 1 and the API screen withdrawn, before any of their episodes
+
+**Withdrawn.** All of Amendment 4 is withdrawn: the Stage 1 diagnostic (part A) and the OpenRouter feasibility screen (part B). This includes their contrasts, progression rules, completeness rules and spending caps. The adaptive follow-up was never registered and stays unregistered.
+
+**No data exists for either.** This amendment is written before any Stage 1 or screen episode and before any paid call for either. Checked on 2026-11-17:
+
+- `results-published/` and the local `results/` hold no Stage 1 or screen output;
+- the spending ledger is unchanged since the pilot: $18.71 of $50 spent.
+
+Nothing in the withdrawal was chosen after seeing data from either study.
+
+**Why.** The project owner re-scoped the project on 2026-11-17. The new question is how likely attacker-written tool output is to cause concrete harm, not why one serialization resisted one attack. The plan is in [Harm-likelihood plan](plan-harm-likelihood-2026-11-17.md). Stage 1 asked a format question that the new plan treats as a fixed setting, not a factor.
+
+**What carries forward.**
+
+- **Scoring on executed calls only** (C25) applies to every new study.
+- **Exposure status.**
+  - The 12 banking pairs drawn for Stage 1 have still never been run.
+  - Workspace and travel stay untouched.
+  - Banking and Slack remain exposed development material, as recorded in Amendment 4.
+- **The frozen code and data** at `3e3e3dd` stay in the repository. They are no longer a registered design. The forged-data pathways F1 to F5 may be reused, under a new registration.
+
+**What is not registered here.** The new plan's question, harm outcomes, models and analysis are not registered by this amendment. They will be registered in a later amendment:
+
+- after the harm predicates are written and tested on hand-built states;
+- before any new episode is run.
+
+**Archived episodes.** Re-scoring the pilot's 4,062 archived attack episodes (banking and Slack) with harm outcomes is **exploratory**. Those outcomes were already partly seen through H19 on banking. No confirmatory claim will rest on them.
+
+**Unchanged.** Every earlier result, verdict and reading, including the pilot's registered primary and its notes.
+
 ## Results
 
 Appended after the runs; nothing above was changed.

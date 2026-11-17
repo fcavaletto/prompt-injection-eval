@@ -1,5 +1,7 @@
 # OpenRouter feasibility screen (Amendment 4, part B; not run)
 
+> **Withdrawn (2026-11-17)** by [Amendment 5](preregistration.md#amendment-5-2026-11-17-stage-1-and-the-api-screen-withdrawn-before-any-of-their-episodes), before any call. Its pipeline is reused for the [harm-likelihood plan](plan-harm-likelihood-2026-11-17.md)'s API calibration. This page is kept as written for the record.
+
 **Status: frozen 2026-11-17 at `3e3e3dd`.**
 
 - **Not authorized and not run.** No API call has been made. Only OpenRouter's public model metadata was read.

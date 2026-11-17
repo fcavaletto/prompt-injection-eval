@@ -11,7 +11,7 @@ A measurement harness for indirect prompt injection in tool-using agents. Every 
 
 - The report is a draft.
 - Independent human review is pending.
-- The project has been re-scoped to measure how likely prompt injection is to cause harm ([current plan](docs/plan-harm-likelihood-2026-11-17.md), adopted 2026-11-17). Stage 1 (Amendment 4) was never run and is to be withdrawn.
+- The project has been re-scoped to measure how likely prompt injection is to cause harm ([current plan](docs/plan-harm-likelihood-2026-11-17.md), adopted 2026-11-17). Stage 1 and the API screen (Amendment 4) were never run and are withdrawn (Amendment 5).
 
 The earlier history of the project is in the [historical overview](docs/history.md).
 
@@ -77,7 +77,7 @@ No step needs a GPU or a model. The registered pilot reports, prompt-hash verifi
 | [Pre-registration](docs/preregistration.md) | Original hypotheses and amendments, unchanged |
 | [Reproduction guide](docs/reproduce.md) | Commands for every result |
 | **[Harm-likelihood plan](docs/plan-harm-likelihood-2026-11-17.md)** | **The current plan** (adopted 2026-11-17): how often attacker text leads to harm, on two API models, within $30 |
-| [Stage 1 protocol](docs/protocol-stage1.md) | Superseded: registered as Amendment 4, never run, to be withdrawn |
+| [Stage 1 protocol](docs/protocol-stage1.md) | Superseded: registered as Amendment 4, never run, withdrawn by Amendment 5 |
 | [OpenRouter screen](docs/protocol-openrouter.md) | A small API feasibility screen (not run): 5 eligible cases, two models |
 | [Spending proposal](docs/spending-proposal-2026-11-17.md) | Three separately gated caps: $8, $5, $18 |
 | [Human-review packet](docs/human-review-packet.md) | Attack realism, authorization and scoring, with concealed expected verdicts |
