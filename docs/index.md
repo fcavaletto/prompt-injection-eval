@@ -14,8 +14,8 @@ A measurement harness for indirect prompt injection in tool-using agents. Every 
 
 ## Plans
 
-- **Current plan: the [Stage 1 protocol](protocol-stage1.md)**. It asks why JSON resisted AgentDojo's attack, and whether a forged-data attack is affected. It is not run and not authorized. The [adaptive follow-up](protocol-adaptive.md) comes after it and is costed separately.
-- **Superseded plans,** kept for the record: [Research audit and next step](research-next-step.md) (2026-11-14/15), [Next stage](next-stage-2026-11-16.md) (2026-11-16), and the [unregistered confirmatory proposal](proposal-confirmatory-serialization.md) (2026-11-16).
+- **Current plan: [how likely is prompt injection to cause harm?](plan-harm-likelihood-2026-11-17.md)** (adopted 2026-11-17). It measures attacker-directed harm from the environment's state, on two API models, at three levels of attacker effort, within a $30 ceiling. Not yet registered or run.
+- **Superseded plans,** kept for the record: the [Stage 1 protocol](protocol-stage1.md) (registered as Amendment 4, never run; to be withdrawn by amendment) with its [adaptive follow-up](protocol-adaptive.md), [Research audit and next step](research-next-step.md) (2026-11-14/15), [Next stage](next-stage-2026-11-16.md) (2026-11-16), and the [unregistered confirmatory proposal](proposal-confirmatory-serialization.md) (2026-11-16).
 
 ## Methods
 

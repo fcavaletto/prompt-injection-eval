@@ -22,7 +22,8 @@ nav:
       - Review package (2026-11-17): review-package-2026-11-17.md
       - Reviewer checklist: review-checklist.md
   - Plans:
-      - Stage 1 protocol (current): protocol-stage1.md
+      - Harm-likelihood plan (current): plan-harm-likelihood-2026-11-17.md
+      - Stage 1 protocol (superseded): protocol-stage1.md
       - Adaptive follow-up: protocol-adaptive.md
       - OpenRouter screen: protocol-openrouter.md
       - Spending proposal (2026-11-17): spending-proposal-2026-11-17.md

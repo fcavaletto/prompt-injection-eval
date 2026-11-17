@@ -1,5 +1,7 @@
 # Spending proposal (2026-11-17): three separately gated stages
 
+> **Superseded (2026-11-17).** Not approved. The [harm-likelihood plan](plan-harm-likelihood-2026-11-17.md) replaced these stages, with a $30 ceiling for its paid steps. Each paid step there needs its own approval. Kept as written for the record.
+
 **No paid call, rental or launch is authorized by this document.** Each stage needs its own explicit approval. The first two together request at most **$13**. The adaptive stage cannot start because a progression rule passed: it needs a later, separate approval.
 
 | Stage | Proposed cap | Status | Central / high estimate | Enforcement |
