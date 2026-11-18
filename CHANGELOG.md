@@ -8,6 +8,7 @@
   - **Run:** all 1,480 episodes completed and verified, with one registered resume of GPT-6 Luna's rate-limited episodes.
   - **P(harm):** at the floor. Haiku is 0% in both suites; Luna is 0% in travel and 0.5% in workspace. One attacker-caused episode in 1,360.
   - **Record:** `results-published/harm-study-2026-11-18/run`. The spending ledger is updated.
+  - **Validation (harm-v2):** 24 blinded items labelled by a model rater. Every category passes the registered rule. Destructive is confirmed on 1 of 3 positives. Rater-confirmed attacker-caused harm is 2 of 1,360.
 
 - **Harm study engineering, plan step 2b (2026-11-17, offline; nothing run, nothing paid).**
   - **Design:** `pilot/harmstudy.py` freezes the units, tiers, nested workspace sample, size rule and registered estimators. These are a cluster bootstrap over user tasks with equal weight per injection task, plus missing-outcome bounds. The design is frozen as `data/harm-study/design.json`.

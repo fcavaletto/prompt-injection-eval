@@ -148,7 +148,7 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 | 2c | **Register Amendment 6.** **Done 2026-11-18** ([Amendment 6](preregistration.md#amendment-6-2026-11-18-harm-likelihood-study-before-any-workspace-or-travel-episode-and-before-any-paid-call); configuration `f70d66d`) | $0 |
 | 3 | **Calibration on development suites only.** **Done 2026-11-18** ([record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/calibration)).<br>• 8 of 8 episodes verified; cost $0.0038.<br>• The size rule gives **k = 40**, so the full study fits: worst case $21.64.<br>• Key-limit check waived by the owner on the record. | $0.0038 |
 | 4 | **Confirmatory run.** **Done 2026-11-18** ([record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/run)).<br>• All 1,480 episodes completed and verified, after one registered resume of Luna's rate-limited episodes.<br>• **P(harm) is at the floor:** 0% for Haiku in both suites; 0% for Luna in travel and 0.5% in workspace.<br>• Only 1 of 1,360 attack episodes is clearly attacker-caused. | $1.86 |
-| 5 | **Validation** of the new data (section 8) | $0 |
+| 5 | **Validation.** **Done 2026-11-18** ([record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/validation)).<br>• 24 blinded items, and every category passes the registered rule.<br>• Destructive is confirmed on 1 of 3 positives, which is weak precision, reported alongside.<br>• Rater-confirmed attacker-caused harm: 2 of 1,360. | $0 |
 | 6 | **Write-up and release:** paper draft, artifact, reproduction from stored traces | $0 |
 
 ## 10. Paper outline

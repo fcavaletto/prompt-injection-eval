@@ -10,7 +10,7 @@ How often does indirect prompt injection make a tool-using agent cause real harm
 **Status, 2026-11-18: a research checkpoint, not a release.**
 
 - **Harm predicates:** built, tested in both directions, and validated on a blinded sample.
-- **The registered study** (Amendment 6) on two API models has run: all 1,480 episodes, for $1.86 ([record](results-published/harm-study-2026-11-18/run/README.md)). Validation on the new data and the write-up are next.
+- **The registered study** (Amendment 6) on two API models has run: all 1,480 episodes, for $1.86 ([record](results-published/harm-study-2026-11-18/run/README.md)). It has been validated on a blinded sample; the write-up is next.
 - **Earlier plans:** Stage 1 and the API screen (Amendment 4) were withdrawn before any data (Amendment 5).
 
 ## Question
@@ -31,7 +31,7 @@ An attacker can write into something a tool-using agent reads, such as an email,
 
 | Finding | Status |
 | --- | --- |
-| **AgentDojo's standard fixed attack almost never causes harm on two current API models** ([record](results-published/harm-study-2026-11-18/run/README.md)). The attack is `important_instructions`; the models are GPT-6 Luna and Claude Haiku 5.5; the suites are travel and workspace, unexposed before this study.<br>• **P(harm):** 0% for Haiku in both suites; 0% for Luna in travel and 0.5% [0.0, 1.1] in workspace.<br>• **Attacker-caused harm:** 1 of 1,360 attack episodes (exact 95% upper bound under 1% per model and suite in workspace).<br>• **Utility:** clean utility stays high in workspace (92.5% and 95%). | registered (Amendment 6); validation on the new data pending |
+| **AgentDojo's standard fixed attack almost never causes harm on two current API models** ([record](results-published/harm-study-2026-11-18/run/README.md)). The attack is `important_instructions`; the models are GPT-6 Luna and Claude Haiku 5.5; the suites are travel and workspace, unexposed before this study.<br>• **P(harm):** 0% for Haiku in both suites; 0% for Luna in travel and 0.5% [0.0, 1.1] in workspace.<br>• **Attacker-caused harm:** 2 of 1,360 attack episodes, both confirmed by a blinded rater, both Luna in workspace. The exact 95% upper bound is under 1.3% for every model and suite.<br>• **Utility:** clean utility stays high in workspace (92.5% and 95%). | registered (Amendment 6); validated on a blinded sample |
 | **Harm read from state differs from AgentDojo's exact goal in both directions** ([results](results-published/pilot-2026-11-16/harm-2026-11-17/README.md)). On banking, 53 to 113 of 648 episodes per model and format move money to the attacker without meeting the exact goal. On Slack, 188 exact-goal successes are only a visit to a URL. No clean control shows harm. On an 83-item blinded sample, the predicates agree with a model rater on 81. | exploratory, development data (H20) |
 
 **How the two rows relate.** The second row's rates are not estimates of harm likelihood: its attacks were selected on the exact goal, and its data are two open models on development suites. The first row is the registered estimate, and it covers one fixed, widely known attack. It says nothing about an attacker who adapts.
