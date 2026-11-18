@@ -226,3 +226,21 @@ def test_a_wrong_served_provider_fails_calibration(
     with contextlib.redirect_stdout(io.StringIO()):
         out = harmstudy_cli.calibrate(tmp_path, harmstudy.CAP_USD, backend=backend)
     assert out["problems"] and "usd_per_call" not in out
+
+
+def test_a_key_limit_above_the_cap_needs_a_recorded_waiver(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from prompt_injection_eval.providers.dryrun_openrouter import DryRunOpenRouter
+
+    def backend(ledger):  # noqa: ANN001, ANN202
+        return DryRunOpenRouter(ledger, limit_usd=1000.0)  # far above the cap
+
+    with pytest.raises(PilotError, match="Preflight"):
+        harmstudy_cli.calibrate(tmp_path / "a", harmstudy.CAP_USD, backend=backend)
+    with contextlib.redirect_stdout(io.StringIO()):
+        out = harmstudy_cli.calibrate(
+            tmp_path / "b", harmstudy.CAP_USD, backend=backend, waive_key_limit=True
+        )
+    assert out["key_limit_waived"]["key_limit"] == 1000.0
+    assert out["problems"] == [] and out["reconcile"]["consistent"]

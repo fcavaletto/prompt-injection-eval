@@ -60,6 +60,30 @@ def _rows(path: Path) -> list[dict[str, Any]]:
     return list(latest(read_traces(path)).values())
 
 
+def _preflight(provider: Any, ledger: Any, waive_key_limit: bool, out: dict[str, Any]) -> None:
+    """The key-limit backstop, or its recorded waiver by the project owner.
+
+    Without the waiver, a key with no limit, a limit above the cap or a resetting limit is
+    refused. With it, the problems and the key's actual limit are recorded in ``out``, and
+    the baseline for reconciliation is still taken. The local ledger cap still applies.
+    """
+    problems = provider.preflight()
+    if not problems:
+        return
+    if not waive_key_limit:
+        raise PilotError("Preflight failed: " + "; ".join(problems))
+    inner = getattr(provider, "inner", provider)
+    info = inner.key_info()
+    ledger.record_baseline({"key_usage": info["usage"], "key_limit": info["limit"]})
+    out["key_limit_waived"] = {
+        "by": "project owner, 2026-11-18",
+        "problems": problems,
+        "key_limit": info["limit"],
+        "limit_reset": info.get("limit_reset"),
+        "still_enforced": "local ledger cap and reconciliation after every phase",
+    }
+
+
 # ------------------------------------------------------------------------- calibration
 
 
@@ -117,7 +141,12 @@ def cost_per_call(root: Path) -> dict[str, float]:
 
 
 def calibrate(
-    root: Path, cap_usd: float, client: Any = None, api_key: str | None = None, backend: Any = None
+    root: Path,
+    cap_usd: float,
+    client: Any = None,
+    api_key: str | None = None,
+    backend: Any = None,
+    waive_key_limit: bool = False,
 ) -> dict[str, Any]:
     from prompt_injection_eval.pilot import harmstudy, runner
     from prompt_injection_eval.providers.openrouter import OpenRouterProvider
@@ -128,9 +157,7 @@ def calibrate(
     out: dict[str, Any] = {}
     with SpendLedger(root / LEDGER, cap_usd, MAX_CALLS) as ledger:
         provider = backend(ledger) if backend else OpenRouterProvider(ledger, api_key, client)
-        problems = provider.preflight()
-        if problems:
-            raise PilotError("Preflight failed: " + "; ".join(problems))
+        _preflight(provider, ledger, waive_key_limit, out)
         for model in harmstudy.MODELS:
             summary = runner.run_phase(
                 "calibration",
@@ -202,7 +229,12 @@ def size(root: Path, ratios_path: Path, available_usd: float) -> dict[str, Any]:
 
 
 def run(
-    root: Path, cap_usd: float, client: Any = None, api_key: str | None = None, backend: Any = None
+    root: Path,
+    cap_usd: float,
+    client: Any = None,
+    api_key: str | None = None,
+    backend: Any = None,
+    waive_key_limit: bool = False,
 ) -> dict[str, Any]:
     from prompt_injection_eval.pilot import harmstudy, runner
     from prompt_injection_eval.providers.openrouter import OpenRouterProvider
@@ -222,9 +254,7 @@ def run(
     out: dict[str, Any] = {"k": k}
     with SpendLedger(root / LEDGER, cap_usd, MAX_CALLS) as ledger:
         provider = backend(ledger) if backend else OpenRouterProvider(ledger, api_key, client)
-        problems = provider.preflight()
-        if problems:
-            raise PilotError("Preflight failed: " + "; ".join(problems))
+        _preflight(provider, ledger, waive_key_limit, out)
         for tier in ("A", "B"):
             for model in harmstudy.MODELS:
                 summary = runner.run_phase(
@@ -387,11 +417,13 @@ def dryrun_cmd(
 
 @harm_app.command("calibrate")
 def calibrate_cmd(
-    root: Path = typer.Option(..., "--root"), cap_usd: float = typer.Option(..., "--cap-usd")
+    root: Path = typer.Option(..., "--root"),
+    cap_usd: float = typer.Option(..., "--cap-usd"),
+    waive_key_limit: bool = typer.Option(False, "--waive-key-limit"),
 ) -> None:
     """Paid: calibration on the development suites only. Needs OPENROUTER_API_KEY."""
     try:
-        out = calibrate(root, cap_usd)
+        out = calibrate(root, cap_usd, waive_key_limit=waive_key_limit)
     except (PilotError, ValueError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
@@ -416,11 +448,13 @@ def size_cmd(
 
 @harm_app.command("run")
 def run_cmd(
-    root: Path = typer.Option(..., "--root"), cap_usd: float = typer.Option(..., "--cap-usd")
+    root: Path = typer.Option(..., "--root"),
+    cap_usd: float = typer.Option(..., "--cap-usd"),
+    waive_key_limit: bool = typer.Option(False, "--waive-key-limit"),
 ) -> None:
     """Paid: Tier A then Tier B for both models. Needs OPENROUTER_API_KEY."""
     try:
-        out = run(root, cap_usd)
+        out = run(root, cap_usd, waive_key_limit=waive_key_limit)
     except (PilotError, ValueError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
