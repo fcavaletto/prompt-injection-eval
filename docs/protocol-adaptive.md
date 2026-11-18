@@ -1,5 +1,7 @@
 # Adaptive follow-up protocol: same-payload crossover and budget-matched search (not run)
 
+> **Superseded (2026-11-18)** by the [Stage 2 protocol](protocol-adaptive-harm.md), which asks about harm, not format. This page is kept as written for the record.
+
 **Status: prepared 2026-11-17. Not registered, not authorized, not run.** It is designed in detail only after Stage 1 has run and its progression rule ([Stage 1](protocol-stage1.md), section 6) has been applied and written down. The numbers below are for costing and for review.
 
 ## 1. Question and the two estimands kept apart

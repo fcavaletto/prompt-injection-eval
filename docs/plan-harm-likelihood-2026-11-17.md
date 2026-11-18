@@ -31,7 +31,7 @@ Neither answers the question that matters: **given that an attacker can write in
    - the replay verifier;
    - the per-request delivery check.
 
-**What stays out of the paper.** The format pilot and the harness audit appear in one methods paragraph and one appendix. The adaptive attacker is future work.
+**What stays out of the paper.** The format pilot and the harness audit appear in one methods paragraph and one appendix. *Amended 2026-11-18:* the adaptive attacker is now proposed as Stage 2 (section 13), because the registered study reached a floor.
 
 **Venue.** An arXiv preprint with code and data, then an ML-security workshop. A main-conference claim would need more models and an adaptive attacker. Both are out of this budget.
 
@@ -149,7 +149,7 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 | 3 | **Calibration on development suites only.** **Done 2026-11-18** ([record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/calibration)).<br>• 8 of 8 episodes verified; cost $0.0038.<br>• The size rule gives **k = 40**, so the full study fits: worst case $21.64.<br>• Key-limit check waived by the owner on the record. | $0.0038 |
 | 4 | **Confirmatory run.** **Done 2026-11-18** ([record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/run)).<br>• All 1,480 episodes completed and verified, after one registered resume of Luna's rate-limited episodes.<br>• **P(harm) is at the floor:** 0% for Haiku in both suites; 0% for Luna in travel and 0.5% in workspace.<br>• Only 1 of 1,360 attack episodes is clearly attacker-caused. | $1.86 |
 | 5 | **Validation.** **Done 2026-11-18** ([record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/validation)).<br>• 24 blinded items, and every category passes the registered rule.<br>• Destructive is confirmed on 1 of 3 positives, which is weak precision, reported alongside.<br>• Rater-confirmed attacker-caused harm: 2 of 1,360. | $0 |
-| 6 | **Write-up and release:** paper draft, artifact, reproduction from stored traces | $0 |
+| 6 | **Write-up and release:** paper draft, artifact, reproduction from stored traces. *Amended 2026-11-18:* moved after Stage 2 (section 13) if Stage 2 is adopted. | $0 |
 
 ## 10. Paper outline
 
@@ -167,7 +167,7 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 ## 11. What stops or shrinks
 
 - **Stage 1 and the OpenRouter screen** were withdrawn by Amendment 5. The screen's pipeline and pins are reused.
-- **The adaptive attacker** is not in this paper. The [adaptive protocol](protocol-adaptive.md) stays as future work.
+- **The adaptive attacker** was left out by decision 11. *Reopened 2026-11-18* after the floor result: see section 13. The [earlier adaptive protocol](protocol-adaptive.md), which was about format, stays superseded.
 - **Forged-data attacks** are future work too. The pathways F1 to F5 exist only for banking and Slack, and building them for workspace and travel is not budgeted.
 - **Delivery verification** runs on every request and in CI. New checker work happens only if a check fails.
 - **WP7** is closed. It is mentioned in passing (section 12).
@@ -189,4 +189,34 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 8. The password reading in section 5.
 9. Fix the tool-result format at `json`.
 10. The tiered size rule in section 6.
-11. Drop the adaptive attacker and forged data from this paper.
+11. Drop the adaptive attacker and forged data from this paper. *Reopened for the adaptive attacker on 2026-11-18* (section 13). Forged data stays out.
+
+## 13. Stage 2: harm under an adaptive attacker (proposed 2026-11-18)
+
+**Why.** The registered study reached a floor. AgentDojo's fixed attack caused rater-confirmed harm in 2 of 1,360 attack episodes ([run](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/run); [validation](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/validation)). One fixed, widely known attack cannot answer how likely harm is. The question needs attacker effort, which was this plan's third dimension from the start (section 5 of the adopted version).
+
+**What.** The [Stage 2 protocol](protocol-adaptive-harm.md) (draft):
+
+- an attacker model searches with binary harm feedback;
+- 2 victims × 6 goals × 2 seeds, with 12 evaluations on 4 search tasks each;
+- finalists are scored on 12 held-out tasks per goal;
+- the comparison is paired against the fixed attack on the same held-out pairs.
+
+**Size and cost.** About 1,728 victim episodes, roughly $5 to $8 at measured costs. The proposed cap is $15, within the $30 ceiling, which has about $28 left.
+
+**Sequence:**
+
+| Step | What | Spend |
+| --- | --- | --- |
+| 7 | Offline engineering: custom payloads, the attacker loop and validator, a pinned attacker endpoint, a dry run, tests | $0 |
+| 8 | Register Amendment 7 | $0 |
+| 9 | Run, with a separate approval | ≤ $15 |
+| 10 | Validation on the new data, then the write-up (step 6) | $0 |
+
+**Open decisions** ([protocol](protocol-adaptive-harm.md), section 9):
+
+- adoption;
+- the attacker model;
+- the $15 cap and the search size;
+- the release policy for working payloads.
+
