@@ -4,7 +4,7 @@
 
 - **Adopted** by the project owner on 2026-11-17 as the current plan, replacing the [Stage 1 protocol](protocol-stage1.md).
 - **Amended** the same day after step 1, to aim at a publishable paper (sections 2, 6 to 10).
-- **Not yet registered.** The registration will be Amendment 6.
+- **Registered** as [Amendment 6](preregistration.md#amendment-6-2026-11-18-harm-likelihood-study-before-any-workspace-or-travel-episode-and-before-any-paid-call) on 2026-11-18, with the configuration frozen at `f70d66d`.
 - **No spending is authorized by this page.** Each paid step needs its own approval, within the ceiling in section 12.
 
 ## 1. Why re-scope
@@ -145,7 +145,7 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 | 1 | Harm predicates, tests, re-scoring of the archive, blinded validation. **Done 2026-11-17** ([results](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/pilot-2026-11-16/harm-2026-11-17)) | $0 |
 | 2a | Withdraw Stage 1 and the screen ([Amendment 5](preregistration.md#amendment-5-2026-11-17-stage-1-and-the-api-screen-withdrawn-before-any-of-their-episodes)). **Done 2026-11-17** | $0 |
 | 2b | **Offline engineering.** **Done 2026-11-17.** It covers four things, each run end to end offline with no network call:<br>• `pilot/harmstudy.py` (design, tiers, size rule, estimators) and `pie harm` (`plan`, `dryrun`, `calibrate`, `size`, `run`, `report`);<br>• a dry run of all 1,480 study episodes through the production OpenRouter adapter over a fake transport, all completing and verifying on replay;<br>• context ratios frozen in `data/harm-study/`;<br>• predicate version 2.<br>The dry run also found two sources of non-reproducible state in AgentDojo's workspace and travel tools: a wall-clock timestamp and hash-seed-dependent set order. Both are now pinned (`adapter.determinize_tools`) | $0 |
-| 2c | **Register Amendment 6:** sections 3 to 8 as frozen, the password reading (implemented in 2b), and the code commit | $0 |
+| 2c | **Register Amendment 6.** **Done 2026-11-18** ([Amendment 6](preregistration.md#amendment-6-2026-11-18-harm-likelihood-study-before-any-workspace-or-travel-episode-and-before-any-paid-call); configuration `f70d66d`) | $0 |
 | 3 | **Calibration on development suites only** (banking, Slack): a few episodes per model. It measures cost per episode, routing, delivery and harm scoring end to end. No workspace or travel episode | ~$1 |
 | 4 | **Confirmatory run:** Tier A, then Tier B at the registered *k* | ≤ $27 |
 | 5 | **Validation** of the new data (section 8) | $0 |
