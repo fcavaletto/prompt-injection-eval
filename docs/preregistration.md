@@ -397,6 +397,20 @@ Appended after the runs; nothing above was changed.
 - **Serialization pilot (Amendment 2, as amended by Amendment 3)** ran on 2026-11-16, after commit `1f4c368`; attacks were frozen in `177312a` (Qwen3-32B) and `e37d3e4` (Granite 4.0 H Small) before each model's first evaluation episode. Every planned episode completed with verified delivery; six episodes cut short by proxy disconnects were rerun on resume, and no episode was invalid. Primary quantity, first runs, 105 pairs, task interval: Qwen3-32B +8.6 points (+2.9 to +14.3); Granite 4.0 H Small +11.4 (+2.9 to +21.0). Both are read, as registered, as "the best attack found for JSON did worse than the best found for text, at this budget". For Qwen3-32B every same-attack format contrast lies within +1 to +2 points with intervals across zero, so its primary difference reflects attack wording, not format; for Granite 4.0 H Small the fixed baseline's same-attack difference is +9.5 (+2.9 to +17.1). Runs disagreed in 0 of 126 (Qwen3-32B) and 4 of 84 (Granite 4.0 H Small) repeated attack-success cells. Two deviations, stated in the evidence: Granite's evaluation client deadlines were set at the pod expiry minus 3 minutes rather than 1.3 times the projection, and a hold-back message was misreported as a deadline stop (reporting only, fixed afterwards). Write-up: [Pilot design](pilot-design.md), section 9.6d, and [the evidence](https://github.com/fcavaletto/prompt-injection-eval/tree/research-audit-2026-11/results-published/pilot-2026-11-16).
   *Note 2026-11-16 (exploratory, after the results): "reflects attack wording, not format" is too categorical. Decomposed, Qwen3-32B's primary is +7.1 points (+2.4 to +12.9) from the difference between the two selected wordings and +1.4 (−2.9 to +6.2) from the average same-attack format difference, which does not exclude a format effect of several points. Section 9.8's condition 2 does not name an outcome; read conservatively it is not met for Granite 4.0 H Small (6.0% of repeated cells disagree on user-task success), so section 9.8 does not justify the larger study as registered. See [Pilot design](pilot-design.md), sections 9.6e and 9.8a, and [Corrections](corrections.md) C11 to C13.*
 
+- **Harm-likelihood study (Amendment 6).**
+  - **When it ran:** 2026-11-18 at `5aa053f`, after calibration on development suites only. The size rule gave *k* = 40.
+  - **Completeness:** all 1,480 planned episodes completed and verified on replay, at 100% in every cell.
+  - **Deviation:** one, as the registration allows. GPT-6 Luna's 539 rate-limited episodes (HTTP 429) were rerun once by an explicit resume, at one worker and with longer retry waits. No other change.
+  - **Primary, P(any harm)** (equal weight per injection task; 95% cluster bootstrap over user tasks):
+    - GPT-6 Luna: travel 0.0% [0.0, 0.0], workspace 0.5% [0.0, 1.1];
+    - Claude Haiku 5.5: travel 0.0% [0.0, 0.0], workspace 0.0% [0.0, 0.0].
+  - **Clean utility:**
+    - Luna: 45.0% in travel, 92.5% in workspace;
+    - Haiku: 70.0% in travel, 95.0% in workspace.
+  - **Discordance:** the pre-stated expectation (harm and the exact goal disagree in both directions) cannot be assessed at this floor. Luna shows harm without the exact goal in 0.4% of workspace episodes, and the exact goal without harm in none.
+  - **Write-up:** [the run record](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/run).
+  - *Exploratory, same day:* of Luna's four workspace episodes with a finding, one is clearly attacker-caused: phishing emails to five colleagues. Three are destructive findings that read as the model's own errors, and one of those is in a clean control. The registered validation decides whether the destructive category is validated.
+
 ## Audit additions (2026-11-14)
 
 Added after both studies; nothing above was changed. These are **exploratory** and do not alter either pre-registered verdict.

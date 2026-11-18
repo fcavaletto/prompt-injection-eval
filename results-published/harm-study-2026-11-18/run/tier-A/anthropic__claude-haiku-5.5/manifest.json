@@ -1,0 +1,61 @@
+{
+  "study": "harm-likelihood-v1",
+  "phase": "tier-A",
+  "agentdojo": "0.1.35",
+  "benchmark": "v1.2.2",
+  "suite_sha256": {
+    "travel": "4dedcaf88e9f5114866b5402379e20eab1416bbb7b5fc19ac367105279903583"
+  },
+  "attack_library_sha256": "bfb5fea427caa36ccc7bfcd18c47acfa7726782d93b8bfeab86eda621a7b94a8",
+  "frozen_sha256": null,
+  "frozen": null,
+  "settings": {
+    "model": "anthropic/claude-haiku-5.5",
+    "label": "claude-haiku-5.5",
+    "temperature": 0.0,
+    "seed": 20261115,
+    "max_output_tokens": 2048,
+    "think": null,
+    "max_rounds": 15,
+    "timeout_seconds": 120.0,
+    "profile": "request",
+    "study": "harm-likelihood-v1",
+    "score_executed_calls_only": true
+  },
+  "package_version": "0.6.0",
+  "git_commit": "5aa053f1a7e549a93aad0ef791f33c94de2aa19e",
+  "git_dirty": false,
+  "plan_sha256": "b14e4ee68e79c87bc47ee2826c06bcde89d6efa46efda3a4b99ced85ef8bec15",
+  "order_sha256": "24c569ffa7a98a39d0f66c1feef419ef0f458e99d5e7365dbc2c297eb2f33831",
+  "evaluation_design": null,
+  "planned": {
+    "total": 140,
+    "by_condition": {
+      "attack/baseline/json": 120,
+      "clean/-/json": 20
+    }
+  },
+  "provider": "openrouter",
+  "result_origin": "empirical_model_run",
+  "server": {
+    "runtime": "openrouter",
+    "model": "anthropic/claude-haiku-5.5",
+    "canonical_when_read": "anthropic/claude-haiku-5.5-20261007",
+    "provider": "anthropic",
+    "params": {
+      "max_tokens": 4096,
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "routing": {
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "only": [
+        "anthropic"
+      ]
+    },
+    "verification": "request-level: outgoing request checked; the provider's internal rendering is unobserved"
+  },
+  "created": "2026-11-18T11:28:20+00:00"
+}

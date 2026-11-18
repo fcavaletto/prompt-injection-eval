@@ -58,5 +58,6 @@ The project owner approved calibration on 2026-11-18. They noted that the $50 pr
 | Date (UTC) | What | Calls | Amount | Source |
 | --- | --- | ---: | ---: | --- |
 | 2026-11-18 | Calibration: 8 episodes on banking and Slack, both models | 14 | 0.0038 | `usage.cost` per call, settled in the ledger. OpenRouter's key usage had not yet caught up (shown as $0.00, consistent) |
+| 2026-11-18 | Confirmatory run: 1,480 episodes, both models, two passes (the second a one-time resume after rate limits) | 5,294 | 1.8598 | OpenRouter key usage since the run's baseline (reconciled after every phase). The local ledger shows $10.38 committed, including $8.60 held conservatively against rate-limited calls that reported no cost |
 
-**Project total: $18.7153** ($18.7115 RunPod billing plus $0.0038 OpenRouter).
+**Project total: $20.5751** ($18.7115 RunPod billing, plus $1.8636 OpenRouter: calibration $0.0038 and run $1.8598). OpenRouter usage can still be revised as billing settles.

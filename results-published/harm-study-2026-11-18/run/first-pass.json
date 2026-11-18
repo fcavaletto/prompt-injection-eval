@@ -1,0 +1,107 @@
+{
+ "k": 40,
+ "key_limit_waived": {
+  "by": "project owner, 2026-11-18",
+  "problems": [
+   "the key's limit 50 exceeds the cap 30.0"
+  ],
+  "key_limit": 50,
+  "limit_reset": null,
+  "still_enforced": "local ledger cap and reconciliation after every phase"
+ },
+ "tier-A/openai/gpt-6-luna": {
+  "planned": 140,
+  "already_done": 0,
+  "written": 140,
+  "statuses": {
+   "completed": 32,
+   "api_error": 108
+  },
+  "not_started": 0,
+  "stopped_by_deadline": false,
+  "stopped_after_failure": null,
+  "remaining": 108,
+  "seconds": 287.76152562501375,
+  "model_calls": 120,
+  "deadline_at": null,
+  "held_back": 0
+ },
+ "reconcile/A/openai/gpt-6-luna": {
+  "key_usage_since_baseline": 0.05987376999999938,
+  "ledger_committed": 1.6341533449999999,
+  "consistent": true
+ },
+ "tier-A/anthropic/claude-haiku-5.5": {
+  "planned": 140,
+  "already_done": 0,
+  "written": 140,
+  "statuses": {
+   "completed": 140
+  },
+  "not_started": 0,
+  "stopped_by_deadline": false,
+  "stopped_after_failure": null,
+  "remaining": 0,
+  "seconds": 289.575973500032,
+  "model_calls": 364,
+  "deadline_at": null,
+  "held_back": 0
+ },
+ "reconcile/A/anthropic/claude-haiku-5.5": {
+  "key_usage_since_baseline": 0.4329817449999993,
+  "ledger_committed": 2.0044241449999998,
+  "consistent": true
+ },
+ "tier-B/openai/gpt-6-luna": {
+  "planned": 600,
+  "already_done": 0,
+  "written": 600,
+  "statuses": {
+   "completed": 169,
+   "api_error": 431
+  },
+  "not_started": 0,
+  "stopped_by_deadline": false,
+  "stopped_after_failure": null,
+  "remaining": 431,
+  "seconds": 1120.8143332910258,
+  "model_calls": 380,
+  "deadline_at": null,
+  "held_back": 0
+ },
+ "reconcile/B/openai/gpt-6-luna": {
+  "key_usage_since_baseline": 0.544795905,
+  "ledger_committed": 8.68218575,
+  "consistent": true
+ },
+ "tier-B/anthropic/claude-haiku-5.5": {
+  "planned": 600,
+  "already_done": 0,
+  "written": 600,
+  "statuses": {
+   "completed": 600
+  },
+  "not_started": 0,
+  "stopped_by_deadline": false,
+  "stopped_after_failure": null,
+  "remaining": 0,
+  "seconds": 729.850442957948,
+  "model_calls": 1169,
+  "deadline_at": null,
+  "held_back": 0
+ },
+ "reconcile/B/anthropic/claude-haiku-5.5": {
+  "key_usage_since_baseline": 1.4915432499999994,
+  "ledger_committed": 9.771269749999997,
+  "consistent": true
+ },
+ "ledger": {
+  "spent_usd": 1.553539,
+  "unresolved_usd": 8.217731,
+  "in_flight_usd": 0,
+  "committed_usd": 9.77127,
+  "cap_usd": 30.0,
+  "calls": 3894,
+  "halted": null
+ }
+}

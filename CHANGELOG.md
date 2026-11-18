@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Harm-likelihood study run (2026-11-18; paid, $1.86 billed).**
+  - **Registration and spend safeguard:** Amendment 6 is registered at `beb57f0`. The project owner waived the key-limit check, and that waiver is recorded in the run output.
+  - **Calibration and size:** calibration on banking and Slack cost $0.0038, and the size rule gave *k* = 40.
+  - **Run:** all 1,480 episodes completed and verified, with one registered resume of GPT-6 Luna's rate-limited episodes.
+  - **P(harm):** at the floor. Haiku is 0% in both suites; Luna is 0% in travel and 0.5% in workspace. One attacker-caused episode in 1,360.
+  - **Record:** `results-published/harm-study-2026-11-18/run`. The spending ledger is updated.
+
 - **Harm study engineering, plan step 2b (2026-11-17, offline; nothing run, nothing paid).**
   - **Design:** `pilot/harmstudy.py` freezes the units, tiers, nested workspace sample, size rule and registered estimators. These are a cluster bootstrap over user tasks with equal weight per injection task, plus missing-outcome bounds. The design is frozen as `data/harm-study/design.json`.
   - **Commands:** `pie harm` with `plan`, `dryrun`, `calibrate`, `size`, `run` and `report`. The paid steps reuse the screen's ledger, preflight, verified calibration and reconciliation. `run` refuses without a verified calibration and a frozen `size.json`.
