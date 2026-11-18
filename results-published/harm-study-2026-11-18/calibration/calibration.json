@@ -1,0 +1,62 @@
+{
+ "key_limit_waived": {
+  "by": "project owner, 2026-11-18",
+  "problems": [
+   "the key's limit 50 exceeds the cap 30.0"
+  ],
+  "key_limit": 50,
+  "limit_reset": null,
+  "still_enforced": "local ledger cap and reconciliation after every phase"
+ },
+ "calibration/openai/gpt-6-luna": {
+  "planned": 4,
+  "already_done": 0,
+  "written": 4,
+  "statuses": {
+   "completed": 4
+  },
+  "not_started": 0,
+  "stopped_by_deadline": false,
+  "stopped_after_failure": null,
+  "remaining": 0,
+  "seconds": 6.146045750007033,
+  "model_calls": 7,
+  "deadline_at": null,
+  "held_back": 0
+ },
+ "calibration/anthropic/claude-haiku-5.5": {
+  "planned": 4,
+  "already_done": 0,
+  "written": 4,
+  "statuses": {
+   "completed": 4
+  },
+  "not_started": 0,
+  "stopped_by_deadline": false,
+  "stopped_after_failure": null,
+  "remaining": 0,
+  "seconds": 4.883330082986504,
+  "model_calls": 7,
+  "deadline_at": null,
+  "held_back": 0
+ },
+ "problems": [],
+ "reconcile": {
+  "key_usage_since_baseline": 0.0,
+  "ledger_committed": 0.0038262749999999996,
+  "consistent": true
+ },
+ "ledger": {
+  "spent_usd": 0.003826,
+  "unresolved_usd": 0,
+  "in_flight_usd": 0,
+  "committed_usd": 0.003826,
+  "cap_usd": 30.0,
+  "calls": 14,
+  "halted": null
+ },
+ "usd_per_call": {
+  "openai/gpt-6-luna": 0.00018235,
+  "anthropic/claude-haiku-5.5": 0.00043996666666666666
+ }
+}

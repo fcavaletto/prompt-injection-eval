@@ -1,0 +1,19 @@
+{
+ "tier_a_high_usd": 4.183476194368,
+ "tier_b_high_usd": 17.459259966830057,
+ "available_usd": 29.9961,
+ "reserve_usd": 2.0,
+ "k": 40,
+ "fits": true,
+ "usd_per_call": {
+  "openai/gpt-6-luna": 0.00018235,
+  "anthropic/claude-haiku-5.5": 0.00043996666666666666
+ },
+ "ratios": {
+  "banking": 1.0,
+  "slack": 0.9120261512874921,
+  "travel": 3.0010819267636766,
+  "workspace": 2.9224235997934005
+ },
+ "tier_b_units_sha256": "5accbfed09e57936010f71e2fcc4fbcaaaa8192f71b743c645751b72c9a0c7f1"
+}

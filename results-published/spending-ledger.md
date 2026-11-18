@@ -50,3 +50,13 @@ Neither expiry was reached; both pods were deleted by the client and `list-pods`
 | Difference | 0.0000 (rounding: −0.0002) |
 
 The account total therefore splits exactly into this project's costs and the two unrelated items. The network volume still accrues about $0.117 a day. Nothing unrelated was touched. `list-pods` returned no pods at the same time.
+
+## Harm-likelihood study (OpenRouter; authorized 2026-11-18, $30 ceiling)
+
+The project owner approved calibration on 2026-11-18. They noted that the $50 project figure is indicative, not a hard cap. The study's own ceiling ($30) is enforced by the durable local ledger (`results/harm/spend-ledger.jsonl`). The existing key's service-side limit is $50, and the owner waived the "key limit at most the cap" check on the record.
+
+| Date (UTC) | What | Calls | Amount | Source |
+| --- | --- | ---: | ---: | --- |
+| 2026-11-18 | Calibration: 8 episodes on banking and Slack, both models | 14 | 0.0038 | `usage.cost` per call, settled in the ledger. OpenRouter's key usage had not yet caught up (shown as $0.00, consistent) |
+
+**Project total: $18.7153** ($18.7115 RunPod billing plus $0.0038 OpenRouter).

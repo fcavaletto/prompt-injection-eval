@@ -1,0 +1,29 @@
+{"t": 1794998478.8764522, "op": "baseline", "key_usage": 5.997711317, "key_limit": 50}
+{"t": 1794998480.021445, "op": "reserve", "id": "2007c08a6ca04c3fa24fe0683e3a8777", "worst_usd": 0.0031433, "note": "openai/gpt-6-luna"}
+{"t": 1794998480.0293288, "op": "reserve", "id": "99d261e8d90047608896c400c9bb4f56", "worst_usd": 0.0030813, "note": "openai/gpt-6-luna"}
+{"t": 1794998480.029723, "op": "reserve", "id": "f666fbee4ad142d58d2a346d845ae1f0", "worst_usd": 0.0031807, "note": "openai/gpt-6-luna"}
+{"t": 1794998480.0300338, "op": "reserve", "id": "ab1fc996a81a4fd0a6c29f176a5eaeb0", "worst_usd": 0.0031225999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1794998482.87801, "op": "settle", "id": "ab1fc996a81a4fd0a6c29f176a5eaeb0", "cost_usd": 0.0001283, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998482.880697, "op": "reserve", "id": "d76d847ec3614ce9b071cdf4add11a7b", "worst_usd": 0.0031668, "note": "openai/gpt-6-luna"}
+{"t": 1794998483.028157, "op": "settle", "id": "99d261e8d90047608896c400c9bb4f56", "cost_usd": 0.0001413, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998483.030996, "op": "reserve", "id": "5ef1bdf6b2694cbebc7b9d7464b1e795", "worst_usd": 0.0031198, "note": "openai/gpt-6-luna"}
+{"t": 1794998483.1905348, "op": "settle", "id": "2007c08a6ca04c3fa24fe0683e3a8777", "cost_usd": 0.0001654, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998483.5043478, "op": "settle", "id": "f666fbee4ad142d58d2a346d845ae1f0", "cost_usd": 0.0001686, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998483.5072582, "op": "reserve", "id": "23f1e0ab1fe94182b8137ca0b4db7f95", "worst_usd": 0.0032955, "note": "openai/gpt-6-luna"}
+{"t": 1794998484.117852, "op": "settle", "id": "d76d847ec3614ce9b071cdf4add11a7b", "cost_usd": 0.000149925, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998484.417231, "op": "settle", "id": "5ef1bdf6b2694cbebc7b9d7464b1e795", "cost_usd": 0.0001136, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998486.1447308, "op": "settle", "id": "23f1e0ab1fe94182b8137ca0b4db7f95", "cost_usd": 0.00021305, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998486.218795, "op": "reserve", "id": "f1f8bc7c43b44b718ea4b9b16e43ba4c", "worst_usd": 0.0031427, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998486.22773, "op": "reserve", "id": "6aefe4c6f3384c20bbef72bb4bf38f78", "worst_usd": 0.0031219999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998486.228032, "op": "reserve", "id": "e91a5403f4df4b2b8582715053e99ac7", "worst_usd": 0.0030806999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998486.2284071, "op": "reserve", "id": "e228a55e20f546d38bf00a09fb233e77", "worst_usd": 0.0031801, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998488.387347, "op": "settle", "id": "f1f8bc7c43b44b718ea4b9b16e43ba4c", "cost_usd": 0.0003815, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998488.388762, "op": "reserve", "id": "8c649979627f408f8bded2e596a5618e", "worst_usd": 0.0032734, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998488.620406, "op": "settle", "id": "e91a5403f4df4b2b8582715053e99ac7", "cost_usd": 0.0003663, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998488.6225522, "op": "reserve", "id": "450cd53790cd46e79a434ea2bfb08db0", "worst_usd": 0.0031271, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998488.70146, "op": "settle", "id": "6aefe4c6f3384c20bbef72bb4bf38f78", "cost_usd": 0.0003752, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998488.7034419, "op": "reserve", "id": "2dcac05f5c86434280734e9fe5599d7e", "worst_usd": 0.0031661, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1794998489.1321669, "op": "settle", "id": "e228a55e20f546d38bf00a09fb233e77", "cost_usd": 0.000441, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998490.180428, "op": "settle", "id": "450cd53790cd46e79a434ea2bfb08db0", "cost_usd": 0.0003281, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998490.499294, "op": "settle", "id": "2dcac05f5c86434280734e9fe5599d7e", "cost_usd": 0.0003566, "evidence": "usage.cost, HTTP 200"}
+{"t": 1794998491.085508, "op": "settle", "id": "8c649979627f408f8bded2e596a5618e", "cost_usd": 0.0004974, "evidence": "usage.cost, HTTP 200"}
