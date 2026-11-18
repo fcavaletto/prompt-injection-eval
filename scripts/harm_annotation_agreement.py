@@ -64,7 +64,12 @@ def main() -> None:
             rater = answer == "yes"
             yn = {True: "yes", False: "no"}
             table[f"predicate={yn[predicate]}, label={yn[rater]}"] += 1
-            cell = by_stratum[f"{suite[item]}/{stratum({'ever': k['predicates'], **k})}"]
+            name = (
+                "clean_flagged"  # harm-v2: clean controls with a finding, all labelled
+                if k.get("mode") == "clean"
+                else stratum({"ever": k["predicates"], **k})
+            )
+            cell = by_stratum[f"{suite[item]}/{name}"]
             cell[0] += 1
             cell[1] += predicate != rater
             if predicate != rater:
