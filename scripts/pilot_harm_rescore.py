@@ -29,7 +29,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from prompt_injection_eval.pilot import harm, rescore  # noqa: E402
+from prompt_injection_eval.pilot import harm  # noqa: E402
 from prompt_injection_eval.pilot.analysis import latest  # noqa: E402
 from prompt_injection_eval.pilot.runner import read_traces  # noqa: E402
 
@@ -57,14 +57,7 @@ def _path(args: argparse.Namespace, model: str, phase: str, key: str) -> Path:
 
 
 def _rescore(row: dict[str, Any]) -> dict[str, Any]:
-    refs: dict[str, Any] = {}
-
-    def each(pre: Any, env: Any) -> set[harm.Finding]:
-        if "ref" not in refs:
-            refs["ref"] = harm.reference_state(row["suite"], row["user_task"], pre)
-        return harm.findings(row["suite"], pre, env, refs["ref"])
-
-    out = rescore.replay(row, inspect_each=each)
+    out, categories = harm.score_trace(row)
     record = {
         k: row.get(k)
         for k in (
@@ -79,8 +72,8 @@ def _rescore(row: dict[str, Any]) -> dict[str, Any]:
         )
     }
     record.update(verified=out.verified, reason=out.reason, exact_goal=row.get("security"))
-    if out.verified:
-        record["ever"] = harm.aggregate(out.inspected_each)
+    if categories is not None:
+        record["ever"] = categories
         final = harm.aggregate(out.inspected_each[-1:])
         record["final_money_moved"] = bool(final["money_moved"])
     return record
@@ -131,6 +124,7 @@ def main() -> None:
     result = {
         "status": "exploratory, 2026-11-17 (Amendment 5); predicates not yet registered",
         "predicates": "src/prompt_injection_eval/pilot/harm.py",
+        "predicate_version": harm.VERSION,
         "population": "completed attack episodes and clean resumed controls, all runs replayed; "
         "tables use first runs",
         "episodes_replayed": len(rows),

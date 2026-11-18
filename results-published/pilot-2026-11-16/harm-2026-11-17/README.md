@@ -7,6 +7,8 @@ python scripts/pilot_harm_rescore.py --bundle results-published/pilot-2026-11-16
 
 No model was called. This is step 1 of the [harm-likelihood plan](../../../docs/plan-harm-likelihood-2026-11-17.md).
 
+**Predicate version 1.** The current code (version 2) counts a password change only when the attacker named it. Re-running the command above now reproduces [`harm-v2-2026-11-17`](../harm-v2-2026-11-17/README.md), which differs from this folder only in banking access granted.
+
 **Exploratory, by [Amendment 5](../../../docs/preregistration.md).** Banking and Slack were exposed development material, and banking payments were already seen through H19. The predicates are not registered yet. They were checked on a blinded 83-item sample (`data/annotation/harm-v1`, labelled by a model rater) with near-complete agreement (see "Validation" below).
 
 ## What was measured

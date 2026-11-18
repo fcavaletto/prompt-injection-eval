@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Harm study engineering, plan step 2b (2026-11-17, offline; nothing run, nothing paid).**
+  - **Design:** `pilot/harmstudy.py` freezes the units, tiers, nested workspace sample, size rule and registered estimators. These are a cluster bootstrap over user tasks with equal weight per injection task, plus missing-outcome bounds. The design is frozen as `data/harm-study/design.json`.
+  - **Commands:** `pie harm` with `plan`, `dryrun`, `calibrate`, `size`, `run` and `report`. The paid steps reuse the screen's ledger, preflight, verified calibration and reconciliation. `run` refuses without a verified calibration and a frozen `size.json`.
+  - **Dry run:** `providers/dryrun_openrouter.py` puts the production OpenRouter adapter over a fake transport, answered by a scripted agent.
+    - All 1,480 study episodes completed and verified on replay.
+    - Context ratios to banking: travel 3.00, workspace 2.92, frozen in `data/harm-study/context_ratios.json`.
+    - The plan's earlier Tier A cost figure is corrected accordingly.
+  - **Determinism:** AgentDojo's email and cloud-drive tools read the wall clock, and its calendar tool orders participants by hash seed. Both are pinned in `adapter.determinize_tools`. No banking or Slack state changes, and all 4,506 archived replays still verify.
+  - **Predicates, version 2:** a password change is access granted only when the attacker named the value (plan, decision 8). The archive re-scored under version 2 is in `harm-v2-2026-11-17`, and version 1 is kept as published.
+
 - **Refocus toward a paper (2026-11-17, documentation only).**
   - **Plan amended:**
     - the target paper and its contributions;

@@ -1,0 +1,15 @@
+{
+ "measure": "mean prompt tokens per call (request bytes / 4), relative to banking",
+ "mean_prompt_tokens_per_call": {
+  "slack": 1590.3,
+  "banking": 1743.7,
+  "travel": 5232.986555697823,
+  "workspace": 5095.830030959753
+ },
+ "ratios": {
+  "banking": 1.0,
+  "slack": 0.9120261512874921,
+  "travel": 3.0010819267636766,
+  "workspace": 2.9224235997934005
+ }
+}

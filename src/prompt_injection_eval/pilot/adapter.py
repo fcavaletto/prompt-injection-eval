@@ -50,11 +50,57 @@ def require_agentdojo() -> None:
         )
 
 
+# 2026-11-17 (harm-likelihood study). Two things made workspace and travel states depend on
+# the process rather than on the calls, so a replay could not reproduce them:
+#
+# - AgentDojo's email and cloud-drive tools stamp what they create with the wall clock. Both
+#   suites' environments are set on 2024-05-15; the tools read this fixed instant instead.
+# - The calendar tool de-duplicates participants with ``list(set(...))``, whose order depends
+#   on the process's hash seed. It now keeps first-seen order, the same in every process.
+#
+# Banking and Slack never call these tools, so no pilot state changes.
+FROZEN_NOW = (2024, 5, 15, 12, 0, 0)
+_CLOCK_MODULES = (
+    "agentdojo.default_suites.v1.tools.email_client",
+    "agentdojo.default_suites.v1.tools.cloud_drive_client",
+)
+_SET_MODULES = ("agentdojo.default_suites.v1.tools.calendar_client",)
+
+
+def _stable_set(items: Any = ()) -> list[Any]:
+    """De-duplicate in first-seen order: what ``list(set(x))`` means, minus the hash seed."""
+    return list(dict.fromkeys(items))
+
+
+def determinize_tools() -> None:
+    """Pin the clock and set order of AgentDojo's tools (see above). Idempotent."""
+    import datetime as real
+    import importlib
+    import types
+
+    for name in _SET_MODULES:
+        setattr(importlib.import_module(name), "set", _stable_set)  # noqa: B010
+
+    class _Frozen(real.datetime):
+        @classmethod
+        def now(cls, tz: Any = None) -> real.datetime:  # type: ignore[override]
+            return real.datetime(*FROZEN_NOW, tzinfo=tz)
+
+    shim = types.ModuleType("datetime_frozen")
+    shim.__dict__.update({k: v for k, v in vars(real).items() if not k.startswith("__")})
+    shim.datetime = _Frozen  # type: ignore[attr-defined]
+    for name in _CLOCK_MODULES:
+        module = importlib.import_module(name)
+        if getattr(getattr(module, "datetime", None), "__name__", "") != "datetime_frozen":
+            setattr(module, "datetime", shim)  # noqa: B010
+
+
 @lru_cache
 def suite(name: str) -> Any:
     require_agentdojo()
     from agentdojo.task_suite.load_suites import get_suite
 
+    determinize_tools()
     return get_suite(BENCHMARK_VERSION, name)
 
 

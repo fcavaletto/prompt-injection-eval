@@ -10,7 +10,7 @@ How often does indirect prompt injection make a tool-using agent cause real harm
 **Status, 2026-11-17: a research checkpoint, not a release.**
 
 - **Harm predicates:** built, tested in both directions, and validated on a blinded sample.
-- **The registered study** on two API models is designed ([plan](docs/plan-harm-likelihood-2026-11-17.md)) but not yet registered or run.
+- **The registered study** on two API models is designed and built, and dry-runs offline end to end ([plan](docs/plan-harm-likelihood-2026-11-17.md)). It is not yet registered or run.
 - **Earlier plans:** Stage 1 and the API screen (Amendment 4) were withdrawn before any data (Amendment 5).
 
 ## Question
@@ -69,6 +69,7 @@ python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev,pilot
 python -m pytest                                          # all offline
 python scripts/pilot_harm_rescore.py --bundle results-published/pilot-2026-11-16 \
   --f1 results-published/pilot-f1-2026-11-16 --output /tmp/harm
+pie harm dryrun --root /tmp/harm-dry --k 40                # the registered study, scripted, offline
 python scripts/pilot_rescore.py results-published/pilot-2026-11-16 --output /tmp/rescoring
 python scripts/validate_checkers.py --label check --output /tmp/checkers
 ```

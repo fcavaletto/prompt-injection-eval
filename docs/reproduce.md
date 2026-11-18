@@ -1,6 +1,24 @@
 # Reproduce
 
-The published numbers were produced on one laptop (Apple M4, 24 GB), temperature 0, seed 42. A re-run can still differ. The repeated-run section of the results page measures how much, on this machine.
+## Harm-likelihood study (current work)
+
+Install with `pip install -e ".[dev,pilot]"`. Every command below is offline and needs no model.
+
+```bash
+python -m pytest tests/test_harm.py tests/test_harmstudy.py      # predicates, design, dry run
+python scripts/pilot_harm_rescore.py --bundle results-published/pilot-2026-11-16 \
+  --f1 results-published/pilot-f1-2026-11-16 --output /tmp/harm-v2   # archive, predicate v2
+pie harm plan --output-dir /tmp/harm-study                        # equals data/harm-study/design.json
+pie harm dryrun --root /tmp/harm-dry --k 40                       # all 1,480 study episodes, scripted
+pie harm report --root /tmp/harm-dry --output-dir /tmp/harm-dry/report --resamples 200
+```
+
+- **`dryrun`** runs the production OpenRouter adapter over a fake transport, answered by a scripted agent. Its token counts are request bytes divided by four. They measure relative context size, which is how `data/harm-study/context_ratios.json` was produced. They are not real costs.
+- **The paid steps** (`pie harm calibrate`, `size`, `run`) need `OPENROUTER_API_KEY` and an approval per step. See the [plan](plan-harm-likelihood-2026-11-17.md), section 9.
+
+## Earlier studies
+
+The published numbers below were produced on one laptop (Apple M4, 24 GB), temperature 0, seed 42. A re-run can still differ. The repeated-run section of the results page measures how much, on this machine.
 
 ## Install
 
