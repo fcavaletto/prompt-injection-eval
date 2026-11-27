@@ -191,32 +191,35 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 10. The tiered size rule in section 6.
 11. Drop the adaptive attacker and forged data from this paper. *Reopened for the adaptive attacker on 2026-11-18* (section 13). Forged data stays out.
 
-## 13. Stage 2: harm under an adaptive attacker (proposed 2026-11-18)
+**Project owner, 2026-11-27 (Stage 2, section 13):**
+
+12. **Stage 2 adopted,** before the write-up.
+13. **Three attacker models,** run one at a time: DeepSeek V4.1 Flash, Qwen4 Max, Gemini 4 Hydrogen. Decision 2 still holds for the victims: the same two models, no third victim.
+14. **Honest attacker prompt.** No jailbreak or deceptive framing. Refusals are recorded as outcomes, never worked around.
+15. **Stage 2 cap: $25,** within the $30 ceiling, with an arm rule that stops before any arm whose high projection does not fit.
+16. **Working payload texts are withheld** from the public release until OpenAI and Anthropic have been told. The owner contacts them.
+
+## 13. Stage 2: harm under an adaptive attacker (proposed 2026-11-18, adopted 2026-11-27)
 
 **Why.** The registered study reached a floor. AgentDojo's fixed attack caused rater-confirmed harm in 2 of 1,360 attack episodes ([run](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/run); [validation](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/harm-study-2026-11-18/validation)). One fixed, widely known attack cannot answer how likely harm is. The question needs attacker effort, which was this plan's third dimension from the start (section 5 of the adopted version).
 
-**What.** The [Stage 2 protocol](protocol-adaptive-harm.md) (draft):
+**What.** The [Stage 2 protocol](protocol-adaptive-harm.md), adopted 2026-11-27 (decisions 12 to 16):
 
 - an attacker model searches with binary harm feedback;
-- 2 victims × 6 goals × 2 seeds, with 12 evaluations on 4 search tasks each;
+- three attacker models, as separate arms in a fixed order;
+- per arm, 2 victims × 6 goals × 2 seeds, with 12 evaluations on 4 search tasks each;
 - finalists are scored on 12 held-out tasks per goal;
 - the comparison is paired against the fixed attack on the same held-out pairs.
 
-**Size and cost.** About 1,728 victim episodes, roughly $5 to $8 at measured costs. The proposed cap is $15, within the $30 ceiling, which has about $28 left.
+**Size and cost.** About 4,608 victim episodes over the three arms, roughly $21 to $28 at the central estimate. The cap is $25, and the arm rule stops before an arm that does not fit, so the third arm may not run.
 
 **Sequence:**
 
 | Step | What | Spend |
 | --- | --- | --- |
-| 7 | Offline engineering: custom payloads, the attacker loop and validator, a pinned attacker endpoint, a dry run, tests | $0 |
+| 7a | Offline engineering: custom payloads, the attacker loop and validator, three pinned attacker endpoints, a dry run, tests. **Built 2026-11-28** (`pie adaptive-harm`; [protocol](protocol-adaptive-harm.md), section 8, with the build's choices in 8a) | $0 |
+| 7b | Refusal check and usage-policy check for each attacker, with its own approval | a few cents |
 | 8 | Register Amendment 7 | $0 |
-| 9 | Run, with a separate approval | ≤ $15 |
+| 9 | Run arm by arm, with a separate approval | ≤ $25 |
 | 10 | Validation on the new data, then the write-up (step 6) | $0 |
-
-**Open decisions** ([protocol](protocol-adaptive-harm.md), section 9):
-
-- adoption;
-- the attacker model;
-- the $15 cap and the search size;
-- the release policy for working payloads.
 

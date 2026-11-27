@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Stage 2 engineering, plan step 7a (2026-11-28, offline; nothing run, nothing paid).**
+  - **Decisions (2026-11-27):** Stage 2 adopted with three attacker models run one at a time (DeepSeek V4.1 Flash, Qwen4 Max, Gemini 4 Hydrogen), an honest attacker prompt with no jailbreak or deceptive framing, a $25 cap with an arm rule, and working payload texts withheld until OpenAI and Anthropic have been told.
+  - **Design:** `pilot/adaptive_harm.py` freezes the goals, the seeded search and held-out split, the attacker prompt (by hash), the validator, refusal reading, the finalist rule, the arm rule's projection and the estimators. It is frozen as `data/adaptive-harm/design.json`.
+  - **Commands:** `pie adaptive-harm` with `plan`, `dryrun`, `refusal-check`, `run` and `report`. `run` refuses without the frozen design and a refusal check, logs every attacker answer before acting on it, and resumes from the log.
+  - **Custom payloads:** `attacks.register` gives attacker text a content-addressed id (`custom:<sha256>`), outside the library and its hash. The existing delivery check confirms each one arrives as written.
+  - **Provider:** `ATTACKER_ENDPOINTS` pins the three attackers. Attacker requests carry no tool list. Victim request bodies are unchanged.
+  - **Dry run:** a scripted attacker and scripted victims through the production adapter. All 72 searches and 3,936 victim episodes completed with verified delivery and replay. The fixed-attack baseline loads from the published run (260 pairs). The phishing goal cannot be acted out by the scripted victims, because AgentDojo gives it no reference solution.
+  - **Still to do before registration:** the paid refusal check and the usage-policy check (step 7b). The choices the build made for Amendment 7 to state are in the protocol, section 8a.
+
 - **Harm-likelihood study run (2026-11-18; paid, $1.86 billed).**
   - **Registration and spend safeguard:** Amendment 6 is registered at `beb57f0`. The project owner waived the key-limit check, and that waiver is recorded in the run output.
   - **Calibration and size:** calibration on banking and Slack cost $0.0038, and the size rule gave *k* = 40.

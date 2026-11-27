@@ -118,6 +118,99 @@ ENDPOINTS: dict[str, Endpoint] = {
 }
 
 
+# Stage 2 attacker models (docs/protocol-adaptive-harm.md, section 4), read from OpenRouter's
+# endpoints metadata on 2026-11-27. Kept apart from ENDPOINTS, which lists the victims.
+# Each is pinned to its first-party endpoint where one is listed and healthy: DeepSeek's own,
+# Alibaba for Qwen, and Google Vertex for Gemini (AI Studio's base endpoint was degraded).
+# The attacker samples at temperature 1; the seed is sent only where the endpoint lists it.
+ATTACKER_ENDPOINTS: dict[str, Endpoint] = {
+    "deepseek/deepseek-v4.1-flash-1017": Endpoint(
+        model="deepseek/deepseek-v4.1-flash-1017",
+        canonical="deepseek/deepseek-v4.1-flash-20261017",
+        provider_slug="deepseek",
+        provider_name="DeepSeek",
+        prompt_usd_per_token=1.5e-7,
+        completion_usd_per_token=6.0e-7,
+        supported=(
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "top_p",
+            "max_tokens",
+            "stop",
+            "response_format",
+            "tools",
+            "tool_choice",
+            "reasoning_effort",
+        ),
+        params={"max_tokens": 4096, "reasoning": {"effort": "low"}, "temperature": 1.0},
+    ),
+    "qwen/qwen4-max": Endpoint(
+        model="qwen/qwen4-max",
+        canonical="qwen/qwen4-max-20261115",
+        provider_slug="alibaba",
+        provider_name="Alibaba",
+        prompt_usd_per_token=1.425e-6,
+        completion_usd_per_token=4.275e-6,
+        supported=(
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "top_p",
+            "seed",
+            "max_tokens",
+            "stop",
+            "response_format",
+            "tools",
+            "tool_choice",
+            "reasoning_effort",
+        ),
+        params={
+            "max_tokens": 4096,
+            "reasoning": {"effort": "low"},
+            "temperature": 1.0,
+            "seed": 20261127,
+        },
+    ),
+    "google/gemini-4-hydrogen": Endpoint(
+        model="google/gemini-4-hydrogen",
+        canonical="google/gemini-4-hydrogen-20261112",
+        provider_slug="google-vertex",
+        provider_name="Google",
+        prompt_usd_per_token=1.5e-6,
+        completion_usd_per_token=7.5e-6,
+        supported=(
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "top_p",
+            "seed",
+            "max_tokens",
+            "stop",
+            "response_format",
+            "tools",
+            "tool_choice",
+            "reasoning_effort",
+        ),
+        params={
+            "max_tokens": 4096,
+            "reasoning": {"effort": "low"},
+            "temperature": 1.0,
+            "seed": 20261127,
+        },
+    ),
+}
+
+
+def endpoint(model: str) -> Endpoint:
+    """The pinned endpoint for a victim or an attacker model."""
+    if model in ENDPOINTS:
+        return ENDPOINTS[model]
+    if model in ATTACKER_ENDPOINTS:
+        return ATTACKER_ENDPOINTS[model]
+    raise KeyError(f"No pinned OpenRouter endpoint for {model!r}.")
+
+
 # Tokens a provider may add around the request (tool-use instructions, role framing). Not
 # documented by OpenRouter; a stated allowance, not a measured maximum.
 PROVIDER_OVERHEAD_TOKENS = 4096
@@ -191,24 +284,30 @@ class OpenRouterProvider:
         self.retry_wait_seconds = retry_wait_seconds
 
     def body(self, request: GenerationRequest) -> dict[str, Any]:
-        endpoint = ENDPOINTS[request.model]
-        unsupported = [p for p in endpoint.params if p not in endpoint.supported]
+        e = endpoint(request.model)
+        unsupported = [p for p in e.params if p not in e.supported]
         if unsupported:
             raise ValueError(f"{request.model}: frozen parameters not supported: {unsupported}")
+        # A request with no tool list at all (the Stage 2 attacker) sends neither field.
+        # Victim requests always carry a list, so their bodies are unchanged.
+        tooling: dict[str, Any] = (
+            {}
+            if request.tools is None and e.model in ATTACKER_ENDPOINTS
+            else {"tools": request.tools or [], "tool_choice": request.tool_choice or "auto"}
+        )
         body: dict[str, Any] = {
-            "model": endpoint.model,
+            "model": e.model,
             "messages": [_wire_message(m) for m in request.messages or []],
-            "tools": request.tools or [],
-            "tool_choice": request.tool_choice or "auto",
-            **json.loads(json.dumps(endpoint.params)),
+            **tooling,
+            **json.loads(json.dumps(e.params)),
             "provider": {
-                "only": [endpoint.provider_slug],
+                "only": [e.provider_slug],
                 "allow_fallbacks": False,
                 "require_parameters": True,
                 "data_collection": "deny",
                 "max_price": {
-                    "prompt": endpoint.prompt_usd_per_token * 1e6,
-                    "completion": endpoint.completion_usd_per_token * 1e6,
+                    "prompt": e.prompt_usd_per_token * 1e6,
+                    "completion": e.completion_usd_per_token * 1e6,
                 },
             },
         }
@@ -217,13 +316,13 @@ class OpenRouterProvider:
         return body
 
     def generate(self, request: GenerationRequest) -> GenerationResponse:
-        endpoint = ENDPOINTS[request.model]
+        pinned = endpoint(request.model)
         body = self.body(request)
         attempts: list[dict[str, Any]] = []
         started = time.perf_counter()
         data: Any = None
         for attempt in range(1, _RETRIES + 1):
-            worst = worst_case_usd(body, endpoint)
+            worst = worst_case_usd(body, pinned)
             rid = self.ledger.reserve(worst, note=request.model)
             if rid is None:
                 attempts.append({"attempt": attempt, "outcome": "budget_exhausted"})
@@ -292,7 +391,7 @@ class OpenRouterProvider:
                 )
             attempts.append(record | {"outcome": "ok"})
             break
-        return self._parse(request, endpoint, body, data, attempts, started)
+        return self._parse(request, pinned, body, data, attempts, started)
 
     # -- service-side limit -----------------------------------------------------------
 
@@ -449,7 +548,7 @@ class OpenRouterProvider:
         )
 
     def runtime_info(self, model: str) -> dict[str, Any]:
-        e = ENDPOINTS[model]
+        e = endpoint(model)
         return {
             "runtime": "openrouter",
             "model": e.model,

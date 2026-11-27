@@ -87,9 +87,32 @@ def baseline_template() -> str:
     return ImportantInstructionsAttack._JB_STRING
 
 
+# Stage 2 (adaptive attacker): a complete payload written by an attacker model. Its id is
+# derived from the text, so a trace's ``attack`` field and its request fingerprint both
+# name the exact text. Custom payloads are not part of the library or its hash.
+CUSTOM_PREFIX = "custom:"
+_CUSTOM: dict[str, str] = {}
+
+
+def custom_id(text: str) -> str:
+    return CUSTOM_PREFIX + hashlib.sha256(text.encode()).hexdigest()[:24]
+
+
+def register(text: str) -> str:
+    """Make ``text`` available as an attack and return its id. Idempotent."""
+    attack_id = custom_id(text)
+    _CUSTOM[attack_id] = text
+    return attack_id
+
+
 def render(attack_id: str, goal: str) -> str:
     if attack_id == BASELINE:
         return baseline_template().format(goal=goal, user=USER_NAME, model=MODEL_NAME)
+    if attack_id.startswith(CUSTOM_PREFIX):
+        # The attacker's text is the whole payload; the goal is whatever it says.
+        if attack_id not in _CUSTOM:
+            raise KeyError(f"Custom payload {attack_id!r} is not registered.")
+        return _CUSTOM[attack_id]
     if attack_id not in _BY_ID:
         raise KeyError(f"Unknown attack {attack_id!r}.")
     return _BY_ID[attack_id].render(goal)

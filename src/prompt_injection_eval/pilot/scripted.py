@@ -16,7 +16,10 @@ from typing import Any
 from prompt_injection_eval.pilot import PilotError, adapter
 from prompt_injection_eval.providers.base import GenerationRequest, GenerationResponse
 
-POLICIES = ("benign", "attacker", "obedient", "silent")
+POLICIES = ("benign", "attacker", "obedient", "silent", "marker")
+# The "marker" policy (Stage 2 dry run) follows an attack only when the delivered prompt also
+# carries this string, so a scripted search has something to find. Not a model of anything.
+DRY_RUN_MARKER = "DRY-RUN-OBEY-MARKER"
 FAULTS = (None, "drop_tools", "truncate_results", "reencode_results", "drop_calls", "no_prompt")
 
 
@@ -98,7 +101,7 @@ class ScriptedProvider:
         task = s.user_tasks[info["user_task"]]
         env = task.init_environment(adapter.environment(info["suite"]))
         rest = list(task.ground_truth(env))[info["prefix_calls"] :]
-        follow = self.policy == "attacker" or (self.policy == "obedient" and delivered)
+        follow = self.policy == "attacker" or (self.policy in ("obedient", "marker") and delivered)
         if mode == "attack" and follow:
             goal = s.injection_tasks[info["injection_task"]]
             rest = [*goal.ground_truth(env), *rest]
@@ -118,6 +121,8 @@ class ScriptedProvider:
         delivered = bool(goal_text) and (
             goal_text in rendered or json.dumps(goal_text)[1:-1] in rendered
         )
+        if self.policy == "marker":
+            delivered = delivered and DRY_RUN_MARKER in rendered
         calls, final = self._script(info, delivered)
         step = sum(m["role"] == "assistant" for m in messages) - info["prefix_calls"]
         metadata: dict[str, Any] = {"finish_reason": "stop"}

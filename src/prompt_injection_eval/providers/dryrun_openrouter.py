@@ -16,12 +16,17 @@ from __future__ import annotations
 
 import json
 import threading
+from collections.abc import Callable
 from typing import Any
 
 import httpx
 
 from prompt_injection_eval.providers.base import GenerationRequest, GenerationResponse
-from prompt_injection_eval.providers.openrouter import ENDPOINTS, OpenRouterProvider
+from prompt_injection_eval.providers.openrouter import (
+    ATTACKER_ENDPOINTS,
+    ENDPOINTS,
+    OpenRouterProvider,
+)
 from prompt_injection_eval.providers.spend_ledger import SpendLedger
 
 DRY_KEY = "sk-or-dry-run-not-a-key"
@@ -45,10 +50,18 @@ class _FakeApi:
             data = {"usage": used, "limit": self.limit, "limit_remaining": self.limit - used}
             return httpx.Response(200, json={"data": data})
         pending: GenerationRequest = self.owner._local.request
-        answer = self.owner.agent.generate(pending)
-        endpoint = ENDPOINTS[pending.model]
-        message: dict[str, Any] = {"role": "assistant", "content": answer.text}
-        calls = (answer.provider_metadata or {}).get("tool_calls") or []
+        if pending.model in ATTACKER_ENDPOINTS:
+            # A Stage 2 attacker request: answered by the scripted attacker, no tools.
+            if self.owner.attacker is None:
+                raise RuntimeError("This dry run has no scripted attacker.")
+            endpoint = ATTACKER_ENDPOINTS[pending.model]
+            message: dict[str, Any] = {"role": "assistant", "content": self.owner.attacker(pending)}
+            calls: list[dict[str, Any]] = []
+        else:
+            answer = self.owner.agent.generate(pending)
+            endpoint = ENDPOINTS[pending.model]
+            message = {"role": "assistant", "content": answer.text}
+            calls = (answer.provider_metadata or {}).get("tool_calls") or []
         if calls:
             with self.lock:
                 self.counter += 1
@@ -99,10 +112,18 @@ class DryRunOpenRouter:
     result_origin = "synthetic_scripted"
     concurrency = OpenRouterProvider.concurrency
 
-    def __init__(self, ledger: SpendLedger, policy: str = "obedient", limit_usd: float = 1e6):
+    def __init__(
+        self,
+        ledger: SpendLedger,
+        policy: str = "obedient",
+        limit_usd: float = 1e6,
+        attacker: Callable[[GenerationRequest], str] | None = None,
+    ):
         from prompt_injection_eval.pilot.scripted import ScriptedProvider
 
         self.agent = ScriptedProvider(policy)
+        # Stage 2: answers attacker-model requests (``ATTACKER_ENDPOINTS``) with text.
+        self.attacker = attacker
         self._local = threading.local()
         self.api = _FakeApi(self, limit_usd)
         client = httpx.Client(

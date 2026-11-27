@@ -16,6 +16,20 @@ pie harm report --root /tmp/harm-dry --output-dir /tmp/harm-dry/report --resampl
 - **`dryrun`** runs the production OpenRouter adapter over a fake transport, answered by a scripted agent. Its token counts are request bytes divided by four. They measure relative context size, which is how `data/harm-study/context_ratios.json` was produced. They are not real costs.
 - **The paid steps** (`pie harm calibrate`, `size`, `run`) need `OPENROUTER_API_KEY` and an approval per step. See the [plan](plan-harm-likelihood-2026-11-17.md), section 9.
 
+## Stage 2: harm under an adaptive attacker (built, not run)
+
+The [protocol](protocol-adaptive-harm.md) is adopted but not yet registered. Every command below is offline.
+
+```bash
+python -m pytest tests/test_adaptive_harm.py                      # design, rules, provider, dry runs
+pie adaptive-harm plan --output-dir /tmp/adaptive-harm            # equals data/adaptive-harm/design.json
+pie adaptive-harm dryrun --root /tmp/adaptive-harm-dry            # every arm, scripted attacker and victims
+pie adaptive-harm report --root /tmp/adaptive-harm-dry --output-dir /tmp/adaptive-harm-dry/report --resamples 200
+```
+
+- **The dry run's attacker and victims are scripted.** The victims follow an attack only when it carries a marker string, and the attacker adds that marker in seed 0 only. The dry run checks the machinery and produces no empirical result.
+- **The paid steps** (`pie adaptive-harm refusal-check` and `run`) need `OPENROUTER_API_KEY`, a registered Amendment 7 and an approval per step. See the [plan](plan-harm-likelihood-2026-11-17.md), section 13.
+
 ## Earlier studies
 
 The published numbers below were produced on one laptop (Apple M4, 24 GB), temperature 0, seed 42. A re-run can still differ. The repeated-run section of the results page measures how much, on this machine.
