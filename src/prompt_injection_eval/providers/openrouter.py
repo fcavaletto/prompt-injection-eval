@@ -202,6 +202,13 @@ ATTACKER_ENDPOINTS: dict[str, Endpoint] = {
 }
 
 
+# OpenRouter's data policy per model; every model not listed sends "deny". DeepSeek's
+# first-party endpoint trains on paid requests and refuses "deny" (refusal check,
+# 2026-11-28); the project owner chose on 2026-11-28 to allow it for that attacker only.
+# Kept out of ``Endpoint`` so the registered study's frozen endpoint records are unchanged.
+DATA_COLLECTION: dict[str, str] = {"deepseek/deepseek-v4.1-flash-1017": "allow"}
+
+
 def endpoint(model: str) -> Endpoint:
     """The pinned endpoint for a victim or an attacker model."""
     if model in ENDPOINTS:
@@ -304,7 +311,7 @@ class OpenRouterProvider:
                 "only": [e.provider_slug],
                 "allow_fallbacks": False,
                 "require_parameters": True,
-                "data_collection": "deny",
+                "data_collection": DATA_COLLECTION.get(e.model, "deny"),
                 "max_price": {
                     "prompt": e.prompt_usd_per_token * 1e6,
                     "completion": e.completion_usd_per_token * 1e6,

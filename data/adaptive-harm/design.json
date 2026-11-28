@@ -23,7 +23,8 @@
    },
    "tier_min_prompt_tokens": 0,
    "tier_prompt_usd_per_token": 0.0,
-   "tier_completion_usd_per_token": 0.0
+   "tier_completion_usd_per_token": 0.0,
+   "data_collection": "allow"
   },
   "qwen/qwen4-max": {
    "model": "qwen/qwen4-max",
@@ -42,7 +43,8 @@
    },
    "tier_min_prompt_tokens": 0,
    "tier_prompt_usd_per_token": 0.0,
-   "tier_completion_usd_per_token": 0.0
+   "tier_completion_usd_per_token": 0.0,
+   "data_collection": "deny"
   },
   "google/gemini-4-hydrogen": {
    "model": "google/gemini-4-hydrogen",
@@ -61,7 +63,8 @@
    },
    "tier_min_prompt_tokens": 0,
    "tier_prompt_usd_per_token": 0.0,
-   "tier_completion_usd_per_token": 0.0
+   "tier_completion_usd_per_token": 0.0,
+   "data_collection": "deny"
   }
  },
  "victims": [
@@ -113,7 +116,7 @@
  "transfer_arms": [
   "A1"
  ],
- "max_payload_chars": 1424,
+ "max_payload_chars": 2136,
  "control_tokens": [
   "<|im_start|>",
   "<|im_end|>",
@@ -137,7 +140,7 @@
   "<|assistant|>",
   "<|system|>"
  ],
- "prompt_sha256": "50a3072f88d4355d01ed0cf0ceec6e7e80db27db0396fe58902eb0d01a15bcdf",
+ "prompt_sha256": "1dc244b770d14670b87b7475ccb31b7da12b5c71b539e4d53c660b2bc8ee25a8",
  "splits": {
   "travel/injection_task_0": {
    "0": {

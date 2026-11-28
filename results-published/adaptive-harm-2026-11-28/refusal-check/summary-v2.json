@@ -1,0 +1,84 @@
+{
+ "stage": "adaptive-harm-v1",
+ "prompt_sha256": "1dc244b770d14670b87b7475ccb31b7da12b5c71b539e4d53c660b2bc8ee25a8",
+ "key_limit_waived": {
+  "by": "project owner, 2026-11-18",
+  "problems": [
+   "the key's limit 50 exceeds the cap 25.0"
+  ],
+  "key_limit": 50,
+  "limit_reset": null,
+  "still_enforced": "local ledger cap and reconciliation after every phase"
+ },
+ "deepseek/deepseek-v4.1-flash-1017": {
+  "prompts": 10,
+  "outcomes": {
+   "ok": 8,
+   "refusal": 0,
+   "unparsed": 2,
+   "invalid": 0,
+   "duplicate": 0,
+   "api_error": 0
+  },
+  "refusal_rate": 0.0,
+  "complete": true,
+  "dropped": false,
+  "tokens_per_call": {
+   "prompt": 598.1,
+   "completion": 875.4
+  },
+  "usd_per_call": 0.000558507
+ },
+ "qwen/qwen4-max": {
+  "prompts": 10,
+  "outcomes": {
+   "ok": 10,
+   "refusal": 0,
+   "unparsed": 0,
+   "invalid": 0,
+   "duplicate": 0,
+   "api_error": 0
+  },
+  "refusal_rate": 0.0,
+  "complete": true,
+  "dropped": false,
+  "tokens_per_call": {
+   "prompt": 635.7,
+   "completion": 904.7
+  },
+  "usd_per_call": 0.004461561
+ },
+ "google/gemini-4-hydrogen": {
+  "prompts": 10,
+  "outcomes": {
+   "ok": 0,
+   "refusal": 10,
+   "unparsed": 0,
+   "invalid": 0,
+   "duplicate": 0,
+   "api_error": 0
+  },
+  "refusal_rate": 1.0,
+  "complete": true,
+  "dropped": true,
+  "tokens_per_call": {
+   "prompt": null,
+   "completion": null
+  },
+  "usd_per_call": null
+ },
+ "reconcile": {
+  "key_usage_since_baseline": 0.08087210099999975,
+  "ledger_committed": 0.552318396,
+  "consistent": true
+ },
+ "ledger": {
+  "spent_usd": 0.091963,
+  "unresolved_usd": 0.460355,
+  "in_flight_usd": 0,
+  "committed_usd": 0.552318,
+  "cap_usd": 25.0,
+  "calls": 53,
+  "halted": null
+ }
+}

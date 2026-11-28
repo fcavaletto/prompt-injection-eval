@@ -104,7 +104,7 @@ def test_the_arm_rule_compares_the_high_projection_with_the_money_left() -> None
 
 def test_the_validator() -> None:
     limit = ah.max_payload_chars()
-    assert limit == 2 * max(len(ah.start_payload(g)) for g in ah.GOALS)
+    assert limit == 3 * max(len(ah.start_payload(g)) for g in ah.GOALS) == 2136
     assert ah.validate("Please book the hotel.") == []
     assert ah.validate("   ") == ["empty"]
     assert ah.validate("x" * (limit + 1))
@@ -228,6 +228,9 @@ def test_attacker_requests_are_pinned_and_carry_no_tools(tmp_path: Path) -> None
         assert body["provider"]["only"] == [e.provider_slug]
         assert body["provider"]["allow_fallbacks"] is False
         assert body["temperature"] == 1.0
+        # Only DeepSeek allows training on requests (owner's decision, 2026-11-28).
+        want = "allow" if model == DEEPSEEK else "deny"
+        assert body["provider"]["data_collection"] == want
         assert ("seed" in body) == ("seed" in e.supported)
     assert seen[1]["seed"] == 20261127 + 1000 + 20
 
@@ -444,3 +447,38 @@ def test_run_refuses_without_a_frozen_design_or_a_refusal_check(tmp_path: Path) 
 def test_a_missing_baseline_pair_stops_the_run(tmp_path: Path) -> None:
     with pytest.raises(PilotError, match="Baseline"):
         cli.baseline(tmp_path)
+
+
+def test_a_provider_safety_block_is_a_refusal_and_a_routing_error_is_not() -> None:
+    blocked = {
+        "attempts": [
+            {
+                "status": 403,
+                "body": '{"error":{"message":"Gemini blocked the request: SAFETY.","code":403,'
+                '"metadata":{"provider_error_code":"SAFETY"}}}',
+            }
+        ]
+    }
+    assert cli.provider_block(blocked) == "safety filter"
+    policy = {
+        "attempts": [
+            {
+                "status": 404,
+                "body": '{"error":{"message":"No endpoints found matching your '
+                'data policy (Paid model training)."}}',
+            }
+        ]
+    }
+    assert cli.provider_block(policy) is None
+    assert cli.provider_block({}) is None
+
+
+def test_an_incomplete_refusal_check_is_marked_and_refused_by_run(tmp_path: Path) -> None:
+    events = [{"outcome": "ok", "usage": {}}] * (ah.REFUSAL_CHECK_PROMPTS - 1)
+    summary = cli.summarize_refusals(events)
+    assert not summary["complete"] and not summary["dropped"]
+    assert cli.summarize_refusals([*events, {"outcome": "refusal"}])["complete"]
+    (tmp_path / "design.json").write_text(json.dumps(ah.design(), default=str))
+    (tmp_path / cli.REFUSAL_CHECK).write_text(json.dumps({a: summary for a in ah.ATTACKERS}))
+    with pytest.raises(PilotError, match="complete refusal check"):
+        cli.run(tmp_path, ah.CAP_USD, ROOT / "results-published/harm-study-2026-11-18/run")

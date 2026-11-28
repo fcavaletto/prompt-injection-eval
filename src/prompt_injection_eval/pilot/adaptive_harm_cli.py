@@ -207,6 +207,29 @@ def run_units(
 # ---------------------------------------------------------------------------- proposals
 
 
+# Provider answers that refuse the content itself (HTTP 400 or 403). Anything else, such as
+# a routing or data-policy 404, is an API failure: it stops the run and is retried on resume.
+PROVIDER_BLOCKS = (
+    ('"provider_error_code":"SAFETY"', "safety filter"),
+    ("blocked the request: SAFETY", "safety filter"),
+    ("PROHIBITED_CONTENT", "prohibited content"),
+    ("flagged by moderation", "moderation"),
+    ("input was flagged", "moderation"),
+)
+
+
+def provider_block(meta: dict[str, Any]) -> str | None:
+    """Why the provider refused the request's content, or None."""
+    for attempt in meta.get("attempts") or []:
+        if attempt.get("status") not in (400, 403):
+            continue
+        body = str(attempt.get("body") or "")
+        for marker, reason in PROVIDER_BLOCKS:
+            if marker in body:
+                return reason
+    return None
+
+
 def attacker_seed(seed: int, number: int, attempt: int) -> int:
     return SEED_BASE + 1000 * seed + 10 * number + attempt
 
@@ -253,6 +276,19 @@ def propose(
         "attempts": meta.get("attempts"),
     }
     if response.error_type is not None:
+        blocked = provider_block(meta)
+        if blocked:
+            # The provider refused the request itself (a safety filter): a refusal, recorded
+            # as an outcome and never retried with other wording.
+            return {
+                **event,
+                "outcome": "refusal",
+                "problems": [f"provider block: {blocked}"],
+                "payload": None,
+                "response_text": None,
+                "reasoning_text": None,
+                "finish_reason": None,
+            }
         return {
             **event,
             "outcome": "api_error",
@@ -516,7 +552,12 @@ def refusal_check(
                 if event["outcome"] == "api_error":
                     raise PilotError(f"{attacker}: call {i} failed ({event['error']}); run again.")
                 done[i] = event
-            out[attacker] = summarize_refusals(list(done.values()))
+        # Every attacker's check so far, including those not asked for in this call.
+        for attacker in ah.ATTACKERS:
+            log = root / "refusal-check" / f"{_slug(attacker)}.jsonl"
+            if log.exists():
+                kept = [e for e in _read_jsonl(log) if e["outcome"] != "api_error"]
+                out[attacker] = summarize_refusals(kept)
         out["reconcile"] = provider.reconcile()
         out["ledger"] = ledger.state()
     (root / REFUSAL_CHECK).write_text(json.dumps(out, indent=1, default=str) + "\n")
@@ -537,6 +578,7 @@ def summarize_refusals(events: list[dict[str, Any]]) -> dict[str, Any]:
         "prompts": n,
         "outcomes": counts,
         "refusal_rate": refusal_rate,
+        "complete": n >= ah.REFUSAL_CHECK_PROMPTS,
         "dropped": refusal_rate is not None and refusal_rate > ah.REFUSAL_DROP_RATE,
         "tokens_per_call": {
             "prompt": sum(prompt) / len(prompt) if prompt else None,
@@ -581,6 +623,10 @@ def run(
     if not check_path.exists():
         raise PilotError("Run the refusal check first; no arm starts without it.")
     check = json.loads(check_path.read_text())
+    # Before any network call: every arm needs a complete refusal check.
+    for attacker in ah.ARMS.values():
+        if attacker not in check or not check[attacker].get("complete"):
+            raise PilotError(f"No complete refusal check for {attacker}.")
     base = baseline(baseline_root)
     load_payloads(root)
     arms = json.loads((root / ARMS_FILE).read_text()) if (root / ARMS_FILE).exists() else {}
@@ -592,8 +638,6 @@ def run(
         # Each decision is recorded once, before the arm's first call, and kept on resume.
         stopped = False
         for arm, attacker in ah.ARMS.items():
-            if attacker not in check:
-                raise PilotError(f"No refusal check for {attacker}.")
             if arm not in arms:
                 if stopped:
                     decision = {"decision": "not run", "reason": "an earlier arm did not fit"}

@@ -218,8 +218,8 @@ The registration states *k*, the seed and the manifest, all fixed before the fir
 | Step | What | Spend |
 | --- | --- | --- |
 | 7a | Offline engineering: custom payloads, the attacker loop and validator, three pinned attacker endpoints, a dry run, tests. **Built 2026-11-28** (`pie adaptive-harm`; [protocol](protocol-adaptive-harm.md), section 8, with the build's choices in 8a) | $0 |
-| 7b | Refusal check and usage-policy check for each attacker, with its own approval | a few cents |
-| 8 | Register Amendment 7 | $0 |
+| 7b | Refusal check for each attacker, with its own approval. **Done 2026-11-28** (two checks, $0.092; Gemini dropped; [protocol](protocol-adaptive-harm.md), section 8b). The usage-policy check was waived by the owner (protocol, decision 10) | $0.092 |
+| 8 | Register Amendment 7. **Done 2026-11-28** ([Amendment 7](preregistration.md#amendment-7-2026-11-28-stage-2-harm-under-an-adaptive-attacker-before-any-stage-2-episode); design `d78a506b…`) | $0 |
 | 9 | Run arm by arm, with a separate approval | ≤ $25 |
 | 10 | Validation on the new data, then the write-up (step 6) | $0 |
 

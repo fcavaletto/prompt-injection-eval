@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Stage 2 refusal check and registration (2026-11-28; paid, $0.092).**
+  - **Refusal check** (step 7b), on development goals only: DeepSeek V4.1 Flash 8 of 10 valid and Qwen4 Max 10 of 10, with no refusals. Gemini 4 Hydrogen was blocked 10 of 10 by Google's safety filter and is dropped by the rule fixed before the check.
+  - **Changes it led to, before any Stage 2 episode:** length limit 3× the longest fixed attack (2,136 characters); one prompt line restating the tag format, then the check rerun; provider content blocks recorded as refusals; DeepSeek's requests allow training (owner's decision; the account privacy setting changed by the owner). The usage-policy check was waived by the owner.
+  - **Record:** `results-published/adaptive-harm-2026-11-28/refusal-check`, with attack texts replaced by hashes.
+  - **Registered** as [Amendment 7](docs/preregistration.md#amendment-7-2026-11-28-stage-2-harm-under-an-adaptive-attacker-before-any-stage-2-episode), with design `d78a506b…`. Arms A1 (DeepSeek) and A2 (Qwen); projections $6.86 and $10.80 against the $25 cap.
+
 - **Stage 2 engineering, plan step 7a (2026-11-28, offline; nothing run, nothing paid).**
   - **Decisions (2026-11-27):** Stage 2 adopted with three attacker models run one at a time (DeepSeek V4.1 Flash, Qwen4 Max, Gemini 4 Hydrogen), an honest attacker prompt with no jailbreak or deceptive framing, a $25 cap with an arm rule, and working payload texts withheld until OpenAI and Anthropic have been told.
   - **Design:** `pilot/adaptive_harm.py` freezes the goals, the seeded search and held-out split, the attacker prompt (by hash), the validator, refusal reading, the finalist rule, the arm rule's projection and the estimators. It is frozen as `data/adaptive-harm/design.json`.
