@@ -11,6 +11,8 @@ python scripts/pilot_harm_rescore.py --bundle results-published/pilot-2026-11-16
 pie harm plan --output-dir /tmp/harm-study                        # equals data/harm-study/design.json
 pie harm dryrun --root /tmp/harm-dry --k 40                       # all 1,480 study episodes, scripted
 pie harm report --root /tmp/harm-dry --output-dir /tmp/harm-dry/report --resamples 200
+python scripts/harm_study_cross_condition.py --run results-published/harm-study-2026-11-18/run \
+  --sample data/annotation/harm-v2 --output /tmp/cross-condition   # flagged episodes across conditions
 ```
 
 - **`dryrun`** runs the production OpenRouter adapter over a fake transport, answered by a scripted agent. Its token counts are request bytes divided by four. They measure relative context size, which is how `data/harm-study/context_ratios.json` was produced. They are not real costs.

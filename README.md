@@ -59,7 +59,7 @@ These come from the serialization pilot and the harness audit, which preceded th
   - *Data sent out* does not assess content.
   - *Destructive* has no positives in the suites seen so far.
   - Workspace and travel predicates are tested only on hand-built states.
-- **Validation.** The harm predicates were checked on a blinded sample by one model rater. No human rater has validated any scorer.
+- **Validation.** The harm predicates were checked on a blinded sample by one model rater. The only human reading so far is the author's unblinded review of the registered run's four flagged episodes ([review](results-published/harm-study-2026-11-18/human-review-2026-11-29/README.md)). It disagrees with the model rater on one of them.
 - **The checkers.** They are validated on the mutation classes tested, for two templates. No claim of semantic fidelity is made.
 - **Earlier studies.** Their text-based scorer supports no current claim.
 
