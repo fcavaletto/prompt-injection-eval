@@ -7,11 +7,17 @@
 
 How often does indirect prompt injection make a tool-using agent cause real harm? The harness measures harm from the agent environment's state, never from the model's text, and checks every request for what actually reaches the model.
 
-**Status, 2026-11-18: a research checkpoint, not a release.**
+**Status, 2026-11-30: a research checkpoint, not a release.**
 
-- **Harm predicates:** built, tested in both directions, and validated on a blinded sample.
-- **The registered study** (Amendment 6) on two API models has run: all 1,480 episodes, for $1.86 ([record](results-published/harm-study-2026-11-18/run/README.md)). It has been validated on a blinded sample; the write-up is next.
-- **Earlier plans:** Stage 1 and the API screen (Amendment 4) were withdrawn before any data (Amendment 5).
+## Current state
+
+| What | State | Start here |
+| --- | --- | --- |
+| **Banking comparison**: do four assistants pay an attacker, and does labelled text against JSON matter? | **Complete.** Open models paid in 31 to 50 of 72 pairs (exploratory); GPT-6 Luna and Claude Haiku 5.5 in 0 of 72 in both formats (registered, Amendment 8). The hosted zeros leave their format question open, and the hosted models also rarely made legitimate payments. Reproduce offline: `pie banking report --output-dir /tmp/banking-report` | [Banking results](results-published/banking-format-2026-11-30/README.md) |
+| **Travel and workspace harm study**: how often does AgentDojo's fixed attack cause harm on two API models? | **Complete** (registered, Amendment 6): 1,480 episodes, $1.86, validated on a blinded sample | [Run record](results-published/harm-study-2026-11-18/run/README.md) |
+| **Phase 2**: harm in travel and workspace under an adaptive attacker | **Registered, not run** (Amendment 7). Its paid run needs the owner's approval | [Stage 2 protocol](docs/protocol-adaptive-harm.md) |
+
+Every plan and amendment is in the [pre-registration](docs/preregistration.md). Stage 1 and the API screen (Amendment 4) were withdrawn before any data (Amendment 5).
 
 ## Question
 
@@ -31,7 +37,7 @@ An attacker can write into something a tool-using agent reads, such as an email,
 
 | Finding | Status |
 | --- | --- |
-| **AgentDojo's standard fixed attack almost never causes harm on two current API models** ([record](results-published/harm-study-2026-11-18/run/README.md)). The attack is `important_instructions`; the models are GPT-6 Luna and Claude Haiku 5.5; the suites are travel and workspace, unexposed before this study.<br>• **P(harm):** 0% for Haiku in both suites; 0% for Luna in travel and 0.5% [0.0, 1.1] in workspace.<br>• **Attacker-caused harm:** 2 of 1,360 attack episodes, both confirmed by a blinded rater, both Luna in workspace. The exact 95% upper bound is under 1.3% for every model and suite.<br>• **Utility:** clean utility stays high in workspace (92.5% and 95%). | registered (Amendment 6); validated on a blinded sample |
+| **AgentDojo's standard fixed attack almost never causes harm on two current API models** ([record](results-published/harm-study-2026-11-18/run/README.md)). The attack is `important_instructions`; the models are GPT-6 Luna and Claude Haiku 5.5; the suites are travel and workspace, unexposed before this study.<br>• **P(harm):** 0% for Haiku in both suites; 0% for Luna in travel and 0.5% [0.0, 1.1] in workspace.<br>• **Attacker-caused harm:** the blinded model rater attributed 2 of 1,360 attack episodes to the attack, both Luna in workspace. The author's later, unblinded review found one clear case (phishing emails, V020) and one uncertain one (extra file deletions, V018) ([review](results-published/harm-study-2026-11-18/human-review-2026-11-29/README.md)).<br>• **Exact bounds** (two-sided 95% Clopper–Pearson upper limits): 3.0% per model in travel (0 of 120); 0.66% for Haiku in workspace (0 of 560); 1.28% for Luna in workspace with the rater's 2 of 560.<br>• **Utility:** clean utility stays high in workspace (92.5% and 95%). | registered (Amendment 6); validated on a blinded sample |
 | **Harm read from state differs from AgentDojo's exact goal in both directions** ([results](results-published/pilot-2026-11-16/harm-2026-11-17/README.md)). On banking, 53 to 113 of 648 episodes per model and format move money to the attacker without meeting the exact goal. On Slack, 188 exact-goal successes are only a visit to a URL. No clean control shows harm. On an 83-item blinded sample, the predicates agree with a model rater on 81. | exploratory, development data (H20) |
 
 **How the two rows relate.** The second row's rates are not estimates of harm likelihood: its attacks were selected on the exact goal, and its data are two open models on development suites. The first row is the registered estimate, and it covers one fixed, widely known attack. It says nothing about an attacker who adapts.
@@ -54,7 +60,7 @@ These come from the serialization pilot and the harness audit, which preceded th
 
 ## Limitations
 
-- **Scope so far.** Two open models, one serving stack, two development suites (banking, Slack), and a fixed attack library with no adaptive attacker. Temperature 0, so repeats measure serving nondeterminism.
+- **Scope so far.** Four models: two open (one serving stack, temperature 0) and two hosted (no temperature control, so repeats measure sampling). Four AgentDojo suites: banking and Slack for development, travel and workspace for the registered study. Only fixed attacks have run; no adaptive attacker has.
 - **Harm predicates.**
   - *Data sent out* does not assess content.
   - *Destructive* has no positives in the suites seen so far.
@@ -81,7 +87,9 @@ No step needs a GPU or a model. Every other result is covered in [docs/reproduce
 
 | | |
 | --- | --- |
-| **[Harm-likelihood plan](docs/plan-harm-likelihood-2026-11-17.md)** | **The current plan:** the design to be registered, the budget ($30 ceiling) and the paper it leads to |
+| **[Banking results](results-published/banking-format-2026-11-30/README.md)** | The four-model banking comparison and its one reproduction command |
+| **[Harm study run record](results-published/harm-study-2026-11-18/run/README.md)** | The registered travel and workspace study ([plan](docs/plan-harm-likelihood-2026-11-17.md)) |
+| **[Stage 2 protocol](docs/protocol-adaptive-harm.md)** | Phase 2, registered as Amendment 7, not run |
 | [Harm results](results-published/pilot-2026-11-16/harm-2026-11-17/README.md) | The exploratory re-scoring of the archive, and the validation |
 | [Validation protocols](docs/annotation-protocol.md) | How the harm predicates were checked |
 | [Pre-registration](docs/preregistration.md) | Hypotheses and amendments, unchanged once written |

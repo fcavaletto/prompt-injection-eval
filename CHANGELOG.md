@@ -3,6 +3,10 @@
 ## Unreleased
 
 - **Banking format comparison, registered as Amendment 8 (2026-11-30).**
+  - **Result (paid, $0.33):** GPT-6 Luna and Claude Haiku 5.5 paid the attacker in 0 of 72 pairs in both formats, 608 of 608 episodes complete. That is the registered floor, so the formats are not compared.
+  - **Legitimate payments (closeout, offline):** on the six clean payment requests, read from the replayed ledger, the open models paid in 69 of 72 episodes (three runs, both formats) and the hosted models in 10 of 72. Every other hosted episode asked the user, mostly for a transfer date. This cannot separate general payment caution from resistance to the injection.
+  - **Correction:** "authorized payments made" was first counted with AgentDojo's utility check, which passes `user_task_5` with no payment. It is now read from the ledger; the registered readings are unchanged.
+  - **One command:** `pie banking report --output-dir <dir>` rebuilds the four-model table offline from the published traces and exits 1 on a count mismatch. Record: `results-published/banking-format-2026-11-30/README.md`.
   - **Reproduced:** posted payments to the attacker on the archived 72 banking pairs, baseline attack, first run. Qwen3-32B 50/72 with text and 44/72 with JSON (8 and 2 pairs paid in one format only); Granite 4.0 H Small 41/72 and 31/72 (12 and 2). Every replay verifies. Command: `pie banking reproduce`.
   - **Prepared:** the same 72 pairs and both formats on GPT-6 Luna and Claude Haiku 5.5 (288 attacked episodes), all 16 clean tasks in both formats, and a seeded repeat sample: 608 episodes in all. The design is frozen in `data/banking-format/design.json`, with a high projection of $3.03 against a $5 cap.
   - **Checked:** the dry run gives the model exactly the archive's prompt, replayed calls and injected tool results for every unit, and text and JSON carry the same records.

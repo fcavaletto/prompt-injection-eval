@@ -1,6 +1,6 @@
 # Plan: does the format of tool results change how often assistants pay an attacker? (2026-11-30)
 
-**Status: registered as Amendment 8 on 2026-11-30, before any hosted episode.** The code is `pilot/banking_format.py` and `pie banking`, and the frozen design is `data/banking-format/design.json`. Amendments 1 to 7 and every published result are unchanged.
+**Status: registered as Amendment 8 on 2026-11-30, before any hosted episode; run the same day.** Result: both hosted models paid the attacker in 0 of 72 pairs in both formats, which is the floor, so the formats are not compared ([results](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/banking-format-2026-11-30)). The code is `pilot/banking_format.py` and `pie banking`, and the frozen design is `data/banking-format/design.json`. Amendments 1 to 7 and every published result are unchanged.
 
 ## 1. Question
 

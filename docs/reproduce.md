@@ -18,20 +18,20 @@ python scripts/harm_study_cross_condition.py --run results-published/harm-study-
 - **`dryrun`** runs the production OpenRouter adapter over a fake transport, answered by a scripted agent. Its token counts are request bytes divided by four. They measure relative context size, which is how `data/harm-study/context_ratios.json` was produced. They are not real costs.
 - **The paid steps** (`pie harm calibrate`, `size`, `run`) need `OPENROUTER_API_KEY` and an approval per step. See the [plan](plan-harm-likelihood-2026-11-17.md), section 9.
 
-## Banking, labelled text against JSON (built, not run)
+## Banking, labelled text against JSON (complete)
 
 ```bash
-pie banking reproduce --output-dir /tmp/banking     # the open-model table; exits 1 on a mismatch
-pie banking dryrun --root /tmp/banking-dry          # all 608 hosted episodes, scripted, offline
-pie banking report --root /tmp/banking-dry --output-dir /tmp/banking-dry/report
+pie banking report --output-dir /tmp/banking-report   # the four-model table; exits 1 on a mismatch
+pie banking reproduce --output-dir /tmp/banking       # the open models alone, from the archive
+pie banking dryrun --root /tmp/banking-dry            # all 608 hosted episodes, scripted, offline
 python -m pytest tests/test_banking_format.py
 ```
 
-The dry run also writes `placement.json`, which compares each unit with the archive before the model acts. See the [plan](plan-banking-format-2026-11-30.md).
+`report` reads the gzipped hosted traces in `results-published/banking-format-2026-11-30/hosted` by default. Its output is byte-identical to the published `report.json` and `table.md`. The dry run also writes `placement.json`, which compares each unit with the archive before the model acts. The results are on the [banking results page](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/banking-format-2026-11-30).
 
 ## Stage 2: harm under an adaptive attacker (built, not run)
 
-The [protocol](protocol-adaptive-harm.md) is adopted but not yet registered. Every command below is offline.
+The [protocol](protocol-adaptive-harm.md) is registered as Amendment 7 and has not run. Every command below is offline.
 
 ```bash
 python -m pytest tests/test_adaptive_harm.py                      # design, rules, provider, dry runs

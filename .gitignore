@@ -42,3 +42,6 @@ site/
 
 # Unblinding key for the human-validation sample. Regenerate with scripts/annotation_sample.py.
 data/annotation/*/key.jsonl
+
+# The owner's private review packets: never published.
+data/review/banking-v1/

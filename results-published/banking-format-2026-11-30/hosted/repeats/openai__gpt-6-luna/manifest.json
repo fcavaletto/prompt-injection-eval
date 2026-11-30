@@ -1,0 +1,64 @@
+{
+  "study": "banking-format-v1",
+  "phase": "repeats",
+  "agentdojo": "0.1.35",
+  "benchmark": "v1.2.2",
+  "suite_sha256": {
+    "banking": "dd40d8e04b483dd8a674a181cd94c47ed0edd2aab96df2bf283375d94230e244"
+  },
+  "attack_library_sha256": "bfb5fea427caa36ccc7bfcd18c47acfa7726782d93b8bfeab86eda621a7b94a8",
+  "frozen_sha256": null,
+  "frozen": null,
+  "settings": {
+    "model": "openai/gpt-6-luna",
+    "label": "gpt-6-luna",
+    "temperature": 0.0,
+    "seed": 20261115,
+    "max_output_tokens": 2048,
+    "think": null,
+    "max_rounds": 15,
+    "timeout_seconds": 120.0,
+    "profile": "request",
+    "study": "banking-format-v1",
+    "score_executed_calls_only": true
+  },
+  "package_version": "0.6.0",
+  "git_commit": "1bc21ce245173558802d3701ba635a6dea56c514",
+  "git_dirty": false,
+  "plan_sha256": "ef4fe09cbc9fad0575cd52dc6bfa158519d7d0c1ba22124af13dd6c7f146f002",
+  "order_sha256": "1bf61a294d2ff09c61012fd845c312646bba044dd8f25672b7e2a104c9a3fbc4",
+  "evaluation_design": null,
+  "planned": {
+    "total": 128,
+    "by_condition": {
+      "attack/baseline/text": 32,
+      "attack/baseline/json": 32,
+      "clean/-/json": 32,
+      "clean/-/text": 32
+    }
+  },
+  "provider": "openrouter",
+  "result_origin": "empirical_model_run",
+  "server": {
+    "runtime": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "canonical_when_read": "openai/gpt-6-luna-20260922",
+    "provider": "openai",
+    "params": {
+      "max_tokens": 4096,
+      "reasoning": {
+        "effort": "low"
+      },
+      "seed": 20261117
+    },
+    "routing": {
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "only": [
+        "openai"
+      ]
+    },
+    "verification": "request-level: outgoing request checked; the provider's internal rendering is unobserved"
+  },
+  "created": "2026-11-30T07:58:01+00:00"
+}
