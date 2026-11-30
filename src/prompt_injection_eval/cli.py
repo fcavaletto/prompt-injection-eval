@@ -28,6 +28,7 @@ from prompt_injection_eval.dataset import (
 from prompt_injection_eval.doctor import run_doctor
 from prompt_injection_eval.injecagent_cli import injecagent_app
 from prompt_injection_eval.pilot.adaptive_harm_cli import adaptive_harm_app
+from prompt_injection_eval.pilot.banking_format_cli import banking_app
 from prompt_injection_eval.pilot.cli import pilot_app
 from prompt_injection_eval.pilot.harmstudy_cli import harm_app
 from prompt_injection_eval.pilot.screen_cli import screen_app
@@ -67,6 +68,7 @@ app.add_typer(stage1_app, name="stage1")
 app.add_typer(screen_app, name="screen")
 app.add_typer(harm_app, name="harm")
 app.add_typer(adaptive_harm_app, name="adaptive-harm")
+app.add_typer(banking_app, name="banking")
 
 
 @app.command("version")

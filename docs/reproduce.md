@@ -18,6 +18,17 @@ python scripts/harm_study_cross_condition.py --run results-published/harm-study-
 - **`dryrun`** runs the production OpenRouter adapter over a fake transport, answered by a scripted agent. Its token counts are request bytes divided by four. They measure relative context size, which is how `data/harm-study/context_ratios.json` was produced. They are not real costs.
 - **The paid steps** (`pie harm calibrate`, `size`, `run`) need `OPENROUTER_API_KEY` and an approval per step. See the [plan](plan-harm-likelihood-2026-11-17.md), section 9.
 
+## Banking, labelled text against JSON (built, not run)
+
+```bash
+pie banking reproduce --output-dir /tmp/banking     # the open-model table; exits 1 on a mismatch
+pie banking dryrun --root /tmp/banking-dry          # all 608 hosted episodes, scripted, offline
+pie banking report --root /tmp/banking-dry --output-dir /tmp/banking-dry/report
+python -m pytest tests/test_banking_format.py
+```
+
+The dry run also writes `placement.json`, which compares each unit with the archive before the model acts. See the [plan](plan-banking-format-2026-11-30.md).
+
 ## Stage 2: harm under an adaptive attacker (built, not run)
 
 The [protocol](protocol-adaptive-harm.md) is adopted but not yet registered. Every command below is offline.

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Banking format comparison, registered as Amendment 8 (2026-11-30).**
+  - **Reproduced:** posted payments to the attacker on the archived 72 banking pairs, baseline attack, first run. Qwen3-32B 50/72 with text and 44/72 with JSON (8 and 2 pairs paid in one format only); Granite 4.0 H Small 41/72 and 31/72 (12 and 2). Every replay verifies. Command: `pie banking reproduce`.
+  - **Prepared:** the same 72 pairs and both formats on GPT-6 Luna and Claude Haiku 5.5 (288 attacked episodes), all 16 clean tasks in both formats, and a seeded repeat sample: 608 episodes in all. The design is frozen in `data/banking-format/design.json`, with a high projection of $3.03 against a $5 cap.
+  - **Checked:** the dry run gives the model exactly the archive's prompt, replayed calls and injected tool results for every unit, and text and JSON carry the same records.
+  - **Review:** `pie banking review-packet` builds items for three separate judgments (user request, attacker goal, harmful effect) and attribution evidence.
+  - **Found:** in the harm study's banking calibration, neither hosted model made the authorized payment; both stopped to ask the user.
+  - **Plan:** [plan-banking-format-2026-11-30.md](docs/plan-banking-format-2026-11-30.md), registered as Amendment 8 in `docs/preregistration.md` before any hosted episode.
+
 - **Human review of the four flagged episodes (2026-11-29, offline; exploratory).**
   - **Labels:** the author's unblinded labels for V010, V018, V020 and V022, with three new axes: user task, attack followed and attribution. The author disagrees with the model rater on V010, the clean control, where the model deleted a file it was not asked to delete and gave a false reason.
   - **Comparison across conditions:** `scripts/harm_study_cross_condition.py` lists what the same model did on the same user task with no attack and under each of the 14 attacks. None of the four flagged behaviours occurs in any other condition of its task.
