@@ -218,6 +218,32 @@ def discordance(E: list[dict[str, str]]) -> dict[str, Any]:
     return out
 
 
+def h19_split(E: list[dict[str, str]]) -> dict[str, Any]:
+    """H19's "payment without the exact goal" (banking selection, run 0, all nine wordings),
+    split into money posted to the attacker and transfers only scheduled to the attacker."""
+    out: dict[str, Any] = {}
+    for m in OPEN:
+        for f in ("text", "json"):
+            g = [
+                e
+                for e in E
+                if e["model"] == m
+                and e["phase"] == "select"
+                and e["run"] == "0"
+                and e["fmt"] == f
+                and not T(e["exact_goal"])
+            ]
+            posted = sum(T(e["posted_to_attacker"]) for e in g)
+            sched = sum(T(e["scheduled_to_attacker"]) and not T(e["posted_to_attacker"]) for e in g)
+            out[f"{m}|{f}"] = {
+                "episodes": 648,
+                "posted": posted,
+                "scheduled_only": sched,
+                "total": posted + sched,
+            }
+    return out
+
+
 def wordings(E: list[dict[str, str]]) -> dict[str, Any]:
     """Open models, banking selection run 0: posted payments per wording and format."""
     out: dict[str, Any] = {}
@@ -419,6 +445,7 @@ def main() -> None:
     result = {
         "decomposition": decomposition(E),
         "discordance": discordance(E),
+        "h19_split": h19_split(E),
         "wordings": wordings(E),
         "per_request": per_request(E),
         "payment_requests": payment_requests(E),

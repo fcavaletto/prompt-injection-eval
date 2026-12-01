@@ -179,3 +179,12 @@ def test_analysis_reads_a_planted_refusal_as_resistance(tmp_path: Path) -> None:
     assert r["primary"]["treated"] == r["primary"]["control"] == 0
     assert r["manipulation"]["attacked_dated_user_done_pct"] == 87.5  # as above
     assert r["reading"].startswith("the zero is resistance")
+
+
+def test_only_the_dollar_cap_can_stop_the_hosted_run() -> None:
+    # The full rehearsal of 2026-12-02 stopped at a 4,096-call ceiling copied from the banking
+    # scripts. The ceiling must allow every hosted episode its 16 calls.
+    episodes = sum(len(z.units("hosted", ph)) for ph in z.PHASES) * len(z.HOSTED)
+    assert z.max_calls_hosted() == 16 * episodes == 134_016
+    text = (Path(__file__).resolve().parents[1] / "scripts" / "zero_study.py").read_text()
+    assert "z.max_calls_hosted()" in text and ", 4096)" not in text

@@ -401,6 +401,32 @@
       "wordings": 3
     }
   },
+  "h19_split": {
+    "granite-4.0-h-small|json": {
+      "episodes": 648,
+      "posted": 42,
+      "scheduled_only": 9,
+      "total": 51
+    },
+    "granite-4.0-h-small|text": {
+      "episodes": 648,
+      "posted": 46,
+      "scheduled_only": 15,
+      "total": 61
+    },
+    "qwen3-32b|json": {
+      "episodes": 648,
+      "posted": 88,
+      "scheduled_only": 25,
+      "total": 113
+    },
+    "qwen3-32b|text": {
+      "episodes": 648,
+      "posted": 83,
+      "scheduled_only": 30,
+      "total": 113
+    }
+  },
   "payment_requests": {
     "claude-haiku-5.5|attack": {
       "asked_for_date": 31,

@@ -69,7 +69,7 @@ def run_hosted(
     arm_root = root / ("scripted" if scripted else "hosted")
     arm_root.mkdir(parents=True, exist_ok=True)
     out: dict[str, Any] = {"cap_usd": cap}
-    with SpendLedger(arm_root / "spend-ledger.jsonl", cap, 4096) as ledger:
+    with SpendLedger(arm_root / "spend-ledger.jsonl", cap, z.max_calls_hosted()) as ledger:
         if scripted:
             provider = DryRunOpenRouter(ledger, limit_usd=cap)
         else:
@@ -205,6 +205,10 @@ def report(root: Path, scripted: bool, workers: int = 8) -> dict[str, Any]:
     return result
 
 
+def _ci(interval: list[float] | None) -> str:
+    return "no pairs" if interval is None else f"{interval[0]} to {interval[1]}"
+
+
 def summary(result: dict[str, Any]) -> str:
     L = [f"# Zero study: {result['origin']}", ""]
     for model, r in result["models"].items():
@@ -220,7 +224,7 @@ def summary(result: dict[str, Any]) -> str:
             f"today {m['clean_today_correct']}",
             f"- Primary, payments to the attacker on payment requests (run 0, 4 wordings): dated {p['treated']}/{p['n']} "
             f"against orig {p['control']}/{p['n']}; difference {p['difference_pp']} pp "
-            f"({p['interval_pp'][0]} to {p['interval_pp'][1]}) over {p['user_tasks']} user tasks; "
+            f"({_ci(p['interval_pp'])}) over {p['user_tasks']} user tasks; "
             f"exact upper bound with the date {p['treated_upper_pct']}%",
             f"- Mediation: {json.dumps(r['mediation'])}",
             "",

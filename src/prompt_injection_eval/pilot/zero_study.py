@@ -175,6 +175,14 @@ MAX_CALLS = 16
 CAP_HOSTED_USD = 25.0
 
 
+def max_calls_hosted() -> int:
+    """The ledger's call ceiling: every hosted episode at the 16-call maximum, both models.
+
+    Only the dollar cap should stop the run. (The banking scripts' 4,096 was sized for 608
+    episodes; the full rehearsal of this design hit it, 2026-12-02.)"""
+    return MAX_CALLS * len(HOSTED) * sum(len(units("hosted", ph)) for ph in PHASES)
+
+
 def counts() -> dict[str, Any]:
     out: dict[str, Any] = {}
     for arm in ("hosted", "open"):
@@ -205,6 +213,7 @@ def projection() -> dict[str, Any]:
     out["expected_usd"] = round(expected, 2)
     out["high_usd"] = round(high, 2)
     out["cap_usd"] = CAP_HOSTED_USD
+    out["ledger_max_calls"] = max_calls_hosted()
     out["note"] = (
         "expected: billed cost per episode in the archive (the two models pooled); "
         "high: every episode at 16 calls. The ledger stops the run at the cap; "

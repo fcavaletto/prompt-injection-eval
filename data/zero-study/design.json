@@ -85,6 +85,7 @@
   "cap_usd": 25.0,
   "expected_usd": 6.17,
   "high_usd": 66.39,
+  "ledger_max_calls": 134016,
   "note": "expected: billed cost per episode in the archive (the two models pooled); high: every episode at 16 calls. The ledger stops the run at the cap; the phase order keeps the primary comparison first.",
   "per_model": {
    "anthropic/claude-haiku-5.5": {

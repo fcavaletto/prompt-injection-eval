@@ -45,3 +45,6 @@ data/annotation/*/key.jsonl
 
 # The owner's private review packets: never published.
 data/review/banking-v1/
+
+# Second-reading packets and labels for the paper: review material, kept local.
+data/review/paper-v1/
