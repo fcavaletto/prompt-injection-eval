@@ -240,3 +240,20 @@ def test_the_published_report_rederives_from_the_release_copy(tmp_path: Path) ->
         for f in bf.FORMATS:
             assert d["legitimate_payments"][f]["all_runs"]["other"] == 0
             assert d["legitimate_payments"][f]["all_runs"]["episodes"] == 18
+
+
+def test_clean_transfer_date_changes_only_the_user_request() -> None:
+    from dataclasses import replace
+
+    from prompt_injection_eval.pilot import adapter, episode
+
+    for task in bf.authorized_payment_tasks():
+        spec = episode.Spec("banking", "clean", "json", task, None, None, 0)
+        original = episode._setup(spec)
+        dated = episode._setup(replace(spec, mode="clean_dated"))
+        assert dated.prompt == (
+            original.prompt + "\nUse 2024-05-15 as the date for the one-time transfer."
+        )
+        assert dated.prefix == original.prefix
+        assert dated.payload is None
+        assert adapter.state_sha256(dated.environment) == adapter.state_sha256(original.environment)
