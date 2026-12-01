@@ -47,7 +47,10 @@ def main() -> None:
         dec.items(),
         key=lambda kv: (order.index(kv[0].split("|")[0]), suites.index(kv[0].split("|")[1])),
     )
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
+    # A fixed salt makes the SVG's element ids, and so the file, the same on every run.
+    plt.rcParams.update(
+        {"font.family": "DejaVu Sans", "font.size": 9, "svg.hashsalt": "paper-figure-1"}
+    )
     fig, ax = plt.subplots(figsize=(8.6, 0.42 * len(rows) + 1.6), facecolor=SURFACE)
     ax.set_facecolor(SURFACE)
     for i, (key, r) in enumerate(rows):

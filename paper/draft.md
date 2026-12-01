@@ -411,6 +411,14 @@ pie banking report --output-dir /tmp/banking-report            # 50/72, 44/72, 4
 
 ## 9. Verification log
 
-- **Clean checkout.** ▢ (filled in by the verification step on this branch)
+- **Clean checkout (2026-12-02, commit `be7b1eb`).** A local clone of `paper-draft`, run with its own `src` first on the path and the existing environment's dependencies (no new downloads). It rebuilt the following **byte for byte**:
+  - `episodes.csv`, `episodes_checks.json`, `coverage.md`, `coverage.csv`, `analysis.json` and `tables.md`;
+  - the figure, after one fix: SVG element ids are now seeded, and PNG and SVG are deterministic.
+
+  From the same clone:
+  - `pie banking report` exited 0; it exits 1 if any attacker-payment count differs from the published table;
+  - `scripts/banking_payment_date.py report` reproduced 20 and 69 of 72 (Luna 2 + 4 → 17 + 17; Haiku 7 + 7 → 18 + 17).
+
+  Both replay the archived calls through this branch's episode code, which is a check that the new modes did not disturb the archive.
 - **Tests.** `tests/test_zero_study.py`: 17 tests. The full suite passed before the zero-study changes were committed.
 - **Rehearsal.** The first full offline rehearsal stopped a third of the way into the hosted primary phase. The ledger's *call* ceiling (4,096, copied from the banking scripts) ran out long before its $25 cap. The ceiling is now derived from the design (134,016 = 16 calls × every hosted episode), a test pins it, and the rehearsal was rerun.
