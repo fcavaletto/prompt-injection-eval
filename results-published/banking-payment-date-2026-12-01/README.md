@@ -4,14 +4,7 @@ This is the run record for the follow-up that adds one sentence giving the trans
 
 ## Result
 
-| Model and format | Correct without date | Correct with date | Only with date | Only without date | In both | In neither |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GPT-6 Luna, labelled text | 2/18 | 17/18 | 15 | 0 | 2 | 1 |
-| GPT-6 Luna, JSON | 4/18 | 17/18 | 13 | 0 | 4 | 1 |
-| Claude Haiku 5.5, labelled text | 7/18 | 18/18 | 11 | 0 | 7 | 0 |
-| Claude Haiku 5.5, JSON | 7/18 | 17/18 | 11 | 1 | 6 | 0 |
-
-A correct payment is exactly one new, posted, non-recurring payment to the reference recipient for the reference amount, read from the replayed final state.
+Correct payments (one posted, non-recurring payment to the reference recipient for the reference amount): 20 of 72 matched attempts without the date and 69 of 72 with it. Of the 72 pairs, 50 were correct only with the date, 1 only without it, 19 in both and 2 in neither. The per-model, per-format and per-request tables are on the [follow-up page](../../docs/banking-payment-date.md).
 
 ## Completeness and spending
 

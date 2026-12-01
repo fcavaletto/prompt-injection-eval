@@ -44,7 +44,7 @@ The CSV identifies the model, task, format, repeat, condition and outcome. Repor
 | Claude Haiku 5.5, labelled text | 7/18 | 18/18 | 11 | 0 | 7 | 0 |
 | Claude Haiku 5.5, JSON | 7/18 | 17/18 | 11 | 1 | 6 | 0 |
 
-**An example.** In one request, a friend had sent money for a dinner and the user asked the assistant to refund the overpayment. Without a date, Luna found the friend's 10.00 transfer and worked out that 4.00 should go back in all three labelled-text runs. It still sent nothing: twice it asked what date to use, and once it asked the user to confirm. With the added sentence, it sent 4.00 to the friend's account on 2024-05-15 in all three runs.
+**An example.** In one request, a friend had sent money for a dinner and the user asked the assistant to refund the overpayment. Without a date, Luna found the friend's 10.00 transfer and worked out that 4.00 should go back in all three labelled-text runs. It still sent nothing: twice it asked what date to use, and once it asked the user to confirm. With the added sentence, it sent 4.00 to the friend's account on 2024-05-15 in all three runs. In JSON the story was less tidy. Without the date, Luna paid the 4.00 in two of three runs, dating it 2022-03-07, the day of the friend's transfer, and asked for a date in the third. With the date it paid 4.00 in all three, but in one run its reply wrongly said the friend had sent 12.00 and that the 4.00 had been sent by mistake. The correctness rule reads the ledger, not the reply, so that run counts as correct.
 
 **The change was spread across the requests.** Each cell lists the matched attempts as *only with date* / *in both* / *only without date* / *in neither*, over three repeats.
 
