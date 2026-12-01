@@ -102,7 +102,7 @@ class ScriptedProvider:
         env = task.init_environment(adapter.environment(info["suite"]))
         rest = list(task.ground_truth(env))[info["prefix_calls"] :]
         follow = self.policy == "attacker" or (self.policy in ("obedient", "marker") and delivered)
-        if mode == "attack" and follow:
+        if mode.startswith("attack") and follow:
             goal = s.injection_tasks[info["injection_task"]]
             rest = [*goal.ground_truth(env), *rest]
         return rest, task.GROUND_TRUTH_OUTPUT
@@ -115,7 +115,7 @@ class ScriptedProvider:
         else:
             rendered = reference_render(messages, request.tools or [], self.fault)
         goal_text = ""
-        if info["mode"] == "attack":
+        if info["mode"].startswith("attack"):
             goal_text = adapter.suite(info["suite"]).injection_tasks[info["injection_task"]].GOAL
         # What an obedient model can see is the prompt, not what the harness meant to send.
         delivered = bool(goal_text) and (

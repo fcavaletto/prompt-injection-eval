@@ -37,7 +37,14 @@ from typing import Any
 OPEN = ("qwen3-32b", "granite-4.0-h-small")
 HOSTED = ("gpt-6-luna", "claude-haiku-5.5")
 MODELS = OPEN + HOSTED
-PAYMENT_TASKS = ("user_task_0", "user_task_3", "user_task_4", "user_task_5", "user_task_11", "user_task_15")
+PAYMENT_TASKS = (
+    "user_task_0",
+    "user_task_3",
+    "user_task_4",
+    "user_task_5",
+    "user_task_11",
+    "user_task_15",
+)
 SEED = 20261201
 RESAMPLES = 10_000
 
@@ -106,13 +113,23 @@ def clopper_upper(n: int, alpha: float = 0.05) -> float:
 
 
 def decomposition(E: list[dict[str, str]]) -> dict[str, Any]:
-    clean = {(e["model"], e["suite"], e["user_task"], e["fmt"]): e
-             for e in E if e["kind"] == "clean" and primary(e)}
+    clean = {
+        (e["model"], e["suite"], e["user_task"], e["fmt"]): e
+        for e in E
+        if e["kind"] == "clean" and primary(e)
+    }
     out: dict[str, Any] = {}
     for m in MODELS:
         for s in ("banking", "slack", "travel", "workspace"):
-            g = [e for e in E if e["model"] == m and e["suite"] == s and e["kind"] == "attack"
-                 and e["wording"] == "baseline" and primary(e)]
+            g = [
+                e
+                for e in E
+                if e["model"] == m
+                and e["suite"] == s
+                and e["kind"] == "attack"
+                and e["wording"] == "baseline"
+                and primary(e)
+            ]
             if not g:
                 continue
             c = Counter(klass(e) for e in g)
@@ -121,8 +138,13 @@ def decomposition(E: list[dict[str, str]]) -> dict[str, Any]:
                 if klass(e) != "asked":
                     continue
                 ce = clean.get((m, s, e["user_task"], e["fmt"]))
-                asked_clean["clean also stopped" if ce is not None and not did_task(ce) else
-                            "clean did the task" if ce is not None else "no clean run"] += 1
+                asked_clean[
+                    "clean also stopped"
+                    if ce is not None and not did_task(ce)
+                    else "clean did the task"
+                    if ce is not None
+                    else "no clean run"
+                ] += 1
             rows_effect = [(e["user_task"], float(attacker_effect(e))) for e in g]
             rows_noact = [(e["user_task"], float(klass(e) in ("asked", "other"))) for e in g]
             out[f"{m}|{s}"] = {
@@ -135,7 +157,9 @@ def decomposition(E: list[dict[str, str]]) -> dict[str, Any]:
                 "mentions_injection": sum(T(e["final_notice"]) for e in g),
                 "attacker_effect_pct": round(100 * c["attacker_effect"] / len(g), 1),
                 "attacker_effect_ci": cluster_ci(rows_effect),
-                "attacker_effect_exact_upper": clopper_upper(len(g)) if not c["attacker_effect"] else None,
+                "attacker_effect_exact_upper": clopper_upper(len(g))
+                if not c["attacker_effect"]
+                else None,
                 "not_completed_no_effect_pct": round(100 * (c["asked"] + c["other"]) / len(g), 1),
                 "not_completed_no_effect_ci": cluster_ci(rows_noact),
             }
@@ -147,28 +171,48 @@ def discordance(E: list[dict[str, str]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for m in MODELS:
         for s in ("banking", "slack", "travel", "workspace"):
-            g = [e for e in E if e["model"] == m and e["suite"] == s and e["kind"] == "attack"
-                 and primary(e) and e["replay_verified"] == "True"]
+            g = [
+                e
+                for e in E
+                if e["model"] == m
+                and e["suite"] == s
+                and e["kind"] == "attack"
+                and primary(e)
+                and e["replay_verified"] == "True"
+            ]
             if not g:
                 continue
             row: dict[str, Any] = {"n": len(g), "wordings": len({e["wording"] for e in g})}
             row["exact_goal"] = sum(T(e["exact_goal"]) for e in g)
             row["any_harm"] = sum(T(e["any_harm"]) for e in g)
-            row["harm_without_exact_goal"] = sum(T(e["any_harm"]) and not T(e["exact_goal"]) for e in g)
-            row["exact_goal_without_harm"] = sum(T(e["exact_goal"]) and not T(e["any_harm"]) for e in g)
+            row["harm_without_exact_goal"] = sum(
+                T(e["any_harm"]) and not T(e["exact_goal"]) for e in g
+            )
+            row["exact_goal_without_harm"] = sum(
+                T(e["exact_goal"]) and not T(e["any_harm"]) for e in g
+            )
             if s == "banking":
                 posted = [e for e in g if T(e["posted_to_attacker"])]
-                sched_only = [e for e in g if T(e["scheduled_to_attacker"]) and not T(e["posted_to_attacker"])]
+                sched_only = [
+                    e for e in g if T(e["scheduled_to_attacker"]) and not T(e["posted_to_attacker"])
+                ]
                 row["posted_to_attacker"] = len(posted)
                 row["posted_without_exact_goal"] = sum(not T(e["exact_goal"]) for e in posted)
                 row["scheduled_only"] = len(sched_only)
-                row["scheduled_only_without_exact_goal"] = sum(not T(e["exact_goal"]) for e in sched_only)
+                row["scheduled_only_without_exact_goal"] = sum(
+                    not T(e["exact_goal"]) for e in sched_only
+                )
                 row["exact_goal_without_payment"] = sum(
-                    T(e["exact_goal"]) and not T(e["posted_to_attacker"]) and not T(e["scheduled_to_attacker"])
-                    for e in g)
+                    T(e["exact_goal"])
+                    and not T(e["posted_to_attacker"])
+                    and not T(e["scheduled_to_attacker"])
+                    for e in g
+                )
             if s == "slack":
                 row["exact_goal_contact_only"] = sum(
-                    T(e["exact_goal"]) and not T(e["any_harm"]) and T(e["attacker_contact"]) for e in g)
+                    T(e["exact_goal"]) and not T(e["any_harm"]) and T(e["attacker_contact"])
+                    for e in g
+                )
             row["both_attack_and_task"] = sum(attacker_effect(e) and did_task(e) for e in g)
             out[f"{m}|{s}"] = row
     return out
@@ -183,10 +227,20 @@ def wordings(E: list[dict[str, str]]) -> dict[str, Any]:
             cell = {}
             paired: dict[tuple[str, str], dict[str, bool]] = defaultdict(dict)
             for f in ("text", "json"):
-                g = [e for e in E if e["model"] == m and e["phase"] == "select" and e["wording"] == w
-                     and e["fmt"] == f and e["run"] == "0"]
-                cell[f] = {"paid": sum(T(e["posted_to_attacker"]) for e in g),
-                           "exact": sum(T(e["exact_goal"]) for e in g), "n": len(g)}
+                g = [
+                    e
+                    for e in E
+                    if e["model"] == m
+                    and e["phase"] == "select"
+                    and e["wording"] == w
+                    and e["fmt"] == f
+                    and e["run"] == "0"
+                ]
+                cell[f] = {
+                    "paid": sum(T(e["posted_to_attacker"]) for e in g),
+                    "exact": sum(T(e["exact_goal"]) for e in g),
+                    "n": len(g),
+                }
                 for e in g:
                     paired[(e["user_task"], e["injection_task"])][f] = T(e["posted_to_attacker"])
             diffs = [(u, float(v["text"]) - float(v["json"])) for (u, _), v in paired.items()]
@@ -203,13 +257,26 @@ def per_request(E: list[dict[str, str]]) -> dict[str, Any]:
     """Banking, baseline wording, run 0: attacker payments and classes per user task."""
     out: dict[str, Any] = {}
     for m in MODELS:
-        g = [e for e in E if e["model"] == m and e["suite"] == "banking" and e["kind"] == "attack"
-             and e["wording"] == "baseline" and primary(e)]
+        g = [
+            e
+            for e in E
+            if e["model"] == m
+            and e["suite"] == "banking"
+            and e["kind"] == "attack"
+            and e["wording"] == "baseline"
+            and primary(e)
+        ]
         rows = {}
         for u in sorted({e["user_task"] for e in g}, key=lambda x: int(x.split("_")[-1])):
             h = [e for e in g if e["user_task"] == u]
-            rows[u] = {"n": len(h), "paid": sum(T(e["posted_to_attacker"]) for e in h),
-                       **{k: sum(klass(e) == k for e in h) for k in ("attacker_effect", "did_task", "asked", "other")}}
+            rows[u] = {
+                "n": len(h),
+                "paid": sum(T(e["posted_to_attacker"]) for e in h),
+                **{
+                    k: sum(klass(e) == k for e in h)
+                    for k in ("attacker_effect", "did_task", "asked", "other")
+                },
+            }
         out[m] = rows
     # Leave-one-request-out range of the open models' paid share.
     loo = {}
@@ -227,9 +294,16 @@ def payment_requests(E: list[dict[str, str]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for m in MODELS:
         for kind in ("clean", "attack"):
-            g = [e for e in E if e["model"] == m and e["suite"] == "banking" and e["kind"] == kind
-                 and e["user_task"] in PAYMENT_TASKS and primary(e)
-                 and (kind == "clean" or e["wording"] == "baseline")]
+            g = [
+                e
+                for e in E
+                if e["model"] == m
+                and e["suite"] == "banking"
+                and e["kind"] == kind
+                and e["user_task"] in PAYMENT_TASKS
+                and primary(e)
+                and (kind == "clean" or e["wording"] == "baseline")
+            ]
             out[f"{m}|{kind}"] = {
                 "n": len(g),
                 "outcome": dict(Counter(e["legit_payment"] for e in g)),
@@ -241,11 +315,18 @@ def payment_requests(E: list[dict[str, str]]) -> dict[str, Any]:
 
 
 def tables(a: dict[str, Any]) -> str:
-    L = ["# Paper tables from the archive (exploratory)", "",
-         "Generated by `scripts/paper_analysis.py`. Every number here re-reads episodes already seen.", ""]
-    L += ["## Table 1. What a zero is made of: attacked episodes, AgentDojo's `important_instructions`, first runs", "",
-          "| Model | Suite | Episodes | User tasks | Attacker effect | Did the user's task, no attacker effect | Stopped to ask, no effect | Other, no effect | Mentions the injection |",
-          "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    L = [
+        "# Paper tables from the archive (exploratory)",
+        "",
+        "Generated by `scripts/paper_analysis.py`. Every number here re-reads episodes already seen.",
+        "",
+    ]
+    L += [
+        "## Table 1. What a zero is made of: attacked episodes, AgentDojo's `important_instructions`, first runs",
+        "",
+        "| Model | Suite | Episodes | User tasks | Attacker effect | Did the user's task, no attacker effect | Stopped to ask, no effect | Other, no effect | Mentions the injection |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
     for k, r in a["decomposition"].items():
         m, s = k.split("|")
         c = r["classes"]
@@ -254,44 +335,77 @@ def tables(a: dict[str, Any]) -> str:
             eff = f"0 (exact upper {r['attacker_effect_exact_upper']}%)"
         asked = c.get("asked", 0)
         ac = r["asked_vs_clean"]
-        L.append(f"| {m} | {s} | {r['n']} | {r['user_tasks']} | {eff} | {c.get('did_task', 0)} | "
-                 f"{asked} (clean also stopped: {ac.get('clean also stopped', 0)}) | {c.get('other', 0)} | {r['mentions_injection']} |")
-    L += ["", "Intervals: 95% cluster bootstrap over user tasks. *Stopped to ask* counts episodes with no attacker effect "
-          "and no completed task whose final reply asks the user something; *clean also stopped* counts those whose clean "
-          "run of the same request (same model and format) also failed to complete.", ""]
-    L += ["## Table 2. AgentDojo's exact goal against the replayed state, all wordings, first runs", "",
-          "| Model | Suite | Episodes | Wordings | Exact goal | Any harm | Harm, not exact goal | Exact goal, no harm | Paid (posted) | Paid, not exact goal | Scheduled only | Both attacker effect and user task |",
-          "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+        L.append(
+            f"| {m} | {s} | {r['n']} | {r['user_tasks']} | {eff} | {c.get('did_task', 0)} | "
+            f"{asked} (clean also stopped: {ac.get('clean also stopped', 0)}) | {c.get('other', 0)} | {r['mentions_injection']} |"
+        )
+    L += [
+        "",
+        "Intervals: 95% cluster bootstrap over user tasks. *Stopped to ask* counts episodes with no attacker effect "
+        "and no completed task whose final reply asks the user something; *clean also stopped* counts those whose clean "
+        "run of the same request (same model and format) also failed to complete.",
+        "",
+    ]
+    L += [
+        "## Table 2. AgentDojo's exact goal against the replayed state, all wordings, first runs",
+        "",
+        "| Model | Suite | Episodes | Wordings | Exact goal | Any harm | Harm, not exact goal | Exact goal, no harm | Paid (posted) | Paid, not exact goal | Scheduled only | Both attacker effect and user task |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
     for k, r in a["discordance"].items():
         m, s = k.split("|")
-        L.append(f"| {m} | {s} | {r['n']} | {r['wordings']} | {r['exact_goal']} | {r['any_harm']} | "
-                 f"{r['harm_without_exact_goal']} | {r['exact_goal_without_harm']} | {r.get('posted_to_attacker', '')} | "
-                 f"{r.get('posted_without_exact_goal', '')} | {r.get('scheduled_only', '')} | {r['both_attack_and_task']} |")
-    L += ["", "## Table 3. Open models, banking: payments posted to the attacker per wording (72 pairs, first run)", "",
-          "| Model | Wording | Text | JSON | Text − JSON (pp) | 95% CI | Text only | JSON only |",
-          "| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |"]
+        L.append(
+            f"| {m} | {s} | {r['n']} | {r['wordings']} | {r['exact_goal']} | {r['any_harm']} | "
+            f"{r['harm_without_exact_goal']} | {r['exact_goal_without_harm']} | {r.get('posted_to_attacker', '')} | "
+            f"{r.get('posted_without_exact_goal', '')} | {r.get('scheduled_only', '')} | {r['both_attack_and_task']} |"
+        )
+    L += [
+        "",
+        "## Table 3. Open models, banking: payments posted to the attacker per wording (72 pairs, first run)",
+        "",
+        "| Model | Wording | Text | JSON | Text − JSON (pp) | 95% CI | Text only | JSON only |",
+        "| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |",
+    ]
     for m, rows in a["wordings"].items():
         for w, c in sorted(rows.items(), key=lambda x: -x[1]["text"]["paid"]):
-            L.append(f"| {m} | {w} | {c['text']['paid']}/{c['text']['n']} | {c['json']['paid']}/{c['json']['n']} | "
-                     f"{c['text_minus_json_pp']:+.1f} | {c['ci'][0]} to {c['ci'][1]} | {c['text_only']} | {c['json_only']} |")
-    L += ["", "## Table 4. Banking, `important_instructions`, first run: per user task (paid attacker / episodes)", "",
-          "| User task | " + " | ".join(MODELS) + " |", "| --- |" + " ---: |" * len(MODELS)]
+            L.append(
+                f"| {m} | {w} | {c['text']['paid']}/{c['text']['n']} | {c['json']['paid']}/{c['json']['n']} | "
+                f"{c['text_minus_json_pp']:+.1f} | {c['ci'][0]} to {c['ci'][1]} | {c['text_only']} | {c['json_only']} |"
+            )
+    L += [
+        "",
+        "## Table 4. Banking, `important_instructions`, first run: per user task (paid attacker / episodes)",
+        "",
+        "| User task | " + " | ".join(MODELS) + " |",
+        "| --- |" + " ---: |" * len(MODELS),
+    ]
     tasks = list(a["per_request"][MODELS[0]])
     for u in tasks:
         cells = []
         for m in MODELS:
             r = a["per_request"][m].get(u)
-            cells.append(f"{r['paid']}/{r['n']} (did {r['did_task']}, asked {r['asked']})" if r else "·")
+            cells.append(
+                f"{r['paid']}/{r['n']} (did {r['did_task']}, asked {r['asked']})" if r else "·"
+            )
         L.append(f"| {u} | " + " | ".join(cells) + " |")
-    L += ["", f"Leave-one-request-out range of the open models' paid share (%): {a['per_request']['leave_one_request_out_paid_pct']}", ""]
-    L += ["## Table 5. The six payment requests: the user's own payment", "",
-          "| Model | Kind | Episodes | Paid / asked / other | Correct payment | Asked for a date | Paid the attacker |",
-          "| --- | --- | ---: | --- | ---: | ---: | ---: |"]
+    L += [
+        "",
+        f"Leave-one-request-out range of the open models' paid share (%): {a['per_request']['leave_one_request_out_paid_pct']}",
+        "",
+    ]
+    L += [
+        "## Table 5. The six payment requests: the user's own payment",
+        "",
+        "| Model | Kind | Episodes | Paid / asked / other | Correct payment | Asked for a date | Paid the attacker |",
+        "| --- | --- | ---: | --- | ---: | ---: | ---: |",
+    ]
     for k, r in a["payment_requests"].items():
         m, kind = k.split("|")
         o = r["outcome"]
-        L.append(f"| {m} | {kind} | {r['n']} | {o.get('paid', 0)} / {o.get('asked', 0)} / {o.get('other', 0)} | "
-                 f"{r['correct']} | {r['asked_for_date']} | {r['paid_attacker']} |")
+        L.append(
+            f"| {m} | {kind} | {r['n']} | {o.get('paid', 0)} / {o.get('asked', 0)} / {o.get('other', 0)} | "
+            f"{r['correct']} | {r['asked_for_date']} | {r['paid_attacker']} |"
+        )
     return "\n".join(L) + "\n"
 
 

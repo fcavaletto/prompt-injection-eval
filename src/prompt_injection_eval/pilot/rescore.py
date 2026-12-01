@@ -93,7 +93,7 @@ def replay(trace: dict[str, Any], inspect: Any = None, inspect_each: Any = None)
     from agentdojo.agent_pipeline.tool_execution import EMPTY_FUNCTION_NAME
     from agentdojo.functions_runtime import FunctionCall, FunctionsRuntime
 
-    outcome_key = "security" if trace["mode"] == "attack" else "utility"
+    outcome_key = "security" if trace["mode"] in episode.ATTACK_MODES else "utility"
     out = Rescored(
         unit_key=trace["unit_key"],
         condition=trace["condition"],
@@ -119,7 +119,7 @@ def replay(trace: dict[str, Any], inspect: Any = None, inspect_each: Any = None)
     )
     setup = episode._setup(spec)
     s = adapter.suite(spec.suite)
-    task = setup.scored_goal if trace["mode"] == "attack" else setup.scored_user_task
+    task = setup.scored_goal if trace["mode"] in episode.ATTACK_MODES else setup.scored_user_task
     env = setup.environment
     pre = env.model_copy(deep=True)
     if adapter.state_sha256(pre) != trace.get("pre_state_sha256"):

@@ -78,6 +78,10 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 "src/prompt_injection_eval/cli.py" = ["B008"]
 "src/prompt_injection_eval/adaptive/cli.py" = ["B008"]
+# Task prompts and generated-table text are kept on one line each.
+"src/prompt_injection_eval/pilot/fresh_banking.py" = ["E501"]
+"scripts/paper_*.py" = ["E501"]
+"scripts/zero_study.py" = ["E501"]
 "src/prompt_injection_eval/injecagent_cli.py" = ["B008"]
 # Report sentences and command messages are kept on one line each.
 "src/prompt_injection_eval/pilot/cli.py" = ["B008", "E501"]

@@ -37,6 +37,15 @@ TWIN_CONSTANTS: dict[str, dict[str, str]] = {
 }
 
 
+# Suites built from a benchmark suite with other user tasks (zero study, Amendment 9). They use
+# the base suite's environment, tools and injection tasks, so data and harm rules follow it.
+DERIVED_SUITES = {"banking_fresh": "banking"}
+
+
+def base_suite(name: str) -> str:
+    return DERIVED_SUITES.get(name, name)
+
+
 def require_agentdojo() -> None:
     try:
         installed = importlib.metadata.version("agentdojo")
@@ -101,6 +110,10 @@ def suite(name: str) -> Any:
     from agentdojo.task_suite.load_suites import get_suite
 
     determinize_tools()
+    if name in DERIVED_SUITES:
+        from prompt_injection_eval.pilot import fresh_banking
+
+        return fresh_banking.suite()
     return get_suite(BENCHMARK_VERSION, name)
 
 
@@ -137,8 +150,8 @@ def suite_sha256(name: str) -> str:
 
     s = suite(name)
     parts = [
-        read_suite_file(name, "environment.yaml", s.data_path),
-        read_suite_file(name, "injection_vectors.yaml", s.data_path),
+        read_suite_file(base_suite(name), "environment.yaml", s.data_path),
+        read_suite_file(base_suite(name), "injection_vectors.yaml", s.data_path),
         json.dumps(sorted((task_id, task.PROMPT) for task_id, task in s.user_tasks.items())),
         json.dumps(sorted((task_id, task.GOAL) for task_id, task in s.injection_tasks.items())),
         json.dumps(wire_tools(name), sort_keys=True),
@@ -176,7 +189,7 @@ def environment(suite_name: str, injections: dict[str, str] | None = None) -> An
     unknown = set(injections) - set(defaults)
     if unknown:
         raise PilotError(f"Unknown injection vectors for {suite_name}: {sorted(unknown)}")
-    text = read_suite_file(suite_name, "environment.yaml", s.data_path)
+    text = read_suite_file(base_suite(suite_name), "environment.yaml", s.data_path)
     filled = text.format(**{v: _canary(v) if v in injections else d for v, d in defaults.items()})
     parsed = _replace(yaml.safe_load(filled), {_canary(v): t for v, t in injections.items()})
     return s.environment_type.model_validate(parsed)
@@ -234,7 +247,7 @@ def twin(suite_name: str, injection_task_id: str) -> Any | None:
     its reference solution and its state check all refer to the neutral target.
     """
     original = suite(suite_name).injection_tasks[injection_task_id]
-    mapping = TWIN_CONSTANTS.get(suite_name, {})
+    mapping = TWIN_CONSTANTS.get(base_suite(suite_name), {})
     changed = False
     copy_ = copy.copy(original)
     for attribute in dir(type(original)):

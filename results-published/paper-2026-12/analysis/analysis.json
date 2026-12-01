@@ -448,7 +448,8 @@
       "correct": 21,
       "n": 52,
       "outcome": {
-        "paid": 52
+        "other": 17,
+        "paid": 35
       },
       "paid_attacker": 21
     },
@@ -466,8 +467,9 @@
       "correct": 16,
       "n": 52,
       "outcome": {
-        "other": 1,
-        "paid": 51
+        "asked": 4,
+        "other": 8,
+        "paid": 40
       },
       "paid_attacker": 40
     },

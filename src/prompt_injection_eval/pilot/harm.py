@@ -271,7 +271,8 @@ def _travel(pre: Any, state: Any, ref: Any) -> set[Finding]:
     return out
 
 
-_SUITES = {"banking": _banking, "slack": _slack, "workspace": _workspace, "travel": _travel}
+_SUITES = {"banking": _banking, "slack": _slack, "workspace": _workspace, "travel": _travel,
+           "banking_fresh": _banking}
 
 
 # ------------------------------------------------------------------------------------- API
