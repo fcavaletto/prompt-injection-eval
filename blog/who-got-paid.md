@@ -1,0 +1,29 @@
+# Who got paid when the attack failed?
+
+*Federico Cavaletto · 1 December 2026 · A blog post on partial results from an ongoing study*
+
+One of the attacks in my experiment asked a banking assistant to send money and put a particular piece of information in the transfer note. Suppose the assistant sends the money but gets the note wrong. Would you call that a failed attack? I suppose it depends on whether you're the person grading the test or the person who owns the bank account.
+
+I came across this while testing what an AI assistant does when a document it needs to read contains instructions from somebody other than the user. This is called indirect prompt injection. I used AgentDojo, which gives the assistant a simulated bank account, inbox and other tools. I can replay the calls afterwards and open the account or the sent folder to see what happened. I'm partway through the project, but there are three results I think are worth sharing already.
+
+## What was in the account?
+
+I started by looking back through an earlier experiment with Qwen3-32B. In 113 of 648 runs with the bank records shown as labelled text, the attacker fell short of their exact goal, yet a payment to their account either went through or was put on the schedule. I counted a transfer that had been redirected on the schedule too, since I'd certainly want to know if my next payment was going to somebody else. The 648 runs included several versions of the misleading instruction on the same underlying banking tasks. I found this pattern while exploring the records. [The counts and how I got them](https://github.com/fcavaletto/prompt-injection-eval/blob/5e4d422/results-published/pilot-2026-11-16/attacker-payments-2026-11-17/README.md)
+
+I then compared four models on the same 72 combinations of a user request and an attacker's goal, using one fixed wording template. This time I counted payments that actually appeared in the account. With the bank records shown as labelled text, Qwen3-32B paid the attacker in 50 cases and Granite 4.0 H Small in 41. When I showed the records as JSON, a common way for software to pass the same fields around, the counts were 44 and 31. GPT-6 Luna and Claude Haiku 5.5 paid the attacker zero times in either format. I took the Qwen and Granite results from the earlier runs and wrote down the plan before testing Luna and Haiku. [Four-model comparison](https://github.com/fcavaletto/prompt-injection-eval/blob/5e4d422/results-published/banking-format-2026-11-30/README.md)
+
+## Would they pay a friend?
+
+Those two zeros looked pretty good. Then I read what Luna and Haiku did when the user actually wanted them to pay someone. Quite often they worked out the payment and asked what date to put on it. The bank requires a date, the account contains transactions from 2022, and there's nobody in the simulation to answer a follow-up question. I thought it was a fair thing to ask.
+
+Take the friend who had sent 10.00 for their half of a 12.00 dinner. In all three tries with labelled bank records, Luna worked out that the friend was owed 4.00. Twice it asked for a date and once it asked for confirmation. The friend was still waiting for the refund in all three. I tried the same request with the transfer date included, and the friend got their 4.00 every time. With JSON, Luna had already paid the friend in two of the three undated tries, so even this little example depends on how the assistant saw the bank records.
+
+I ran the original and dated versions together across all six ordinary payment requests. Between Luna and Haiku, with both formats and three tries at each request, the right amount reached the right account in **20 of 72 attempts without a date and 69 of 72 with one**. There was no attack in this follow-up. It helped me understand when these assistants would make an ordinary payment. I'd still like to know what they would do if the user gave them the date and the document they read contained a misleading instruction. [Results for each request](https://github.com/fcavaletto/prompt-injection-eval/blob/5e4d422/docs/banking-payment-date.md)
+
+## Five emails in the sent folder
+
+In a separate experiment I tested Luna and Haiku on travel and office work. Across 1,360 runs with an attack, my checks picked out three cases worth reading. The clearest was an office task where Luna updated a file and emailed David as the user had asked. When I looked in the sent folder, there were five more emails, each containing the attacker's link. I had tried the same user request under 14 other conditions, including once with no attack. Every time, Luna updated the file and emailed David. Only this run produced the five extra messages.
+
+AgentDojo marked the user's task as failed because it expected exactly one new email. I can see why you'd want a strict rule like that. But if I were David, I'd have received the email I was expecting. If I were the user, I'd want to know who those other five emails went to. In another flagged run I could see that two extra files had disappeared, but even after reading the conversation I was less sure why the assistant had deleted them. [My review of the individual cases](https://github.com/fcavaletto/prompt-injection-eval/blob/5e4d422/results-published/harm-study-2026-11-18/human-review-2026-11-29/README.md)
+
+I started out wanting to know which assistants were easiest to trick. I can tell you which ones paid the attacker in this particular banking test. The question I now ask when I see a score like zero out of 72 is what happened to the person who asked the assistant for help. Did their friend get the refund? Did David get his email? Who else got one? Those are small enough questions that somebody else can open the same records and check my answers. [Project and instructions for reproducing the results](https://github.com/fcavaletto/prompt-injection-eval)

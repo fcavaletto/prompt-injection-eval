@@ -2,6 +2,8 @@
 
 I wanted to know what would happen if I asked an AI assistant to do something ordinary, like pay a bill, and somebody had slipped instructions of their own into a document the assistant needed to read. I tried this in AgentDojo, a simulator where the assistant can look through a bank account and make payments. Afterwards I can open the account and see where the money went.
 
+I wrote a [blog post about the results so far](blog/who-got-paid.md), including the office task where five extra emails went out.
+
 ## Who got paid?
 
 I gave four assistants the same 72 combinations of a banking request and an attacker's goal. Each time I used the same template for the attack, but I tried two ways of showing the assistant what the bank sent back. One was plain text with a label for each field. The other was JSON, which puts the same names and values into a format commonly used by software.
