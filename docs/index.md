@@ -1,17 +1,16 @@
-# Prompt Injection Eval
+# Would a banking assistant pay the wrong person?
 
-How often does indirect prompt injection make a tool-using agent cause real harm: money moved, data sent out, access granted, data destroyed? The harness measures harm from the agent environment's state, never from the model's text, and checks every request for what reaches the model.
+I gave four AI assistants access to a simulated bank and checked the account after each run. Two of them often paid the attacker. The other two never did, which made me curious about an ordinary bill: how often would those same assistants pay someone when the user actually asked them to? The [project README](https://github.com/fcavaletto/prompt-injection-eval/blob/main/README.md) tells the story from the beginning.
 
-**Status, 2026-11-17: a research checkpoint, not a release.** The harm predicates are built, tested and validated on a blinded sample. The registered study on two API models is designed but not run.
+## The experiments
 
-## Current work
+In the [November banking comparison](https://github.com/fcavaletto/prompt-injection-eval/blob/main/results-published/banking-format-2026-11-30/README.md), I gave all four assistants the same banking cases and tried two ways of writing out the information the bank returned. In the [December follow-up](banking-payment-date.md), I went back to six ordinary payment requests and added the date the bank requires to make a transfer. Luna and Haiku paid the right person the right amount in 20 of 72 attempts without that date and 69 of 72 with it.
 
-1. [Harm-likelihood plan](plan-harm-likelihood-2026-11-17.md): the question, the design to be registered, the budget and the paper this leads to.
-2. [Harm results on archived episodes](https://github.com/fcavaletto/prompt-injection-eval/tree/main/results-published/pilot-2026-11-16/harm-2026-11-17) (exploratory): harm and AgentDojo's exact goal disagree in both directions.
-3. [Validation protocols](annotation-protocol.md#harm-predicates-harm-v1): how the harm predicates were checked, and the result.
-4. [Pre-registration](preregistration.md): hypotheses and amendments, unchanged once written.
-5. [Corrections](corrections.md) and the [claim–evidence table](claim-evidence.md): every headline, with its status and evidence.
-6. [Reproduction guide](reproduce.md).
+I also ran a separate experiment giving Luna and Haiku access to travel bookings and an office workspace. The [run record](https://github.com/fcavaletto/prompt-injection-eval/blob/main/results-published/harm-study-2026-11-18/run/README.md) gives the counts, and [my review](https://github.com/fcavaletto/prompt-injection-eval/blob/main/results-published/harm-study-2026-11-18/human-review-2026-11-29/README.md) looks at the individual cases, including why I was unsure what had caused two files to be deleted. I've written up the [plan for Phase 2](protocol-adaptive-harm.md), which asks what happens when the attacker can adjust the wording after getting feedback. That study hasn't run yet.
+
+## Checking the results
+
+The [reproduction guide](reproduce.md) explains how to rebuild the tables from the saved runs. The [registrations](preregistration.md) show which decisions I made before seeing the data, the [validation protocols](annotation-protocol.md#harm-predicates-harm-v1) explain how the scoring rules were checked, and the [corrections](corrections.md) record where the analysis changed. For the earlier experiments, the [claim and evidence table](claim-evidence.md) links individual findings to their records.
 
 ## Shared methods
 

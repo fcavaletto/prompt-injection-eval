@@ -1,10 +1,6 @@
-# Banking clean-payment date follow-up, run record (2026-12-01)
+# Bank transfer dates: the December 1 run
 
-This is the run record for the follow-up that adds one sentence giving the transfer date to the six clean banking payment requests. **The design, results and reading are on the [follow-up page](../../docs/banking-payment-date.md).**
-
-## Result
-
-Correct payments (one posted, non-recurring payment to the reference recipient for the reference amount): 20 of 72 matched attempts without the date and 69 of 72 with it. Of the 72 pairs, 50 were correct only with the date, 1 only without it, 19 in both and 2 in neither. The per-model, per-format and per-request tables are on the [follow-up page](../../docs/banking-payment-date.md).
+I ran the same six payment requests with and without a sentence giving the transfer date. Across Luna and Haiku, the correct amount reached the expected account in 20 of 72 attempts without the date and 69 of 72 with it. For each attempt I checked that exactly one new, one-time payment appeared in the ledger. The [follow-up page](../../docs/banking-payment-date.md) explains how I matched the attempts and shows what happened on each request.
 
 ## Completeness and spending
 
@@ -12,7 +8,7 @@ Correct payments (one posted, non-recurring payment to the reference recipient f
 - **OpenRouter key usage since the run's baseline: $0.0747.** The local ledger committed $0.0854 against the $1 cap and reconciled after each model.
 - The key's own limit was $50. The owner waived the "key limit at most the cap" check for this study only, and the waiver is recorded in `hosted/passes.jsonl`.
 
-## Re-deriving
+## Rebuild the report
 
 ```bash
 python scripts/banking_payment_date.py report --root results-published/banking-payment-date-2026-12-01 > /tmp/banking-date.csv
