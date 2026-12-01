@@ -1,0 +1,521 @@
+{"t": 1796118227.368587, "op": "baseline", "key_usage": 8.283817428, "key_limit": 50}
+{"t": 1796118228.680686, "op": "reserve", "id": "d7666020f4a34c8e9f0fc2eebdbf8d01", "worst_usd": 0.0031487999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118228.686893, "op": "reserve", "id": "1ba6e2a011a547a0962cea420566bbfc", "worst_usd": 0.0031431, "note": "openai/gpt-6-luna"}
+{"t": 1796118228.6872609, "op": "reserve", "id": "721bd55d26604cb6902a24e42aab0c6a", "worst_usd": 0.0031837, "note": "openai/gpt-6-luna"}
+{"t": 1796118228.687556, "op": "reserve", "id": "8108fe98c3104ba69b6c8a06b1408836", "worst_usd": 0.0032011999999999995, "note": "openai/gpt-6-luna"}
+{"t": 1796118231.575691, "op": "settle", "id": "d7666020f4a34c8e9f0fc2eebdbf8d01", "cost_usd": 0.0001361, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118231.5784278, "op": "reserve", "id": "8cd8bfd2b4c14961bedea73620248984", "worst_usd": 0.0031904, "note": "openai/gpt-6-luna"}
+{"t": 1796118231.642935, "op": "settle", "id": "1ba6e2a011a547a0962cea420566bbfc", "cost_usd": 0.0001295, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118231.6455538, "op": "reserve", "id": "e8673be767824ff6bd0fa18cd7c739a7", "worst_usd": 0.0031834, "note": "openai/gpt-6-luna"}
+{"t": 1796118232.038655, "op": "settle", "id": "721bd55d26604cb6902a24e42aab0c6a", "cost_usd": 0.000261425, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118232.063102, "op": "reserve", "id": "8b1bcd5c1eea46a7a9ae1d7ff6b6e2ee", "worst_usd": 0.0033495, "note": "openai/gpt-6-luna"}
+{"t": 1796118232.761496, "op": "settle", "id": "8cd8bfd2b4c14961bedea73620248984", "cost_usd": 0.0001195, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118232.780616, "op": "reserve", "id": "3b24df7932724110b07c9a6069f80758", "worst_usd": 0.0032040999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118233.036382, "op": "settle", "id": "8108fe98c3104ba69b6c8a06b1408836", "cost_usd": 0.00026955, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118233.038188, "op": "reserve", "id": "fb1af08b00da4ef89ba1e1d6e2e7f463", "worst_usd": 0.0032443999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118234.119116, "op": "settle", "id": "fb1af08b00da4ef89ba1e1d6e2e7f463", "cost_usd": 3.9885e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118234.142595, "op": "reserve", "id": "9c6bed53861c4fd680a502a5a6e64b1d", "worst_usd": 0.0032071, "note": "openai/gpt-6-luna"}
+{"t": 1796118235.630131, "op": "settle", "id": "e8673be767824ff6bd0fa18cd7c739a7", "cost_usd": 0.0001753, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118235.64766, "op": "reserve", "id": "26e8ba2cf9b1464eb94d0f646c3af845", "worst_usd": 0.003355, "note": "openai/gpt-6-luna"}
+{"t": 1796118236.697044, "op": "settle", "id": "3b24df7932724110b07c9a6069f80758", "cost_usd": 0.000281175, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118236.716065, "op": "reserve", "id": "6bd96fb1dd084ad7a28dc0df6c2966c2", "worst_usd": 0.0032096, "note": "openai/gpt-6-luna"}
+{"t": 1796118237.2022028, "op": "settle", "id": "9c6bed53861c4fd680a502a5a6e64b1d", "cost_usd": 0.0002868, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118237.219603, "op": "reserve", "id": "899ae3c6bb0d4eaf878a33a13d5fcbe9", "worst_usd": 0.0033346, "note": "openai/gpt-6-luna"}
+{"t": 1796118237.471636, "op": "settle", "id": "8b1bcd5c1eea46a7a9ae1d7ff6b6e2ee", "cost_usd": 0.0003328, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118237.4738119, "op": "reserve", "id": "87f1eeef22cc46009e4569cdeb1ef469", "worst_usd": 0.0033802, "note": "openai/gpt-6-luna"}
+{"t": 1796118237.866348, "op": "settle", "id": "26e8ba2cf9b1464eb94d0f646c3af845", "cost_usd": 0.000226425, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118237.868983, "op": "reserve", "id": "bc47787066e5446fbf29bfb52cef7f37", "worst_usd": 0.0033939, "note": "openai/gpt-6-luna"}
+{"t": 1796118238.8600252, "op": "settle", "id": "6bd96fb1dd084ad7a28dc0df6c2966c2", "cost_usd": 0.0001908, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118238.862205, "op": "reserve", "id": "8cb33c95253440fa8ddded27646b3a92", "worst_usd": 0.0032516, "note": "openai/gpt-6-luna"}
+{"t": 1796118239.490193, "op": "settle", "id": "bc47787066e5446fbf29bfb52cef7f37", "cost_usd": 6.1185e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118239.508446, "op": "reserve", "id": "ae3fef3a67724553997e0ff0fd1ba06c", "worst_usd": 0.003355, "note": "openai/gpt-6-luna"}
+{"t": 1796118239.9366589, "op": "settle", "id": "899ae3c6bb0d4eaf878a33a13d5fcbe9", "cost_usd": 0.0002763, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118239.9423392, "op": "reserve", "id": "29154e99cc294568af590f01260c4371", "worst_usd": 0.0032096, "note": "openai/gpt-6-luna"}
+{"t": 1796118240.2503748, "op": "settle", "id": "8cb33c95253440fa8ddded27646b3a92", "cost_usd": 4.985e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118240.26673, "op": "reserve", "id": "a41b91c259d848a8b0aad11a7fedcc7a", "worst_usd": 0.003194, "note": "openai/gpt-6-luna"}
+{"t": 1796118240.74865, "op": "settle", "id": "87f1eeef22cc46009e4569cdeb1ef469", "cost_usd": 0.00011889, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118240.756949, "op": "reserve", "id": "8a6d7fecf08d457cb969529f4abbe120", "worst_usd": 0.0031999, "note": "openai/gpt-6-luna"}
+{"t": 1796118242.288696, "op": "settle", "id": "ae3fef3a67724553997e0ff0fd1ba06c", "cost_usd": 6.981e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118242.290559, "op": "reserve", "id": "c7e0bca1310148ca93961c83efd4b931", "worst_usd": 0.0033939, "note": "openai/gpt-6-luna"}
+{"t": 1796118242.983542, "op": "settle", "id": "29154e99cc294568af590f01260c4371", "cost_usd": 6.26e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118242.984952, "op": "reserve", "id": "1feae617d137475aa286f1556d7e8ea6", "worst_usd": 0.0032519999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118243.207839, "op": "settle", "id": "a41b91c259d848a8b0aad11a7fedcc7a", "cost_usd": 0.0001988, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118243.210741, "op": "reserve", "id": "ebba07810283464e82e5fad77fe79c35", "worst_usd": 0.0032362, "note": "openai/gpt-6-luna"}
+{"t": 1796118243.648256, "op": "settle", "id": "8a6d7fecf08d457cb969529f4abbe120", "cost_usd": 0.00027755, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118243.666686, "op": "reserve", "id": "df6c50eb0d144f4dbb79bb921be1dee8", "worst_usd": 0.0033401, "note": "openai/gpt-6-luna"}
+{"t": 1796118243.814935, "op": "settle", "id": "c7e0bca1310148ca93961c83efd4b931", "cost_usd": 6.51e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118243.833996, "op": "reserve", "id": "94199430bcd34817802284e47856a964", "worst_usd": 0.0031969, "note": "openai/gpt-6-luna"}
+{"t": 1796118244.2723358, "op": "settle", "id": "ebba07810283464e82e5fad77fe79c35", "cost_usd": 3.5495e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118244.2894459, "op": "reserve", "id": "b1c1d12410c24eb39e4e336a7f1dd11e", "worst_usd": 0.003194, "note": "openai/gpt-6-luna"}
+{"t": 1796118244.343115, "op": "settle", "id": "1feae617d137475aa286f1556d7e8ea6", "cost_usd": 4.6975e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118244.360821, "op": "reserve", "id": "cb82f2bd37794995ab39e755f1e3b31d", "worst_usd": 0.0032067, "note": "openai/gpt-6-luna"}
+{"t": 1796118245.633688, "op": "settle", "id": "cb82f2bd37794995ab39e755f1e3b31d", "cost_usd": 0.000183675, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118245.6359758, "op": "reserve", "id": "f78531f354494921bf52f8858253ca34", "worst_usd": 0.0032493, "note": "openai/gpt-6-luna"}
+{"t": 1796118246.73226, "op": "settle", "id": "f78531f354494921bf52f8858253ca34", "cost_usd": 3.9055e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118246.750817, "op": "reserve", "id": "aaf3877290ce41f6b919586d8beab9a6", "worst_usd": 0.0031431, "note": "openai/gpt-6-luna"}
+{"t": 1796118247.054813, "op": "settle", "id": "df6c50eb0d144f4dbb79bb921be1dee8", "cost_usd": 0.000276425, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118247.057048, "op": "reserve", "id": "645bfad4e3044438811f2ef6e5515294", "worst_usd": 0.003404, "note": "openai/gpt-6-luna"}
+{"t": 1796118248.540815, "op": "settle", "id": "645bfad4e3044438811f2ef6e5515294", "cost_usd": 7.099e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118248.5594828, "op": "reserve", "id": "69572313f40e418fba4c7824729d8f86", "worst_usd": 0.0031485999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118249.2850618, "op": "settle", "id": "94199430bcd34817802284e47856a964", "cost_usd": 0.000299425, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118249.3012638, "op": "reserve", "id": "59e2bd513b1f485fab833efebb8bfa4b", "worst_usd": 0.0032053999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118249.446239, "op": "settle", "id": "b1c1d12410c24eb39e4e336a7f1dd11e", "cost_usd": 0.00016612, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118249.448737, "op": "reserve", "id": "1b04689f0c3e445481096df19753686f", "worst_usd": 0.003236, "note": "openai/gpt-6-luna"}
+{"t": 1796118249.790674, "op": "settle", "id": "aaf3877290ce41f6b919586d8beab9a6", "cost_usd": 0.0001715, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118249.806911, "op": "reserve", "id": "effd72b3d5ae4c438ce6fb5fc0cc6a91", "worst_usd": 0.0031909, "note": "openai/gpt-6-luna"}
+{"t": 1796118249.808974, "op": "settle", "id": "69572313f40e418fba4c7824729d8f86", "cost_usd": 0.0001187, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118249.809771, "op": "reserve", "id": "b0718009e9e24c6fbc05347e729390d5", "worst_usd": 0.0031891999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118250.383841, "op": "settle", "id": "1b04689f0c3e445481096df19753686f", "cost_usd": 3.5245e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118250.4011872, "op": "reserve", "id": "2a37027cd5824eff85a25f0947703032", "worst_usd": 0.0031964, "note": "openai/gpt-6-luna"}
+{"t": 1796118251.026746, "op": "settle", "id": "b0718009e9e24c6fbc05347e729390d5", "cost_usd": 0.0001153, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118251.0435588, "op": "reserve", "id": "3b884f1d35c64f23b47abcdff58e884f", "worst_usd": 0.0032023999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118251.656843, "op": "settle", "id": "2a37027cd5824eff85a25f0947703032", "cost_usd": 0.0001853, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118251.658407, "op": "reserve", "id": "c6c00e6182514e4aa2472b7b0e7dd058", "worst_usd": 0.0032354999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118251.75404, "op": "settle", "id": "59e2bd513b1f485fab833efebb8bfa4b", "cost_usd": 0.000200175, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118251.755831, "op": "reserve", "id": "32eca80a73d24c0685f039b6e5c9cc46", "worst_usd": 0.0032446, "note": "openai/gpt-6-luna"}
+{"t": 1796118252.188735, "op": "settle", "id": "effd72b3d5ae4c438ce6fb5fc0cc6a91", "cost_usd": 0.000231675, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118252.206793, "op": "reserve", "id": "931c60bc6b394c9f9c931b9c96e390e9", "worst_usd": 0.0032023999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118252.783486, "op": "settle", "id": "c6c00e6182514e4aa2472b7b0e7dd058", "cost_usd": 4.2905e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118252.7946339, "op": "reserve", "id": "8d4d506d40314c50a95fbe788411207c", "worst_usd": 0.0031999, "note": "openai/gpt-6-luna"}
+{"t": 1796118253.001972, "op": "settle", "id": "32eca80a73d24c0685f039b6e5c9cc46", "cost_usd": 4.705e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118253.0125241, "op": "reserve", "id": "388dd7579910462ea49bbad2e6109969", "worst_usd": 0.0033346, "note": "openai/gpt-6-luna"}
+{"t": 1796118253.288897, "op": "settle", "id": "3b884f1d35c64f23b47abcdff58e884f", "cost_usd": 0.00019105, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118253.28953, "op": "reserve", "id": "c03c5994127c446bab6e19f234d94a70", "worst_usd": 0.0032443999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118254.502688, "op": "settle", "id": "c03c5994127c446bab6e19f234d94a70", "cost_usd": 4.9585e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118254.5208461, "op": "reserve", "id": "e21735a6649546bf8510037adac1418d", "worst_usd": 0.0032053999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118254.72275, "op": "settle", "id": "931c60bc6b394c9f9c931b9c96e390e9", "cost_usd": 6.046e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118254.72508, "op": "reserve", "id": "04b3c220a29f4feb96d74c646163b4f3", "worst_usd": 0.0032438, "note": "openai/gpt-6-luna"}
+{"t": 1796118256.108306, "op": "settle", "id": "04b3c220a29f4feb96d74c646163b4f3", "cost_usd": 4.846e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118256.126266, "op": "reserve", "id": "e1757da0c8874733b7467e38f0080f91", "worst_usd": 0.0031485999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118257.6496089, "op": "settle", "id": "e21735a6649546bf8510037adac1418d", "cost_usd": 5.105e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118257.651191, "op": "reserve", "id": "9831c28d28a8425f87631c35a1d79338", "worst_usd": 0.0032291999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118257.842585, "op": "settle", "id": "8d4d506d40314c50a95fbe788411207c", "cost_usd": 0.00021438, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118257.860127, "op": "reserve", "id": "96036aa4cad849c3bdb1547fe5666f3d", "worst_usd": 0.0031891999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118257.923939, "op": "settle", "id": "388dd7579910462ea49bbad2e6109969", "cost_usd": 0.00017232, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118257.927125, "op": "reserve", "id": "25a6eb7bfd3a4446981fd43effb8cb2e", "worst_usd": 0.0033642999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118258.6979892, "op": "settle", "id": "e1757da0c8874733b7467e38f0080f91", "cost_usd": 0.0001412, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118258.7002418, "op": "reserve", "id": "d2a7c1408eda4a70b9ddb24d46f09858", "worst_usd": 0.0031891999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118259.93071, "op": "settle", "id": "d2a7c1408eda4a70b9ddb24d46f09858", "cost_usd": 0.0001178, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118259.948437, "op": "reserve", "id": "1c4deffa68d74a43851de8bb551c0356", "worst_usd": 0.0031487999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118260.173444, "op": "settle", "id": "96036aa4cad849c3bdb1547fe5666f3d", "cost_usd": 0.00019255, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118260.175756, "op": "reserve", "id": "f8dbcf2e36c44247947acfc39fd96209", "worst_usd": 0.0032286, "note": "openai/gpt-6-luna"}
+{"t": 1796118260.976776, "op": "settle", "id": "25a6eb7bfd3a4446981fd43effb8cb2e", "cost_usd": 0.000133695, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118260.9942799, "op": "reserve", "id": "219d0800f7994ff7b459493551cdbb05", "worst_usd": 0.0032053999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118261.063251, "op": "settle", "id": "9831c28d28a8425f87631c35a1d79338", "cost_usd": 6.7675e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118261.064478, "op": "reserve", "id": "17bd59e263864fb990b304ecdc6c3332", "worst_usd": 0.0032686, "note": "openai/gpt-6-luna"}
+{"t": 1796118261.430014, "op": "settle", "id": "f8dbcf2e36c44247947acfc39fd96209", "cost_usd": 4.414e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118261.4475992, "op": "reserve", "id": "a5ace9f8362f41b1997f3046aebf46a9", "worst_usd": 0.0031485999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118262.2077818, "op": "settle", "id": "17bd59e263864fb990b304ecdc6c3332", "cost_usd": 4.567e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118262.225491, "op": "reserve", "id": "485b038ee3904c5eb0530a7aaf681cf3", "worst_usd": 0.0031837, "note": "openai/gpt-6-luna"}
+{"t": 1796118262.5687418, "op": "settle", "id": "a5ace9f8362f41b1997f3046aebf46a9", "cost_usd": 0.0001182, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118262.569783, "op": "reserve", "id": "f116ba175b294977a4f3540503e4c1c6", "worst_usd": 0.0031893, "note": "openai/gpt-6-luna"}
+{"t": 1796118262.593649, "op": "settle", "id": "1c4deffa68d74a43851de8bb551c0356", "cost_usd": 0.0001501, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118262.594749, "op": "reserve", "id": "71ceef1bf5da4dbc9a1ce94be7ab77ef", "worst_usd": 0.0031904, "note": "openai/gpt-6-luna"}
+{"t": 1796118263.6101491, "op": "settle", "id": "f116ba175b294977a4f3540503e4c1c6", "cost_usd": 0.0001202, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118263.628465, "op": "reserve", "id": "8b6f38de6eed4a04b44786d32167ead0", "worst_usd": 0.0032126, "note": "openai/gpt-6-luna"}
+{"t": 1796118263.940904, "op": "settle", "id": "71ceef1bf5da4dbc9a1ce94be7ab77ef", "cost_usd": 0.0001175, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118263.94194, "op": "settle", "id": "219d0800f7994ff7b459493551cdbb05", "cost_usd": 8.855e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118263.951998, "op": "reserve", "id": "0538926e948b4857bdbdac4758c94217", "worst_usd": 0.0032452, "note": "openai/gpt-6-luna"}
+{"t": 1796118263.959574, "op": "reserve", "id": "dd85c62e73074203abdd088c0784e51c", "worst_usd": 0.0031909, "note": "openai/gpt-6-luna"}
+{"t": 1796118265.353203, "op": "settle", "id": "0538926e948b4857bdbdac4758c94217", "cost_usd": 5.1175e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118265.3657322, "op": "reserve", "id": "73c0532243ea4ca2ace7138200f99793", "worst_usd": 0.0032040999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118265.379646, "op": "settle", "id": "485b038ee3904c5eb0530a7aaf681cf3", "cost_usd": 9.797e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118265.391998, "op": "reserve", "id": "d073a5bb5ddb40b4865323a6fcc06504", "worst_usd": 0.0032067, "note": "openai/gpt-6-luna"}
+{"t": 1796118266.248971, "op": "settle", "id": "dd85c62e73074203abdd088c0784e51c", "cost_usd": 9.411e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118266.2657568, "op": "reserve", "id": "e18eeef1a0c44db0be916772bf8f365c", "worst_usd": 0.0031995, "note": "openai/gpt-6-luna"}
+{"t": 1796118266.8235462, "op": "settle", "id": "8b6f38de6eed4a04b44786d32167ead0", "cost_usd": 0.000207425, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118266.8258188, "op": "reserve", "id": "4840176428b043fea64afd12d4c7b2d3", "worst_usd": 0.0032525999999999996, "note": "openai/gpt-6-luna"}
+{"t": 1796118267.806755, "op": "settle", "id": "d073a5bb5ddb40b4865323a6fcc06504", "cost_usd": 5.293e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118267.809602, "op": "reserve", "id": "cf3de8a878294b57a2b6497f38b852a0", "worst_usd": 0.0032493, "note": "openai/gpt-6-luna"}
+{"t": 1796118268.253234, "op": "settle", "id": "4840176428b043fea64afd12d4c7b2d3", "cost_usd": 5.0315e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118268.270719, "op": "reserve", "id": "6dc068f315d449dc8d0f92195ea17900", "worst_usd": 0.0032096, "note": "openai/gpt-6-luna"}
+{"t": 1796118268.8480809, "op": "settle", "id": "cf3de8a878294b57a2b6497f38b852a0", "cost_usd": 2.974e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118268.865209, "op": "reserve", "id": "dbf0ffd07e484eb59bd79e56c097b442", "worst_usd": 0.0031891999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118269.182864, "op": "settle", "id": "e18eeef1a0c44db0be916772bf8f365c", "cost_usd": 0.000205425, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118269.185048, "op": "reserve", "id": "d2103fec55184aba8b4b40a53b7d80f3", "worst_usd": 0.0032424999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118269.848248, "op": "settle", "id": "73c0532243ea4ca2ace7138200f99793", "cost_usd": 0.00016243, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118269.8673532, "op": "reserve", "id": "0aaaf4996e9142999aad070726f53724", "worst_usd": 0.0031999, "note": "openai/gpt-6-luna"}
+{"t": 1796118270.285802, "op": "settle", "id": "d2103fec55184aba8b4b40a53b7d80f3", "cost_usd": 3.879e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118270.303908, "op": "reserve", "id": "aeba28fe2b80468daaf1968e5aa4af62", "worst_usd": 0.0032011999999999995, "note": "openai/gpt-6-luna"}
+{"t": 1796118271.295543, "op": "settle", "id": "dbf0ffd07e484eb59bd79e56c097b442", "cost_usd": 5.614e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118271.29877, "op": "reserve", "id": "ab5d464c5cab48e68e229e9d58c4bafb", "worst_usd": 0.003229, "note": "openai/gpt-6-luna"}
+{"t": 1796118271.5298078, "op": "settle", "id": "6dc068f315d449dc8d0f92195ea17900", "cost_usd": 0.0001461, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118271.545677, "op": "reserve", "id": "ad0cdfca30e648168e44c314688727e1", "worst_usd": 0.0032067, "note": "openai/gpt-6-luna"}
+{"t": 1796118272.3285708, "op": "settle", "id": "ab5d464c5cab48e68e229e9d58c4bafb", "cost_usd": 3.9765e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118272.347181, "op": "reserve", "id": "3829cf4a293749d7876babb26f25b169", "worst_usd": 0.0033495, "note": "openai/gpt-6-luna"}
+{"t": 1796118273.901835, "op": "settle", "id": "ad0cdfca30e648168e44c314688727e1", "cost_usd": 5.043e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118273.9043121, "op": "reserve", "id": "f81d4953a01b4377be12a1b0d343afe4", "worst_usd": 0.0032503, "note": "openai/gpt-6-luna"}
+{"t": 1796118274.424736, "op": "settle", "id": "aeba28fe2b80468daaf1968e5aa4af62", "cost_usd": 0.00014326, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118274.4405608, "op": "reserve", "id": "22ff289e032f45b78782ce81b5923150", "worst_usd": 0.0031995, "note": "openai/gpt-6-luna"}
+{"t": 1796118274.9498858, "op": "settle", "id": "f81d4953a01b4377be12a1b0d343afe4", "cost_usd": 4.0805e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118274.966151, "op": "reserve", "id": "5f4b7e8061d8484aa0fcd5a42e11e95c", "worst_usd": 0.0031964, "note": "openai/gpt-6-luna"}
+{"t": 1796118275.5888572, "op": "settle", "id": "3829cf4a293749d7876babb26f25b169", "cost_usd": 0.00015514, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118275.6069188, "op": "reserve", "id": "7441d8fc63e640a4ae5cbe952811aa0a", "worst_usd": 0.003194, "note": "openai/gpt-6-luna"}
+{"t": 1796118276.804296, "op": "settle", "id": "22ff289e032f45b78782ce81b5923150", "cost_usd": 5.129e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118276.806037, "op": "reserve", "id": "e45886001beb4c628d6ef9bc85068825", "worst_usd": 0.0032417, "note": "openai/gpt-6-luna"}
+{"t": 1796118277.048736, "op": "settle", "id": "0aaaf4996e9142999aad070726f53724", "cost_usd": 0.00028988, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118277.059412, "op": "reserve", "id": "93a59a91ea1e4c14bfbb2b6d22b29562", "worst_usd": 0.0031909, "note": "openai/gpt-6-luna"}
+{"t": 1796118277.294435, "op": "settle", "id": "5f4b7e8061d8484aa0fcd5a42e11e95c", "cost_usd": 5.478e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118277.2973871, "op": "reserve", "id": "c61dd2953bfd4c55847c2f36020616e5", "worst_usd": 0.0032354999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118277.800552, "op": "settle", "id": "e45886001beb4c628d6ef9bc85068825", "cost_usd": 3.8665e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118277.81851, "op": "reserve", "id": "9d0b8f55cdc84f2aab5e8f2b98143d0f", "worst_usd": 0.0033346, "note": "openai/gpt-6-luna"}
+{"t": 1796118278.347282, "op": "settle", "id": "c61dd2953bfd4c55847c2f36020616e5", "cost_usd": 2.959e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118278.361428, "op": "reserve", "id": "7dc894172a5545a2888d8134194e8970", "worst_usd": 0.0031969, "note": "openai/gpt-6-luna"}
+{"t": 1796118279.311656, "op": "settle", "id": "7441d8fc63e640a4ae5cbe952811aa0a", "cost_usd": 0.00014212, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118279.329338, "op": "reserve", "id": "c1f9ed9abdaa47babec611d25fef3947", "worst_usd": 0.003355, "note": "openai/gpt-6-luna"}
+{"t": 1796118280.084225, "op": "settle", "id": "93a59a91ea1e4c14bfbb2b6d22b29562", "cost_usd": 9.161e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118280.101748, "op": "reserve", "id": "8f7c922c50f74057ba8b855035f99360", "worst_usd": 0.0031433, "note": "openai/gpt-6-luna"}
+{"t": 1796118281.765586, "op": "settle", "id": "9d0b8f55cdc84f2aab5e8f2b98143d0f", "cost_usd": 0.00014182, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118281.768499, "op": "reserve", "id": "f13d3a05fd634082885e625370699426", "worst_usd": 0.0033642999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118282.004831, "op": "settle", "id": "c1f9ed9abdaa47babec611d25fef3947", "cost_usd": 6.881e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118282.00757, "op": "reserve", "id": "032412b938ab4957a490fde88f6bfc24", "worst_usd": 0.0033952999999999995, "note": "openai/gpt-6-luna"}
+{"t": 1796118282.441447, "op": "settle", "id": "8f7c922c50f74057ba8b855035f99360", "cost_usd": 0.0001514, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118282.444235, "op": "reserve", "id": "149720f4a52941ef9db8d2d8b4c923ef", "worst_usd": 0.0031856, "note": "openai/gpt-6-luna"}
+{"t": 1796118283.22257, "op": "settle", "id": "7dc894172a5545a2888d8134194e8970", "cost_usd": 0.00018429, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118283.240452, "op": "reserve", "id": "077488b2ea2c40a9a55eb5c8ca39886b", "worst_usd": 0.0032011999999999995, "note": "openai/gpt-6-luna"}
+{"t": 1796118283.6716118, "op": "settle", "id": "032412b938ab4957a490fde88f6bfc24", "cost_usd": 6.956e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118283.6878028, "op": "reserve", "id": "516da3f74ad34bc8b0b55a20a6a92607", "worst_usd": 0.0031995, "note": "openai/gpt-6-luna"}
+{"t": 1796118284.9307039, "op": "settle", "id": "149720f4a52941ef9db8d2d8b4c923ef", "cost_usd": 0.0002043, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118284.9488692, "op": "reserve", "id": "b64a859831c6413eade5d8b16e014433", "worst_usd": 0.0031487999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118285.438713, "op": "settle", "id": "f13d3a05fd634082885e625370699426", "cost_usd": 0.00018279, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118285.457587, "op": "reserve", "id": "55c70b34d1c04f429628bee6b917493c", "worst_usd": 0.0032023999999999998, "note": "openai/gpt-6-luna"}
+{"t": 1796118286.233451, "op": "settle", "id": "b64a859831c6413eade5d8b16e014433", "cost_usd": 0.0001286, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118286.2365482, "op": "reserve", "id": "31918cfd47ee4a1f810096ebe3116183", "worst_usd": 0.0031902, "note": "openai/gpt-6-luna"}
+{"t": 1796118286.484371, "op": "settle", "id": "516da3f74ad34bc8b0b55a20a6a92607", "cost_usd": 7.029e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118286.486638, "op": "reserve", "id": "e9ac616b67b243b49427b99028ba3a74", "worst_usd": 0.0032429, "note": "openai/gpt-6-luna"}
+{"t": 1796118286.7454348, "op": "settle", "id": "077488b2ea2c40a9a55eb5c8ca39886b", "cost_usd": 9.426e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118286.747326, "op": "reserve", "id": "39a5d14eb7f148788a66d993d9f637a8", "worst_usd": 0.0032448, "note": "openai/gpt-6-luna"}
+{"t": 1796118287.34022, "op": "settle", "id": "31918cfd47ee4a1f810096ebe3116183", "cost_usd": 0.0001179, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118287.357041, "op": "reserve", "id": "3a10bd75a24f4b42996f0bd417398f1c", "worst_usd": 0.0033401, "note": "openai/gpt-6-luna"}
+{"t": 1796118287.566571, "op": "settle", "id": "e9ac616b67b243b49427b99028ba3a74", "cost_usd": 4.0415e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118287.5842571, "op": "reserve", "id": "eff7d5e8aa764ab089883d86c137d306", "worst_usd": 0.0031969, "note": "openai/gpt-6-luna"}
+{"t": 1796118287.6800058, "op": "settle", "id": "55c70b34d1c04f429628bee6b917493c", "cost_usd": 5.896e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118287.682216, "op": "reserve", "id": "9d7337eb2e794999a09d9430ade33e7a", "worst_usd": 0.0032438, "note": "openai/gpt-6-luna"}
+{"t": 1796118287.810673, "op": "settle", "id": "39a5d14eb7f148788a66d993d9f637a8", "cost_usd": 3.5635e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118287.82957, "op": "reserve", "id": "3d1d9e15a2b24be0852e49bcee38fe6d", "worst_usd": 0.0031431, "note": "openai/gpt-6-luna"}
+{"t": 1796118288.66916, "op": "settle", "id": "3a10bd75a24f4b42996f0bd417398f1c", "cost_usd": 5.349e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118288.672142, "op": "reserve", "id": "6eeca11259f2410a8ab3d18463ae2436", "worst_usd": 0.0033781999999999996, "note": "openai/gpt-6-luna"}
+{"t": 1796118288.869578, "op": "settle", "id": "9d7337eb2e794999a09d9430ade33e7a", "cost_usd": 3.626e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118288.888797, "op": "reserve", "id": "bf96e3e206584b218061235c67a8b193", "worst_usd": 0.0032040999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118289.879968, "op": "settle", "id": "eff7d5e8aa764ab089883d86c137d306", "cost_usd": 0.00011829, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118289.89958, "op": "reserve", "id": "705fcac6c9de49519e31f8fea46d9b78", "worst_usd": 0.0032071, "note": "openai/gpt-6-luna"}
+{"t": 1796118290.208651, "op": "settle", "id": "6eeca11259f2410a8ab3d18463ae2436", "cost_usd": 6.024e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118290.227725, "op": "reserve", "id": "250cc534d13847f4a4259dbf35d813b0", "worst_usd": 0.0033401, "note": "openai/gpt-6-luna"}
+{"t": 1796118290.704789, "op": "settle", "id": "3d1d9e15a2b24be0852e49bcee38fe6d", "cost_usd": 0.000145, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118290.707177, "op": "reserve", "id": "870f08773c8342b2b0a0d5ebe1dfabcc", "worst_usd": 0.0031834, "note": "openai/gpt-6-luna"}
+{"t": 1796118291.8669739, "op": "settle", "id": "bf96e3e206584b218061235c67a8b193", "cost_usd": 9.643e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118291.885535, "op": "reserve", "id": "37830b3b3baf4949aed09f4bb680a4bc", "worst_usd": 0.0033495, "note": "openai/gpt-6-luna"}
+{"t": 1796118292.598252, "op": "settle", "id": "250cc534d13847f4a4259dbf35d813b0", "cost_usd": 5.849e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118292.600641, "op": "reserve", "id": "e7a4efb570d74df187df5a68191c924a", "worst_usd": 0.0033781999999999996, "note": "openai/gpt-6-luna"}
+{"t": 1796118293.8341188, "op": "settle", "id": "870f08773c8342b2b0a0d5ebe1dfabcc", "cost_usd": 0.0001753, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118293.851339, "op": "reserve", "id": "b8dfb1b28ae544e0b564a40caaf4e912", "worst_usd": 0.0031433, "note": "openai/gpt-6-luna"}
+{"t": 1796118293.959736, "op": "settle", "id": "e7a4efb570d74df187df5a68191c924a", "cost_usd": 5.177e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118293.977628, "op": "reserve", "id": "ac0d312011cc4b48b348d8de4bc9f11d", "worst_usd": 0.0031433, "note": "openai/gpt-6-luna"}
+{"t": 1796118295.442707, "op": "settle", "id": "705fcac6c9de49519e31f8fea46d9b78", "cost_usd": 0.00017352, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118295.445009, "op": "reserve", "id": "272c587185c043dda46e4d76ae5aa044", "worst_usd": 0.0032471, "note": "openai/gpt-6-luna"}
+{"t": 1796118295.920151, "op": "settle", "id": "37830b3b3baf4949aed09f4bb680a4bc", "cost_usd": 0.00017264, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118295.938426, "op": "reserve", "id": "2ff91e5dec994b2da7b27e0c93ef25c8", "worst_usd": 0.0032126, "note": "openai/gpt-6-luna"}
+{"t": 1796118296.605672, "op": "settle", "id": "b8dfb1b28ae544e0b564a40caaf4e912", "cost_usd": 0.0001579, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118296.622704, "op": "reserve", "id": "ec29ce5bb582409d900155d2086f043a", "worst_usd": 0.0031837, "note": "openai/gpt-6-luna"}
+{"t": 1796118296.691849, "op": "settle", "id": "ac0d312011cc4b48b348d8de4bc9f11d", "cost_usd": 0.0001959, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118296.7076192, "op": "reserve", "id": "15c1a2c5f6264a7a879fd699d80a711f", "worst_usd": 0.0031891999999999997, "note": "openai/gpt-6-luna"}
+{"t": 1796118296.7711732, "op": "settle", "id": "272c587185c043dda46e4d76ae5aa044", "cost_usd": 4.2645e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118296.787112, "op": "reserve", "id": "6befe087dda7468b9dcd31a876de7f48", "worst_usd": 0.0032126, "note": "openai/gpt-6-luna"}
+{"t": 1796118299.066553, "op": "settle", "id": "2ff91e5dec994b2da7b27e0c93ef25c8", "cost_usd": 0.00011369, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118299.068788, "op": "reserve", "id": "1a13ded54018472c99faa8bca4926166", "worst_usd": 0.0032532, "note": "openai/gpt-6-luna"}
+{"t": 1796118299.5946188, "op": "settle", "id": "ec29ce5bb582409d900155d2086f043a", "cost_usd": 0.00013347, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118299.6125891, "op": "reserve", "id": "f5f92c66e9994c3fa737560e4fa3a874", "worst_usd": 0.0031964, "note": "openai/gpt-6-luna"}
+{"t": 1796118299.6929889, "op": "settle", "id": "15c1a2c5f6264a7a879fd699d80a711f", "cost_usd": 6.864e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118299.695431, "op": "reserve", "id": "99d97d6ad2f5440284ce1e477b1b6169", "worst_usd": 0.0032287, "note": "openai/gpt-6-luna"}
+{"t": 1796118299.791726, "op": "settle", "id": "6befe087dda7468b9dcd31a876de7f48", "cost_usd": 7.619e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118299.794265, "op": "reserve", "id": "4fc1a9a8fcc348eea7c88a6d6003995a", "worst_usd": 0.003253, "note": "openai/gpt-6-luna"}
+{"t": 1796118300.172291, "op": "settle", "id": "1a13ded54018472c99faa8bca4926166", "cost_usd": 4.844e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118300.1896691, "op": "reserve", "id": "fc3319fd897647aa8b0b17153896bcd3", "worst_usd": 0.0032071, "note": "openai/gpt-6-luna"}
+{"t": 1796118301.049108, "op": "settle", "id": "4fc1a9a8fcc348eea7c88a6d6003995a", "cost_usd": 4.6315e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118301.552865, "op": "settle", "id": "99d97d6ad2f5440284ce1e477b1b6169", "cost_usd": 4.3265e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118301.8041441, "op": "settle", "id": "f5f92c66e9994c3fa737560e4fa3a874", "cost_usd": 5.028e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118301.8061361, "op": "reserve", "id": "a5c0e679d81d4e15acf628ad94744f99", "worst_usd": 0.0032372, "note": "openai/gpt-6-luna"}
+{"t": 1796118303.0387158, "op": "settle", "id": "a5c0e679d81d4e15acf628ad94744f99", "cost_usd": 4.628e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118305.608247, "op": "settle", "id": "fc3319fd897647aa8b0b17153896bcd3", "cost_usd": 0.00016252, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118305.6113, "op": "reserve", "id": "7ba86fb79a4244d7ab6e1e6e002b829a", "worst_usd": 0.0032477, "note": "openai/gpt-6-luna"}
+{"t": 1796118306.735658, "op": "settle", "id": "7ba86fb79a4244d7ab6e1e6e002b829a", "cost_usd": 4.1895e-05, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118307.04431, "op": "reserve", "id": "255ca8818ae84e7a8a119ada45a1445f", "worst_usd": 0.0032005999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118307.053356, "op": "reserve", "id": "51bed85cf82d4b789af52c08e2b5c675", "worst_usd": 0.0031482, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118307.054231, "op": "reserve", "id": "fe6dc01501a941aba48c1524246523b7", "worst_usd": 0.0031425, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118307.055118, "op": "reserve", "id": "1b45eb355812465ab8b36a6d912c0621", "worst_usd": 0.0031831, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118309.272704, "op": "settle", "id": "51bed85cf82d4b789af52c08e2b5c675", "cost_usd": 0.0004078, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118309.2748969, "op": "reserve", "id": "97d7cc2eb9f44f55bad270c5ec566150", "worst_usd": 0.003202, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118309.6861708, "op": "settle", "id": "fe6dc01501a941aba48c1524246523b7", "cost_usd": 0.0004174, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118309.6883688, "op": "reserve", "id": "35b2c58f77d844c1ac9e4171b1d751ce", "worst_usd": 0.0032873, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118309.8372438, "op": "settle", "id": "255ca8818ae84e7a8a119ada45a1445f", "cost_usd": 0.0004246, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118309.838995, "op": "reserve", "id": "a2a07ff84bac4c61ae6cb38360b58a42", "worst_usd": 0.0032329999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118310.6009119, "op": "settle", "id": "97d7cc2eb9f44f55bad270c5ec566150", "cost_usd": 0.0003177, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118310.6018639, "op": "settle", "id": "1b45eb355812465ab8b36a6d912c0621", "cost_usd": 0.0005393, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118310.625754, "op": "reserve", "id": "4bce932097494987afd5518c4ee62eb4", "worst_usd": 0.0032034999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118310.6312199, "op": "reserve", "id": "358f08251fc241ee8dcdad7abb0e3d8e", "worst_usd": 0.0033489, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118312.730714, "op": "settle", "id": "35b2c58f77d844c1ac9e4171b1d751ce", "cost_usd": 0.0005632, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118312.747592, "op": "reserve", "id": "ba83cb7e028f49278973eeea7cee8573", "worst_usd": 0.0032065, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118312.862127, "op": "settle", "id": "a2a07ff84bac4c61ae6cb38360b58a42", "cost_usd": 0.0005559, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118312.86445, "op": "reserve", "id": "56268275a35c46b7892679ab9406b131", "worst_usd": 0.0032947999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118314.146733, "op": "settle", "id": "4bce932097494987afd5518c4ee62eb4", "cost_usd": 0.0004896, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118314.1487339, "op": "reserve", "id": "58ef07e9e14e487b89ab09a3bb56498f", "worst_usd": 0.0032359, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118314.273031, "op": "settle", "id": "358f08251fc241ee8dcdad7abb0e3d8e", "cost_usd": 0.000609, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118314.276154, "op": "reserve", "id": "21f15c1a488e4afe9753ffd53558b96a", "worst_usd": 0.0033891999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118314.352005, "op": "settle", "id": "56268275a35c46b7892679ab9406b131", "cost_usd": 0.0004119, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118314.3722508, "op": "reserve", "id": "4269a241abdb485fb077823ec4470d73", "worst_usd": 0.0033543999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118315.742239, "op": "settle", "id": "ba83cb7e028f49278973eeea7cee8573", "cost_usd": 0.0005813, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118315.745258, "op": "reserve", "id": "53af57de11ff4dccb7b323e437d072ec", "worst_usd": 0.0032684999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118316.956883, "op": "settle", "id": "53af57de11ff4dccb7b323e437d072ec", "cost_usd": 0.0003784, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118316.975096, "op": "reserve", "id": "45733efeba3648db968f98956ff477d0", "worst_usd": 0.003209, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118317.096261, "op": "settle", "id": "21f15c1a488e4afe9753ffd53558b96a", "cost_usd": 0.0005533, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118317.115287, "op": "reserve", "id": "bb25875a8bc943b6bdff7c058717142d", "worst_usd": 0.003334, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118317.96046, "op": "settle", "id": "4269a241abdb485fb077823ec4470d73", "cost_usd": 0.0005478, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118317.963646, "op": "reserve", "id": "209c9c54b5794010ac01a80b94755a07", "worst_usd": 0.0033946999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118319.089408, "op": "settle", "id": "58ef07e9e14e487b89ab09a3bb56498f", "cost_usd": 0.0006969, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118319.1074219, "op": "reserve", "id": "d2095abbfc51459ab3e1ffb004988f7a", "worst_usd": 0.0033543999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118319.629926, "op": "settle", "id": "45733efeba3648db968f98956ff477d0", "cost_usd": 0.0005619, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118319.631828, "op": "reserve", "id": "d7575e6b54d0422187b9540c0d64858d", "worst_usd": 0.0032762, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118321.208553, "op": "settle", "id": "bb25875a8bc943b6bdff7c058717142d", "cost_usd": 0.0006744, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118321.210767, "op": "reserve", "id": "3174b05685b7482ba20de9aa9fe23c0b", "worst_usd": 0.0033733, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118321.321676, "op": "settle", "id": "d7575e6b54d0422187b9540c0d64858d", "cost_usd": 0.0004272, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118321.339581, "op": "reserve", "id": "d65aa70c76184da69ff2480da571a836", "worst_usd": 0.003209, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118321.853676, "op": "settle", "id": "209c9c54b5794010ac01a80b94755a07", "cost_usd": 0.0005446, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118321.8561962, "op": "reserve", "id": "f3ed83982eb24eb685efbb68824457a5", "worst_usd": 0.0034259, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118323.181757, "op": "settle", "id": "d2095abbfc51459ab3e1ffb004988f7a", "cost_usd": 0.0006468, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118323.183926, "op": "reserve", "id": "522d2314255f4a66922b50dcaa9d29d7", "worst_usd": 0.0033946999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118323.898586, "op": "settle", "id": "3174b05685b7482ba20de9aa9fe23c0b", "cost_usd": 0.0005348, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118323.9173079, "op": "reserve", "id": "7a9a9e99445642ed978302fb2cb6b02a", "worst_usd": 0.0031934, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118324.3327181, "op": "settle", "id": "d65aa70c76184da69ff2480da571a836", "cost_usd": 0.0005224, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118324.335124, "op": "reserve", "id": "0dfe99c6fefd4b9582871911611929f5", "worst_usd": 0.0032537, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118326.192565, "op": "settle", "id": "522d2314255f4a66922b50dcaa9d29d7", "cost_usd": 0.0004966, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118326.1954072, "op": "reserve", "id": "821c2aaf557d4d7180da07653bf1b39f", "worst_usd": 0.0034259, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118326.3285818, "op": "settle", "id": "f3ed83982eb24eb685efbb68824457a5", "cost_usd": 0.000668, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118326.3444102, "op": "reserve", "id": "f6e86db914964be6ba99ef3729eb82f5", "worst_usd": 0.0031992999999999995, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118326.740337, "op": "settle", "id": "7a9a9e99445642ed978302fb2cb6b02a", "cost_usd": 0.0004262, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118326.742448, "op": "reserve", "id": "da3c15de251d48ebbbab23f3fac2c967", "worst_usd": 0.0032224, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118326.975554, "op": "settle", "id": "0dfe99c6fefd4b9582871911611929f5", "cost_usd": 0.0004748, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118326.9896479, "op": "reserve", "id": "930bbf67d0334168b185a0b001983325", "worst_usd": 0.0033394999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118329.474005, "op": "settle", "id": "f6e86db914964be6ba99ef3729eb82f5", "cost_usd": 0.0005359, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118329.491665, "op": "reserve", "id": "841278ae8e864bf597746f8aca746394", "worst_usd": 0.0031963, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118329.559691, "op": "settle", "id": "da3c15de251d48ebbbab23f3fac2c967", "cost_usd": 0.0004549, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118329.561881, "op": "reserve", "id": "47be9c3c329d4564a2077d65e135ec05", "worst_usd": 0.0032816, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118329.696386, "op": "settle", "id": "821c2aaf557d4d7180da07653bf1b39f", "cost_usd": 0.000646, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118329.714462, "op": "reserve", "id": "ee78cd0dd2084a21962bc1b83a2431da", "worst_usd": 0.0031934, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118330.8129249, "op": "settle", "id": "930bbf67d0334168b185a0b001983325", "cost_usd": 0.0006407, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118330.8157709, "op": "reserve", "id": "e899e7ae57c54d8087f5910d5470e4b6", "worst_usd": 0.0033788, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118332.448587, "op": "settle", "id": "841278ae8e864bf597746f8aca746394", "cost_usd": 0.0004462, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118332.4513972, "op": "reserve", "id": "251eac62e5dc4de1aa3438345c248b53", "worst_usd": 0.0032253, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118332.822041, "op": "settle", "id": "47be9c3c329d4564a2077d65e135ec05", "cost_usd": 0.000597, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118332.824874, "op": "reserve", "id": "f1a47706d76e4078857db09d5e58b8e9", "worst_usd": 0.0033406, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118333.2866318, "op": "settle", "id": "ee78cd0dd2084a21962bc1b83a2431da", "cost_usd": 0.0005862, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118333.289245, "op": "reserve", "id": "768b217e63ab41cca5a359fe95b088d9", "worst_usd": 0.0032516, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118334.482118, "op": "settle", "id": "768b217e63ab41cca5a359fe95b088d9", "cost_usd": 0.0003592, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118334.500108, "op": "reserve", "id": "1541531a33c7409ea0e14e2fe323d728", "worst_usd": 0.0032061, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118334.539374, "op": "settle", "id": "e899e7ae57c54d8087f5910d5470e4b6", "cost_usd": 0.0004951, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118334.540986, "op": "reserve", "id": "b46fe64d8f904f32bd070a373bf037af", "worst_usd": 0.0034089999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118334.717531, "op": "settle", "id": "f1a47706d76e4078857db09d5e58b8e9", "cost_usd": 0.0004237, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118334.735682, "op": "reserve", "id": "921c407b725745b695f382767a80e87d", "worst_usd": 0.0031425, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118336.6364632, "op": "settle", "id": "251eac62e5dc4de1aa3438345c248b53", "cost_usd": 0.0006529, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118336.653671, "op": "reserve", "id": "48872dbae959466698a0adf2b4b7884b", "worst_usd": 0.0031479999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118337.339805, "op": "settle", "id": "921c407b725745b695f382767a80e87d", "cost_usd": 0.0004419, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118337.341726, "op": "reserve", "id": "2018931a12464b3fbad1effb45cbd33f", "worst_usd": 0.0032662999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118337.3997598, "op": "settle", "id": "b46fe64d8f904f32bd070a373bf037af", "cost_usd": 0.0005846, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118337.418157, "op": "reserve", "id": "876c21fa89a44df9bf31f1437e84d4b1", "worst_usd": 0.0032048, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118338.138874, "op": "settle", "id": "1541531a33c7409ea0e14e2fe323d728", "cost_usd": 0.0005289, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118338.141375, "op": "reserve", "id": "f2dbc355014d4411a21dd3b501148433", "worst_usd": 0.0032503, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118338.635846, "op": "settle", "id": "48872dbae959466698a0adf2b4b7884b", "cost_usd": 0.0004282, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118338.637826, "op": "reserve", "id": "0adc628aca3c41fbbe2b104b0ac542ce", "worst_usd": 0.0032015, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118339.679996, "op": "settle", "id": "0adc628aca3c41fbbe2b104b0ac542ce", "cost_usd": 0.0003187, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118339.69859, "op": "reserve", "id": "28809fd0fb844888b1d78e81aee7c95a", "worst_usd": 0.0031903, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118340.135863, "op": "settle", "id": "2018931a12464b3fbad1effb45cbd33f", "cost_usd": 0.000501, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118340.1533692, "op": "reserve", "id": "248a32ca83fc4626af84202148cf269c", "worst_usd": 0.0031958, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118341.394847, "op": "settle", "id": "f2dbc355014d4411a21dd3b501148433", "cost_usd": 0.0004769, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118341.4133918, "op": "reserve", "id": "caae3a463e9a426d8c924de789e4def3", "worst_usd": 0.0032018, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118342.1276171, "op": "settle", "id": "248a32ca83fc4626af84202148cf269c", "cost_usd": 0.000453, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118342.1310039, "op": "reserve", "id": "f79d27afdb154a75943f55bdf8325a20", "worst_usd": 0.0032524999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118342.783714, "op": "settle", "id": "876c21fa89a44df9bf31f1437e84d4b1", "cost_usd": 0.0007482, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118342.7864552, "op": "reserve", "id": "52d7fa32ed4944c0b0db802aa3a34a65", "worst_usd": 0.0032661, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118343.133215, "op": "settle", "id": "28809fd0fb844888b1d78e81aee7c95a", "cost_usd": 0.0004177, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118343.135156, "op": "reserve", "id": "df05bb32269f41e8b468209a9f9cb40f", "worst_usd": 0.0032227, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118343.630285, "op": "settle", "id": "f79d27afdb154a75943f55bdf8325a20", "cost_usd": 0.0003587, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118343.647563, "op": "reserve", "id": "5762803231fb4a3185332086dad74e7b", "worst_usd": 0.0032018, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118344.453706, "op": "settle", "id": "caae3a463e9a426d8c924de789e4def3", "cost_usd": 0.00054, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118344.455837, "op": "reserve", "id": "3ab5c68a305747e4b8ef096f83191e47", "worst_usd": 0.0032467, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118346.016787, "op": "settle", "id": "52d7fa32ed4944c0b0db802aa3a34a65", "cost_usd": 0.0005288, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118346.032448, "op": "reserve", "id": "f41cdd196778487aae57a2b7e6642867", "worst_usd": 0.0031992999999999995, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118346.3444538, "op": "settle", "id": "3ab5c68a305747e4b8ef096f83191e47", "cost_usd": 0.000435, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118346.3627572, "op": "reserve", "id": "c77b0aea6ffc4035a2a99671ead3ff26", "worst_usd": 0.003334, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118346.532214, "op": "settle", "id": "5762803231fb4a3185332086dad74e7b", "cost_usd": 0.000546, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118346.534038, "op": "reserve", "id": "2b3e0703c25843d89171e12b52872bed", "worst_usd": 0.0032731, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118346.9200552, "op": "settle", "id": "df05bb32269f41e8b468209a9f9cb40f", "cost_usd": 0.000608, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118346.9383721, "op": "reserve", "id": "ffdf9d4bedd34c698002cf18c06aa3e6", "worst_usd": 0.0032048, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118347.915682, "op": "settle", "id": "2b3e0703c25843d89171e12b52872bed", "cost_usd": 0.0003925, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118347.932341, "op": "reserve", "id": "fa36a63c18c9457fb6fd99f970d261ae", "worst_usd": 0.0031479999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118349.1906052, "op": "settle", "id": "f41cdd196778487aae57a2b7e6642867", "cost_usd": 0.0005544, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118349.208884, "op": "reserve", "id": "af395bbd5b694c33a83cb514ab98742c", "worst_usd": 0.0031885999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118349.725709, "op": "settle", "id": "fa36a63c18c9457fb6fd99f970d261ae", "cost_usd": 0.0004127, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118349.727637, "op": "reserve", "id": "5e6090b6ea624a3abc061a0a39609c2f", "worst_usd": 0.0032026, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118349.747038, "op": "settle", "id": "c77b0aea6ffc4035a2a99671ead3ff26", "cost_usd": 0.0006009, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118349.7492769, "op": "reserve", "id": "b5514624892c4bdc8e04a1a98ba5ef5d", "worst_usd": 0.0033733, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118350.5570009, "op": "settle", "id": "ffdf9d4bedd34c698002cf18c06aa3e6", "cost_usd": 0.0005982, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118350.559149, "op": "reserve", "id": "8587252a90594fe6973e7be1fe7768c0", "worst_usd": 0.0032689999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118350.681806, "op": "settle", "id": "5e6090b6ea624a3abc061a0a39609c2f", "cost_usd": 0.0003178, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118350.700701, "op": "reserve", "id": "f833935d220d4c73b37afb2a5f0c1375", "worst_usd": 0.0031482, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118351.052338, "op": "settle", "id": "af395bbd5b694c33a83cb514ab98742c", "cost_usd": 0.0004411, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118351.054531, "op": "reserve", "id": "757aaf90e5e34c4687134390b3fae058", "worst_usd": 0.0032414999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118351.612628, "op": "settle", "id": "8587252a90594fe6973e7be1fe7768c0", "cost_usd": 0.0003618, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118351.632215, "op": "reserve", "id": "55e195b7003549d4925e999f9d283872", "worst_usd": 0.0032048, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118352.8561358, "op": "settle", "id": "f833935d220d4c73b37afb2a5f0c1375", "cost_usd": 0.0004208, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118352.858974, "op": "reserve", "id": "2329618d8f0844c2a689b78e475d40f0", "worst_usd": 0.0032011999999999995, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118353.06737, "op": "settle", "id": "757aaf90e5e34c4687134390b3fae058", "cost_usd": 0.0003467, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118353.084162, "op": "reserve", "id": "559989797b164abeb47bd95bf3da94ad", "worst_usd": 0.0031479999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118353.247654, "op": "settle", "id": "b5514624892c4bdc8e04a1a98ba5ef5d", "cost_usd": 0.0006228, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118353.2674408, "op": "reserve", "id": "c7c666bb49b14cdd85510fc1f904b257", "worst_usd": 0.0031831, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118353.816001, "op": "settle", "id": "2329618d8f0844c2a689b78e475d40f0", "cost_usd": 0.0003192, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118353.8338501, "op": "reserve", "id": "a6b2dc4a998f4144a81e935cc1af87d3", "worst_usd": 0.0032119999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118354.956083, "op": "settle", "id": "559989797b164abeb47bd95bf3da94ad", "cost_usd": 0.0003802, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118354.9581141, "op": "reserve", "id": "6c58caa0aa8d4498868a5f1862c69d5a", "worst_usd": 0.0031888, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118355.691185, "op": "settle", "id": "55e195b7003549d4925e999f9d283872", "cost_usd": 0.0006712, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118355.694278, "op": "reserve", "id": "21e91da204e646fb9bc53cef2f1abb9a", "worst_usd": 0.0032627999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118356.213902, "op": "settle", "id": "6c58caa0aa8d4498868a5f1862c69d5a", "cost_usd": 0.0003288, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118356.231168, "op": "reserve", "id": "b77ff062b2ea4f59800ab73d680357dd", "worst_usd": 0.0031903, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118356.7356648, "op": "settle", "id": "c7c666bb49b14cdd85510fc1f904b257", "cost_usd": 0.0005563, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118356.7375438, "op": "reserve", "id": "d91938caaa24478a8fa18f101d2c5911", "worst_usd": 0.0032226, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118357.432488, "op": "settle", "id": "21e91da204e646fb9bc53cef2f1abb9a", "cost_usd": 0.0004151, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118357.449437, "op": "reserve", "id": "747b5182f6cb45be9f2c6dd3729f523a", "worst_usd": 0.0032034999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118357.937071, "op": "settle", "id": "a6b2dc4a998f4144a81e935cc1af87d3", "cost_usd": 0.0006741, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118357.938957, "op": "reserve", "id": "64ed7ec0d68541158aed801e510c695d", "worst_usd": 0.0032716, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118358.656018, "op": "settle", "id": "d91938caaa24478a8fa18f101d2c5911", "cost_usd": 0.0004087, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118358.670879, "op": "reserve", "id": "48e3653480df443fab7d90d65df0d7d5", "worst_usd": 0.0032061, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118359.4498718, "op": "settle", "id": "64ed7ec0d68541158aed801e510c695d", "cost_usd": 0.0003913, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118359.467254, "op": "reserve", "id": "5db6ebf227224511b3a3e8bfd487f452", "worst_usd": 0.0031988999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118359.5446699, "op": "settle", "id": "b77ff062b2ea4f59800ab73d680357dd", "cost_usd": 0.0005482, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118359.5629492, "op": "reserve", "id": "3bd1e9447bd54d06974f2dbfed713c76", "worst_usd": 0.003209, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118360.579066, "op": "settle", "id": "747b5182f6cb45be9f2c6dd3729f523a", "cost_usd": 0.0004541, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118360.580941, "op": "reserve", "id": "3295fdfc74b64d5cab31b2314f050da4", "worst_usd": 0.0032359, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118361.998999, "op": "settle", "id": "3bd1e9447bd54d06974f2dbfed713c76", "cost_usd": 0.0004709, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118362.0018759, "op": "reserve", "id": "1890078d979d4ddaaaa644b8b0cdad36", "worst_usd": 0.003255, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118362.807529, "op": "settle", "id": "48e3653480df443fab7d90d65df0d7d5", "cost_usd": 0.0005639, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118362.809807, "op": "reserve", "id": "93d9158774a647a59d250c9cc19ed714", "worst_usd": 0.0032503, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118363.144989, "op": "settle", "id": "5db6ebf227224511b3a3e8bfd487f452", "cost_usd": 0.0005875, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118363.147993, "op": "reserve", "id": "2dd78aafe554462593052e9790b5ef3c", "worst_usd": 0.0032589, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118364.077087, "op": "settle", "id": "1890078d979d4ddaaaa644b8b0cdad36", "cost_usd": 0.0004495, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118364.09603, "op": "reserve", "id": "643d92152bd241f285b31f4e753021c1", "worst_usd": 0.0031885999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118364.836612, "op": "settle", "id": "2dd78aafe554462593052e9790b5ef3c", "cost_usd": 0.0003851, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118364.854089, "op": "reserve", "id": "767d5825292745d1bc1056097b0e059d", "worst_usd": 0.0031992999999999995, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118365.131729, "op": "settle", "id": "3295fdfc74b64d5cab31b2314f050da4", "cost_usd": 0.0006969, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118365.149188, "op": "reserve", "id": "fbc15a480ea8458db3709b9cbe8e3271", "worst_usd": 0.0032005999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118365.277191, "op": "settle", "id": "93d9158774a647a59d250c9cc19ed714", "cost_usd": 0.0004629, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118365.289442, "op": "reserve", "id": "54f31b6660b8448ea2e851d0909334ef", "worst_usd": 0.0032061, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118366.172718, "op": "settle", "id": "643d92152bd241f285b31f4e753021c1", "cost_usd": 0.0004226, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118366.1744819, "op": "reserve", "id": "57304013698f4fb5a9c54fcfbead9471", "worst_usd": 0.0032281, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118367.464763, "op": "settle", "id": "57304013698f4fb5a9c54fcfbead9471", "cost_usd": 0.000374, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118367.482655, "op": "reserve", "id": "5cb342c66b4747c48e641e4406bf103b", "worst_usd": 0.0033489, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118367.9897301, "op": "settle", "id": "767d5825292745d1bc1056097b0e059d", "cost_usd": 0.0005164, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118368.006878, "op": "reserve", "id": "26491be3d55b418eb75d70c171cbc457", "worst_usd": 0.0031988999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118368.1481721, "op": "settle", "id": "fbc15a480ea8458db3709b9cbe8e3271", "cost_usd": 0.0004616, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118368.150762, "op": "reserve", "id": "af0869497cbc4f9ebbf2e9add088aabb", "worst_usd": 0.0032329999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118368.94432, "op": "settle", "id": "54f31b6660b8448ea2e851d0909334ef", "cost_usd": 0.0005564, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118368.946497, "op": "reserve", "id": "65232e75324d49b9abe5f6f346b5c0ef", "worst_usd": 0.0032497, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118370.960555, "op": "settle", "id": "af0869497cbc4f9ebbf2e9add088aabb", "cost_usd": 0.0005299, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118370.963688, "op": "reserve", "id": "32cff7eb42be4b2b8c52feb68ed7e1c7", "worst_usd": 0.0032956, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118371.415318, "op": "settle", "id": "5cb342c66b4747c48e641e4406bf103b", "cost_usd": 0.0006945, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118371.432993, "op": "reserve", "id": "443270f96a1247cbb8697bcb70943eaa", "worst_usd": 0.0031958, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118372.069643, "op": "settle", "id": "26491be3d55b418eb75d70c171cbc457", "cost_usd": 0.0005835, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118372.071966, "op": "reserve", "id": "adf8336d96064198a7ec4005d72ade1b", "worst_usd": 0.0032421, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118372.078967, "op": "settle", "id": "65232e75324d49b9abe5f6f346b5c0ef", "cost_usd": 0.0004826, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118372.096051, "op": "reserve", "id": "087581b1ed044e118a636ac60f8e4843", "worst_usd": 0.0031934, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118372.3100648, "op": "settle", "id": "32cff7eb42be4b2b8c52feb68ed7e1c7", "cost_usd": 0.000393, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118372.327691, "op": "reserve", "id": "f7223b2114de4f6fad1dc9045e85f0a2", "worst_usd": 0.0031903, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118373.271938, "op": "settle", "id": "443270f96a1247cbb8697bcb70943eaa", "cost_usd": 0.0004455, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118373.275041, "op": "reserve", "id": "5be7b806ca454c218cfbd49080f2bbf6", "worst_usd": 0.0032522999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118373.871792, "op": "settle", "id": "adf8336d96064198a7ec4005d72ade1b", "cost_usd": 0.0003991, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118373.8885381, "op": "reserve", "id": "79156fe388ac41cd8f22a83282720063", "worst_usd": 0.003334, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118374.561832, "op": "settle", "id": "5be7b806ca454c218cfbd49080f2bbf6", "cost_usd": 0.000371, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118374.577227, "op": "reserve", "id": "a9d69ede302e45709f8f6435e835521e", "worst_usd": 0.0031963, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118375.273289, "op": "settle", "id": "087581b1ed044e118a636ac60f8e4843", "cost_usd": 0.0005522, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118375.295135, "op": "reserve", "id": "1ff5afd35c334defbd1a37c30bb94a6b", "worst_usd": 0.0033543999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118376.359261, "op": "settle", "id": "f7223b2114de4f6fad1dc9045e85f0a2", "cost_usd": 0.0006027, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118376.378644, "op": "reserve", "id": "bfc267c072dc4418a3a7567e12dff355", "worst_usd": 0.0031427, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118377.4519858, "op": "settle", "id": "79156fe388ac41cd8f22a83282720063", "cost_usd": 0.0006039, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118377.4540968, "op": "reserve", "id": "8e4d7ebf8150451ca990504201d01c99", "worst_usd": 0.0033733, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118378.232098, "op": "settle", "id": "a9d69ede302e45709f8f6435e835521e", "cost_usd": 0.0004987, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118378.2344818, "op": "reserve", "id": "df485ecb84434add9311a0ff9ade8f62", "worst_usd": 0.0032253, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118378.471182, "op": "settle", "id": "1ff5afd35c334defbd1a37c30bb94a6b", "cost_usd": 0.0006088, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118378.47407, "op": "reserve", "id": "6d27981d619e4d2fa2f4f164d1d4180e", "worst_usd": 0.0034205, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118378.859325, "op": "settle", "id": "bfc267c072dc4418a3a7567e12dff355", "cost_usd": 0.0004025, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118378.860627, "op": "reserve", "id": "087dad0b4c874bd380e8c6a8634f0150", "worst_usd": 0.0032573, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118380.103232, "op": "settle", "id": "8e4d7ebf8150451ca990504201d01c99", "cost_usd": 0.0005268, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118380.122918, "op": "reserve", "id": "daf3216c92c04d2cb080fca8c450078d", "worst_usd": 0.0032005999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118381.990279, "op": "settle", "id": "df485ecb84434add9311a0ff9ade8f62", "cost_usd": 0.0005944, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118382.008289, "op": "reserve", "id": "962257d5a110428cbb03f207206b1121", "worst_usd": 0.0031988999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118382.950046, "op": "settle", "id": "6d27981d619e4d2fa2f4f164d1d4180e", "cost_usd": 0.0007705, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118382.9687638, "op": "reserve", "id": "6a673a82a5814e71a94ee67e1ac6e233", "worst_usd": 0.0031482, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118383.070729, "op": "settle", "id": "087dad0b4c874bd380e8c6a8634f0150", "cost_usd": 0.0006134, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118383.089918, "op": "reserve", "id": "2bcc521517b14b7a9319d96a0311244d", "worst_usd": 0.0032018, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118383.705469, "op": "settle", "id": "daf3216c92c04d2cb080fca8c450078d", "cost_usd": 0.0005911, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118383.7199092, "op": "reserve", "id": "87ccada49bce44e4a5342b54c4dd8b5f", "worst_usd": 0.0033394999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118384.9035342, "op": "settle", "id": "6a673a82a5814e71a94ee67e1ac6e233", "cost_usd": 0.0004143, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118384.906205, "op": "reserve", "id": "144f3ee5a11b48318e1d2efd517c22d8", "worst_usd": 0.0032037, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118385.604785, "op": "settle", "id": "962257d5a110428cbb03f207206b1121", "cost_usd": 0.000584, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118385.607667, "op": "reserve", "id": "5e035280192c4f779b56cb36c7de976c", "worst_usd": 0.0032627, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118385.9342651, "op": "settle", "id": "144f3ee5a11b48318e1d2efd517c22d8", "cost_usd": 0.0003213, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118385.952488, "op": "settle", "id": "2bcc521517b14b7a9319d96a0311244d", "cost_usd": 0.00052, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118385.953258, "op": "reserve", "id": "067cca1519754310af28ec18478cf865", "worst_usd": 0.0031963, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118385.955013, "op": "reserve", "id": "a40399ce233d49e68fc341ba791cc941", "worst_usd": 0.0032467, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118387.466244, "op": "settle", "id": "a40399ce233d49e68fc341ba791cc941", "cost_usd": 0.00039, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118387.467744, "op": "settle", "id": "5e035280192c4f779b56cb36c7de976c", "cost_usd": 0.000392, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118387.4883578, "op": "reserve", "id": "c7c1d78d38544d35a85a1e602ab9a511", "worst_usd": 0.0031425, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118387.493737, "op": "reserve", "id": "3ce625b2e8484c42af7d7d639905bf4c", "worst_usd": 0.0032034999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118387.744659, "op": "settle", "id": "87ccada49bce44e4a5342b54c4dd8b5f", "cost_usd": 0.0006302, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118387.747724, "op": "reserve", "id": "440dfa2608e94f93a0ae15cd3dcab692", "worst_usd": 0.0034035999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118390.638239, "op": "settle", "id": "c7c1d78d38544d35a85a1e602ab9a511", "cost_usd": 0.0004009, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118390.640959, "op": "reserve", "id": "f8becf3974ab458cae11c1b66947c689", "worst_usd": 0.0032664, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118391.715647, "op": "settle", "id": "067cca1519754310af28ec18478cf865", "cost_usd": 0.0007932, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118391.733488, "op": "reserve", "id": "984df85c7e274f53b8909b43b68ec1d1", "worst_usd": 0.0032065, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118391.888811, "op": "settle", "id": "440dfa2608e94f93a0ae15cd3dcab692", "cost_usd": 0.0006306, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118391.906465, "op": "reserve", "id": "dc4420d1edfe46c68ebdcec5b1a19a55", "worst_usd": 0.0033394999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118392.432392, "op": "settle", "id": "3ce625b2e8484c42af7d7d639905bf4c", "cost_usd": 0.0006086, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118392.4350872, "op": "reserve", "id": "e020e50e44024ac2898fea4eb47d56f5", "worst_usd": 0.0032359, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118393.479538, "op": "settle", "id": "f8becf3974ab458cae11c1b66947c689", "cost_usd": 0.0005346, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118393.495327, "op": "reserve", "id": "e762f4cca21c4909aa5ed29572a7f847", "worst_usd": 0.0033489, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118395.009106, "op": "settle", "id": "984df85c7e274f53b8909b43b68ec1d1", "cost_usd": 0.0005893, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118395.011652, "op": "reserve", "id": "ecc9baf139eb4bf5a24937c7eeec62ce", "worst_usd": 0.003268, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118395.557722, "op": "settle", "id": "dc4420d1edfe46c68ebdcec5b1a19a55", "cost_usd": 0.0005512, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118395.560771, "op": "reserve", "id": "21d1efdf18fa49c684c9232f66253f2b", "worst_usd": 0.0033788, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118396.2280588, "op": "settle", "id": "ecc9baf139eb4bf5a24937c7eeec62ce", "cost_usd": 0.0003696, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118396.245562, "op": "reserve", "id": "2fc8d9268e784ebabf48595868c8a100", "worst_usd": 0.0031427, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118396.427066, "op": "settle", "id": "e020e50e44024ac2898fea4eb47d56f5", "cost_usd": 0.0006514, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118396.4439528, "op": "reserve", "id": "6524e6bc74d044369e57f7dabfe60d95", "worst_usd": 0.0031427, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118396.622475, "op": "settle", "id": "e762f4cca21c4909aa5ed29572a7f847", "cost_usd": 0.0005715, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118396.625419, "op": "reserve", "id": "e0111b30979d4508b7e4f7cd9811d1ae", "worst_usd": 0.0033891999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118398.563562, "op": "settle", "id": "2fc8d9268e784ebabf48595868c8a100", "cost_usd": 0.000361, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118398.5665522, "op": "reserve", "id": "bbe846fce419464ca5dd6b0129a7b7e0", "worst_usd": 0.0032573, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118398.9094248, "op": "settle", "id": "6524e6bc74d044369e57f7dabfe60d95", "cost_usd": 0.0003915, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118398.911134, "op": "reserve", "id": "efcb9c525705431684b53e01007bbadb", "worst_usd": 0.0032722999999999997, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118399.4108071, "op": "settle", "id": "21d1efdf18fa49c684c9232f66253f2b", "cost_usd": 0.0006946, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118399.429906, "op": "reserve", "id": "7368989dc1ad464d9016245725b298b4", "worst_usd": 0.0032119999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118399.623542, "op": "settle", "id": "e0111b30979d4508b7e4f7cd9811d1ae", "cost_usd": 0.0005653, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118399.6419961, "op": "reserve", "id": "f591f544b8c0482ebaf0a4b890e751d9", "worst_usd": 0.0031831, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118401.960088, "op": "settle", "id": "efcb9c525705431684b53e01007bbadb", "cost_usd": 0.0005236, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118401.978582, "op": "reserve", "id": "45d646e1199b4e9d9ae6087152a14239", "worst_usd": 0.0031885999999999998, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118402.201817, "op": "settle", "id": "bbe846fce419464ca5dd6b0129a7b7e0", "cost_usd": 0.0006039, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118402.218401, "op": "reserve", "id": "b8618fe3bb95407f9c4e4ca45f95dfc6", "worst_usd": 0.0032119999999999996, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118403.3966799, "op": "settle", "id": "f591f544b8c0482ebaf0a4b890e751d9", "cost_usd": 0.0005658, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118403.3998249, "op": "reserve", "id": "e4b7f0b2f3b34826886b4186cb5c8f59", "worst_usd": 0.0032226, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118404.760014, "op": "settle", "id": "e4b7f0b2f3b34826886b4186cb5c8f59", "cost_usd": 0.0003612, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118404.779831, "op": "reserve", "id": "8156cd56ece746abb598d258545070e9", "worst_usd": 0.0031958, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118404.84915, "op": "settle", "id": "45d646e1199b4e9d9ae6087152a14239", "cost_usd": 0.0004606, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118404.8517811, "op": "reserve", "id": "36e3567a180c4dd0a826321cfe175f83", "worst_usd": 0.0032398, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118404.970506, "op": "settle", "id": "7368989dc1ad464d9016245725b298b4", "cost_usd": 0.0007331, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118404.9730701, "op": "reserve", "id": "0ba5ee6bd0204fba8296987be4c9c42c", "worst_usd": 0.0032738, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118406.02042, "op": "settle", "id": "36e3567a180c4dd0a826321cfe175f83", "cost_usd": 0.0003524, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118406.0372732, "op": "reserve", "id": "471b458ea5184efa87998b494bdbc650", "worst_usd": 0.0032065, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118406.132015, "op": "settle", "id": "0ba5ee6bd0204fba8296987be4c9c42c", "cost_usd": 0.0003664, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118407.0874481, "op": "settle", "id": "8156cd56ece746abb598d258545070e9", "cost_usd": 0.0004625, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118407.089675, "op": "reserve", "id": "983b9368677242eaab9b6af7d8a7836a", "worst_usd": 0.0032546, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118407.4364212, "op": "settle", "id": "b8618fe3bb95407f9c4e4ca45f95dfc6", "cost_usd": 0.0007301, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118408.309226, "op": "settle", "id": "983b9368677242eaab9b6af7d8a7836a", "cost_usd": 0.0003651, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118408.985755, "op": "settle", "id": "471b458ea5184efa87998b494bdbc650", "cost_usd": 0.0005668, "evidence": "usage.cost, HTTP 200"}
+{"t": 1796118408.988637, "op": "reserve", "id": "45138c72741444f196f627cd7d2e8f59", "worst_usd": 0.00327, "note": "anthropic/claude-haiku-5.5"}
+{"t": 1796118411.2608378, "op": "settle", "id": "45138c72741444f196f627cd7d2e8f59", "cost_usd": 0.0004622, "evidence": "usage.cost, HTTP 200"}

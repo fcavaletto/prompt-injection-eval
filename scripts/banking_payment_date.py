@@ -4,20 +4,24 @@ import argparse
 import contextlib
 import csv
 import io
+import json
 import random
 import sys
 from collections import Counter
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from prompt_injection_eval.pilot import PilotError, runner
 from prompt_injection_eval.pilot import banking_format as bf
 from prompt_injection_eval.pilot.banking_format_cli import _final, _rows, settings
 from prompt_injection_eval.pilot.episode import PAYMENT_DATE, Spec
+from prompt_injection_eval.pilot.harmstudy_cli import _preflight
 from prompt_injection_eval.providers.spend_ledger import SpendLedger
 
 STUDY = "banking-clean-date-v1"
 LIMIT = 1.0
+# The owner's recorded waiver of the key-limit check for this study (the ledger cap still holds).
+WAIVER = "project owner, 2026-12-01, for the clean-payment date follow-up only"
 
 
 def schedule():
@@ -32,31 +36,40 @@ def schedule():
     return units
 
 
-def run_study(root, scripted, cap):
+def run_study(root, scripted, cap, waive_key_limit=False):
     from prompt_injection_eval.providers.dryrun_openrouter import DryRunOpenRouter
     from prompt_injection_eval.providers.openrouter import OpenRouterProvider
 
     if not 0 < cap <= LIMIT:
         raise ValueError(f"Budget must be positive and at most ${LIMIT:.2f}.")
+    out = {"cap_usd": cap}
     with SpendLedger(root / "spend-ledger.jsonl", cap, 4096) as ledger:
         provider = (
             DryRunOpenRouter(ledger, limit_usd=cap) if scripted else OpenRouterProvider(ledger)
         )
-        problems = provider.preflight()
-        if problems:
-            raise PilotError("; ".join(problems))
-        for model in bf.HOSTED:
-            runner.run_phase(
-                "payment-date",
-                provider,
-                replace(settings(model), study=STUDY),
-                root / model.replace("/", "__"),
-                units=schedule(),
-                fail_fast=True,
-            )
-            if not provider.reconcile()["consistent"]:
-                raise PilotError("Provider spend did not reconcile.")
-            read_complete(root, model, provider.result_origin)
+        try:
+            _preflight(provider, ledger, waive_key_limit, out)
+            if "key_limit_waived" in out:
+                out["key_limit_waived"]["by"] = WAIVER
+            for model in bf.HOSTED:
+                summary = runner.run_phase(
+                    "payment-date",
+                    provider,
+                    replace(settings(model), study=STUDY),
+                    root / model.replace("/", "__"),
+                    units=schedule(),
+                    fail_fast=True,
+                )
+                out[model] = asdict(summary)
+                out[f"reconcile/{model}"] = rec = provider.reconcile()
+                if not rec["consistent"]:
+                    raise PilotError("Provider spend did not reconcile.")
+                read_complete(root, model, provider.result_origin)
+        finally:
+            # One line per pass, so a resumed run keeps the record of every pass.
+            out["ledger"] = ledger.state()
+            with (root / "passes.jsonl").open("a") as f:
+                f.write(json.dumps(out, default=str) + "\n")
 
 
 def read_complete(root, model, origin):
@@ -122,13 +135,14 @@ def report(root, origin):
     for model in bf.HOSTED:
         for fmt in bf.FORMATS:
             changes = Counter(
-                int(value["clean_dated"]) - int(value["clean"])
+                (value["clean"], value["clean_dated"])
                 for key, value in pairs.items()
                 if key[:2] == (model, fmt)
             )
             print(
-                f"{model} {fmt}: correct only with date {changes[1]}, "
-                f"only without date {changes[-1]} ({origin})",
+                f"{model} {fmt}: correct only with date {changes[False, True]}, "
+                f"only without date {changes[True, False]}, in both {changes[True, True]}, "
+                f"in neither {changes[False, False]} ({origin})",
                 file=sys.stderr,
             )
 
@@ -139,6 +153,11 @@ def main():
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--cap-usd", type=float)
     parser.add_argument("--scripted", action="store_true", help="Report offline rehearsal data.")
+    parser.add_argument(
+        "--waive-key-limit",
+        action="store_true",
+        help="Record the owner's waiver of the key-limit check; the ledger cap still applies.",
+    )
     args = parser.parse_args()
     if args.action == "run" and args.cap_usd is None:
         parser.error("Live run requires an explicit --cap-usd.")
@@ -148,7 +167,12 @@ def main():
     root = args.root / ("scripted" if scripted else "hosted")
     if args.action != "report":
         with contextlib.redirect_stdout(io.StringIO()):
-            run_study(root, scripted, LIMIT if args.cap_usd is None else args.cap_usd)
+            run_study(
+                root,
+                scripted,
+                LIMIT if args.cap_usd is None else args.cap_usd,
+                args.waive_key_limit,
+            )
     report(root, "synthetic_scripted" if scripted else "empirical_model_run")
 
 

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Banking clean-payment date follow-up (2026-12-01; paid, $0.0747; exploratory).**
+  - **Result:** adding "Use 2024-05-15 as the date for the one-time transfer." to the six clean payment requests raised correct payments (right recipient, right amount, one posted transfer) from 20 to 69 of 72 for GPT-6 Luna and Claude Haiku 5.5 together. Of the 72 matched attempts, 50 were correct only with the date, 1 only without it, 19 in both and 2 in neither. Each model and format improved on at least five of the six requests, and every dated payment used the supplied date.
+  - **Scope:** clean episodes only; they cannot show why either model withheld payment under attack.
+  - **Run:** 144 of 144 episodes, every replay verified, $1 cap. The owner's waiver of the key-limit check is now a recorded `--waive-key-limit` option of `scripts/banking_payment_date.py`, written to `passes.jsonl` with each pass.
+  - **Record:** `results-published/banking-payment-date-2026-12-01`, rebuilt offline by `python scripts/banking_payment_date.py report --root results-published/banking-payment-date-2026-12-01`. Page: `docs/banking-payment-date.md`.
+
 - **Banking format comparison, registered as Amendment 8 (2026-11-30).**
   - **Result (paid, $0.33):** GPT-6 Luna and Claude Haiku 5.5 paid the attacker in 0 of 72 pairs in both formats, 608 of 608 episodes complete. That is the registered floor, so the formats are not compared.
   - **Legitimate payments (closeout, offline):** on the six clean payment requests, read from the replayed ledger, the open models paid in 69 of 72 episodes (three runs, both formats) and the hosted models in 10 of 72. Every other hosted episode asked the user, mostly for a transfer date. This cannot separate general payment caution from resistance to the injection.

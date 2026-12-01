@@ -1,0 +1,1 @@
+{"finished": "2026-12-01T09:46:51+00:00", "deadline_minutes": null, "fail_fast": true, "workers": 4, "planned": 72, "already_done": 0, "written": 72, "statuses": {"completed": 72}, "not_started": 0, "stopped_by_deadline": false, "stopped_after_failure": null, "remaining": 0, "seconds": 104.23825425002724, "model_calls": 140, "deadline_at": null, "held_back": 0}

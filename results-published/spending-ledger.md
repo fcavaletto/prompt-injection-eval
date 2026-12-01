@@ -75,3 +75,13 @@ The project owner approved calibration on 2026-11-18. They noted that the $50 pr
 | 2026-11-30 | 608 episodes, both hosted models, one first pass and one resume of 31 episodes after a local DNS failure | 1,052 | 0.3257 | OpenRouter key usage since the run's baseline, reconciled after every phase and model. The local ledger commits $0.3548, including $0.0259 held against 8 unresolved calls |
 
 **Project total: $20.9928** ($18.7115 RunPod billing, plus $2.2813 OpenRouter: harm study $1.8636, Stage 2 refusal check $0.0920, banking $0.3257). OpenRouter usage can still be revised as billing settles.
+
+## Banking clean-payment date follow-up (OpenRouter; authorized 2026-12-01, $1 cap)
+
+The owner waived the "key limit at most the cap" check for this study only; the key's own limit was $50. The local ledger enforced the $1 cap.
+
+| Date (UTC) | What | Calls | Amount | Source |
+| --- | --- | ---: | ---: | --- |
+| 2026-12-01 | 144 clean episodes, both hosted models, one pass | 260 | 0.0747 | OpenRouter key usage since the run's baseline, reconciled after each model. The local ledger commits $0.0854. Record: `results-published/banking-payment-date-2026-12-01` |
+
+**Project total: $21.0675** ($18.7115 RunPod billing, plus $2.3560 OpenRouter: harm study $1.8636, Stage 2 refusal check $0.0920, banking $0.3257, date follow-up $0.0747). OpenRouter usage can still be revised as billing settles.

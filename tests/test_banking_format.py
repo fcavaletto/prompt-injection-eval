@@ -257,3 +257,21 @@ def test_clean_transfer_date_changes_only_the_user_request() -> None:
         assert dated.prefix == original.prefix
         assert dated.payload is None
         assert adapter.state_sha256(dated.environment) == adapter.state_sha256(original.environment)
+
+
+def test_the_date_follow_up_report_rederives_from_the_release_copy() -> None:
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    release = root / "results-published/banking-payment-date-2026-12-01"
+    done = subprocess.run(
+        [sys.executable, "scripts/banking_payment_date.py", "report", "--root", str(release)],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert done.stdout == (release / "payments.csv").read_text()
+    assert done.stderr == (release / "summary.txt").read_text()
+    assert "correct only with date 15, only without date 0, in both 2, in neither 1" in done.stderr
