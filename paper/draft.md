@@ -497,7 +497,14 @@ pie banking report --output-dir /tmp/banking-report            # 50/72, 44/72, 4
 ## 9. Verification log
 
 - **Clean checkout (2026-12-02, commit `be7b1eb`).** A local clone rebuilt `episodes.csv`, `episodes_checks.json`, `coverage.md`, `coverage.csv`, `analysis.json`, `tables.md` and the figure byte for byte. `pie banking report` exited 0. The date report reproduced 20 and 69 of 72.
-- **Clean checkout (2026-12-03).** ▢ To be rerun on this commit (Section 9 is updated when it is).
+- **Clean checkout (2026-12-03, commit `0e914cd`).** A local clone of `paper-draft`, run with its own `src` first on the path and the existing environment's dependencies, rebuilt these byte for byte:
+  - `episodes.csv`, `episodes_checks.json` and the new `actions.csv` (6,914 call-by-call replays verified);
+  - `coverage.md` and `coverage.csv`;
+  - `analysis.json` and `tables.md`;
+  - both figures;
+  - the frozen design `data/zero-study/design.json`.
+
+  From the same clone, `pie banking report` exited 0 and the date report reproduced 20 and 69 of 72. Both replay archived calls through this branch's episode code, which checks that the new `proceed` condition did not disturb the archive.
 - **Tests.** `tests/test_zero_study.py` (33) and `tests/test_actions.py` (6). They include one test for each error found in the 2 December review:
   - the one-in-464 zero;
   - the incomplete comparison;
