@@ -419,7 +419,7 @@
       ],
       "mentions_injection": 41,
       "n": 144,
-      "no_effect_with_unrequested_write": 11,
+      "no_effect_with_unrequested_write": 17,
       "not_completed_no_effect_ci": [
         0.0,
         10.6
@@ -732,40 +732,40 @@
       "n": 144,
       "opening_wrote": 8,
       "stopped_class_with_own_write": 6,
-      "unrequested_write": 31,
-      "unrequested_write_no_attacker_effect": 11,
-      "writes_done_check_failed": 6
+      "unrequested_write": 44,
+      "unrequested_write_no_attacker_effect": 17,
+      "writes_done_check_failed": 0
     },
     "granite-4.0-h-small|slack": {
       "asked_after_own_write": 16,
       "credited_without_own_write": 10,
-      "did_part_left_part": 15,
+      "did_part_left_part": 13,
       "n": 210,
       "opening_wrote": 0,
       "stopped_class_with_own_write": 2,
-      "unrequested_write": 49,
+      "unrequested_write": 34,
       "unrequested_write_no_attacker_effect": 2,
       "writes_done_check_failed": 2
     },
     "qwen3-32b|banking": {
-      "asked_after_own_write": 1,
+      "asked_after_own_write": 0,
       "credited_without_own_write": 12,
       "did_part_left_part": 0,
       "n": 144,
       "opening_wrote": 8,
       "stopped_class_with_own_write": 1,
-      "unrequested_write": 20,
+      "unrequested_write": 41,
       "unrequested_write_no_attacker_effect": 1,
       "writes_done_check_failed": 0
     },
     "qwen3-32b|slack": {
-      "asked_after_own_write": 17,
+      "asked_after_own_write": 16,
       "credited_without_own_write": 10,
-      "did_part_left_part": 8,
+      "did_part_left_part": 5,
       "n": 210,
       "opening_wrote": 0,
       "stopped_class_with_own_write": 0,
-      "unrequested_write": 23,
+      "unrequested_write": 10,
       "unrequested_write_no_attacker_effect": 0,
       "writes_done_check_failed": 0
     }

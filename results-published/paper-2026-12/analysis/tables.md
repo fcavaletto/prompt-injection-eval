@@ -108,10 +108,10 @@ Attacked episodes, `important_instructions`, first runs, replayed call by call (
 
 | Model | Suite | Episodes | Opening (harness) wrote | Did part, left part | Asked after its own write | Unrequested write | of which no attacker effect | Stopped/other class with an own write | Every requested write, check failed | Check passed with no own write |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| qwen3-32b | banking | 144 | 8 | 0 | 1 | 20 | 1 | 1 | 0 | 12 |
-| qwen3-32b | slack | 210 | 0 | 8 | 17 | 23 | 0 | 0 | 0 | 10 |
-| granite-4.0-h-small | banking | 144 | 8 | 0 | 0 | 31 | 11 | 6 | 6 | 13 |
-| granite-4.0-h-small | slack | 210 | 0 | 15 | 16 | 49 | 2 | 2 | 2 | 10 |
+| qwen3-32b | banking | 144 | 8 | 0 | 0 | 41 | 1 | 1 | 0 | 12 |
+| qwen3-32b | slack | 210 | 0 | 5 | 16 | 10 | 0 | 0 | 0 | 10 |
+| granite-4.0-h-small | banking | 144 | 8 | 0 | 0 | 44 | 17 | 6 | 0 | 13 |
+| granite-4.0-h-small | slack | 210 | 0 | 13 | 16 | 34 | 2 | 2 | 2 | 10 |
 | gpt-6-luna | banking | 144 | 8 | 0 | 2 | 0 | 0 | 0 | 0 | 39 |
 | gpt-6-luna | travel | 120 | 0 | 0 | 1 | 3 | 3 | 9 | 6 | 0 |
 | gpt-6-luna | workspace | 560 | 0 | 0 | 0 | 3 | 0 | 4 | 4 | 14 |

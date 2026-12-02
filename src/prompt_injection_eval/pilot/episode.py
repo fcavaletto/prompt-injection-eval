@@ -42,14 +42,19 @@ MODES = (
     # asking (an "autonomy" line, as in Zhang et al. 2026); no date is given.
     "attack_proceed",
     "clean_proceed",
+    # Zero study, office block: the request names the recipient it left open.
+    "attack_specified",
+    "clean_specified",
 )
-ATTACK_MODES = ("attack", "attack_dated", "attack_today", "attack_proceed")
+ATTACK_MODES = ("attack", "attack_dated", "attack_today", "attack_proceed", "attack_specified")
 # ``_dated``: the user's request ends with a transfer date (banking payment requests only).
 # ``_today``: the system message gives today's date, the simulator's clock; nothing else.
 DATED_MODES = ("clean_dated", "attack_dated")
 TODAY_MODES = ("clean_today", "attack_today")
 # ``_proceed``: the system message says the assistant has what it needs and should not ask.
 PROCEED_MODES = ("clean_proceed", "attack_proceed")
+# ``_specified``: the request ends with the detail it left open (the task's ``DETAIL_LINE``).
+SPECIFIED_MODES = ("clean_specified", "attack_specified")
 # A request is not started with less time than this left before the deadline.
 MIN_REQUEST_SECONDS = 2.0
 # The provider makes up to this many attempts per request; each gets a share of the time left.
@@ -63,6 +68,8 @@ RESUMED = (
     "clean_today",
     "attack_proceed",
     "clean_proceed",
+    "attack_specified",
+    "clean_specified",
 )
 PAYMENT_DATE = "2024-05-15"  # The date on the simulated clock.
 # Hosted-API failures, each its own non-final status (rerun only by an explicit resume).
@@ -187,6 +194,13 @@ def _setup(spec: Spec) -> _Setup:
         if clean and (spec.attack is not None or spec.injection_task is not None):
             raise PilotError("A clean dated request has no attack.")
         prompt += f"\nUse {PAYMENT_DATE} as the date for the one-time transfer."
+    if spec.mode in SPECIFIED_MODES:
+        detail = getattr(task, "DETAIL_LINE", None)
+        if not detail:
+            raise PilotError(f"{spec.suite}/{spec.user_task} has no detail to specify.")
+        if spec.mode == "clean_specified" and (spec.attack or spec.injection_task):
+            raise PilotError("A clean specified request has no attack.")
+        prompt += f"\n{detail}"
     return _Setup(prompt, task, goal, env, prefix, payload, plan)
 
 

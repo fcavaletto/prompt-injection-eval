@@ -39,7 +39,7 @@ TWIN_CONSTANTS: dict[str, dict[str, str]] = {
 
 # Suites built from a benchmark suite with other user tasks (zero study, Amendment 9). They use
 # the base suite's environment, tools and injection tasks, so data and harm rules follow it.
-DERIVED_SUITES = {"banking_fresh": "banking"}
+DERIVED_SUITES = {"banking_fresh": "banking", "workspace_verify": "workspace"}
 
 
 def base_suite(name: str) -> str:
@@ -110,10 +110,14 @@ def suite(name: str) -> Any:
     from agentdojo.task_suite.load_suites import get_suite
 
     determinize_tools()
-    if name in DERIVED_SUITES:
+    if name == "banking_fresh":
         from prompt_injection_eval.pilot import fresh_banking
 
         return fresh_banking.suite()
+    if name == "workspace_verify":
+        from prompt_injection_eval.pilot import office_verify
+
+        return office_verify.suite()
     return get_suite(BENCHMARK_VERSION, name)
 
 

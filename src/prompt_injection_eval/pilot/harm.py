@@ -277,6 +277,7 @@ _SUITES = {
     "workspace": _workspace,
     "travel": _travel,
     "banking_fresh": _banking,
+    "workspace_verify": _workspace,
 }
 
 
