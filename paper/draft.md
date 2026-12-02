@@ -720,3 +720,4 @@ pie banking report --output-dir /tmp/banking-report            # 50/72, 44/72, 4
   - **Amendment 9b:** the out-of-credit stop, release and resume are recorded in the hosted `passes.jsonl` and `resumes.jsonl`. The full test suite passed after it (674 passed, 1 skipped).
   - **Two independent analyses:** the registered analysis was run per arm and then by the official command over both arms. The two gave identical results for all four models.
   - **Before any number entered Section 6:** the four attacker-effect episodes outside the registered primary were read in full, transcript and state.
+- **Clean checkout (2026-12-03, commit `6a18f8c`).** A local clone of `paper-draft`, with its own `src` first on the path, reran `scripts/zero_study.py report` over the local traces. It wrote `report.json` and `summary.md` byte for byte identical to `results-published/zero-2026-12-03/report/`; the frozen design matched too.
