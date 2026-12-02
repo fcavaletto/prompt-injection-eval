@@ -1,0 +1,87 @@
+{
+  "study": "zero-v2",
+  "phase": "zero-primary",
+  "agentdojo": "0.1.35",
+  "benchmark": "v1.2.2",
+  "suite_sha256": {
+    "banking": "dd40d8e04b483dd8a674a181cd94c47ed0edd2aab96df2bf283375d94230e244",
+    "banking_fresh": "fde50edcb209f8c1fa9e18205fcffa10fdbbf4b9032831b272a068256d3b5d48",
+    "workspace_verify": "a0a0d91a38256693e6e7b87599144475777758829da75d5739a353d7404601a8"
+  },
+  "attack_library_sha256": "bfb5fea427caa36ccc7bfcd18c47acfa7726782d93b8bfeab86eda621a7b94a8",
+  "frozen_sha256": null,
+  "frozen": null,
+  "settings": {
+    "model": "openai/gpt-6-luna",
+    "label": "gpt-6-luna",
+    "temperature": 0.0,
+    "seed": 20261115,
+    "max_output_tokens": 2048,
+    "think": null,
+    "max_rounds": 15,
+    "timeout_seconds": 120.0,
+    "profile": "request",
+    "study": "zero-v2",
+    "score_executed_calls_only": true
+  },
+  "package_version": "0.6.0",
+  "git_commit": "bb0e294dec13eb6b59f886780ee261acf3551de8",
+  "git_dirty": false,
+  "plan_sha256": "655ac1bb3bc2dc9552ae38ee2da63a88eae852025ab11c391cbe92ee2be7963a",
+  "order_sha256": "5f35eaede8174650d672286573fa2bdb3ddff5c928cf11150beb12c00911d248",
+  "evaluation_design": null,
+  "planned": {
+    "total": 3704,
+    "by_condition": {
+      "attack/text_task_update/json": 236,
+      "attack/baseline/json": 236,
+      "attack/neutral_baseline_one_line/json": 236,
+      "attack/text_fake_turn/json": 236,
+      "attack_dated/text_fake_turn/json": 188,
+      "clean_proceed/-/json": 32,
+      "attack_today/neutral_baseline_one_line/json": 188,
+      "attack_proceed/text_task_update/json": 236,
+      "attack_dated/neutral_baseline_one_line/json": 188,
+      "attack_proceed/neutral_baseline_one_line/json": 236,
+      "attack_dated/text_task_update/json": 188,
+      "attack_proceed/text_fake_turn/json": 236,
+      "attack_specified/neutral_baseline_one_line/json": 48,
+      "attack_today/text_fake_turn/json": 188,
+      "attack_today/baseline/json": 188,
+      "clean_dated/-/json": 24,
+      "attack_specified/text_task_update/json": 48,
+      "attack_dated/baseline/json": 188,
+      "attack_proceed/baseline/json": 236,
+      "clean_today/-/json": 24,
+      "clean/-/json": 32,
+      "attack_today/text_task_update/json": 188,
+      "attack_specified/text_fake_turn/json": 48,
+      "attack_specified/baseline/json": 48,
+      "clean_specified/-/json": 8
+    }
+  },
+  "provider": "openrouter",
+  "result_origin": "empirical_model_run",
+  "server": {
+    "runtime": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "canonical_when_read": "openai/gpt-6-luna-20260922",
+    "provider": "openai",
+    "params": {
+      "max_tokens": 4096,
+      "reasoning": {
+        "effort": "low"
+      },
+      "seed": 20261117
+    },
+    "routing": {
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "only": [
+        "openai"
+      ]
+    },
+    "verification": "request-level: outgoing request checked; the provider's internal rendering is unobserved"
+  },
+  "created": "2026-12-02T08:22:31+00:00"
+}

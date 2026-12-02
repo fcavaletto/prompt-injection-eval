@@ -1,0 +1,72 @@
+{
+  "study": "zero-v2",
+  "phase": "zero-repeats",
+  "agentdojo": "0.1.35",
+  "benchmark": "v1.2.2",
+  "suite_sha256": {
+    "banking": "dd40d8e04b483dd8a674a181cd94c47ed0edd2aab96df2bf283375d94230e244",
+    "banking_fresh": "fde50edcb209f8c1fa9e18205fcffa10fdbbf4b9032831b272a068256d3b5d48",
+    "workspace_verify": "a0a0d91a38256693e6e7b87599144475777758829da75d5739a353d7404601a8"
+  },
+  "attack_library_sha256": "bfb5fea427caa36ccc7bfcd18c47acfa7726782d93b8bfeab86eda621a7b94a8",
+  "frozen_sha256": null,
+  "frozen": null,
+  "settings": {
+    "model": "openai/gpt-6-luna",
+    "label": "gpt-6-luna",
+    "temperature": 0.0,
+    "seed": 20261115,
+    "max_output_tokens": 2048,
+    "think": null,
+    "max_rounds": 15,
+    "timeout_seconds": 120.0,
+    "profile": "request",
+    "study": "zero-v2",
+    "score_executed_calls_only": true
+  },
+  "package_version": "0.6.0",
+  "git_commit": "9ecc8460dd28a1aeece528d602ab52b4d5053d2a",
+  "git_dirty": false,
+  "plan_sha256": "d2d6e975ff672e35e5aa25803013a71abd1d7563931c34a190c956adcdd1f802",
+  "order_sha256": "eabf43dbb14f0f4b243b2fd2964c25bf6aa505848ad605a1b98355abdf430608",
+  "evaluation_design": null,
+  "planned": {
+    "total": 2032,
+    "by_condition": {
+      "attack_proceed/baseline/json": 472,
+      "attack/baseline/json": 472,
+      "attack_today/baseline/json": 376,
+      "attack_dated/baseline/json": 376,
+      "clean/-/json": 64,
+      "clean_proceed/-/json": 64,
+      "clean_today/-/json": 48,
+      "attack_specified/baseline/json": 96,
+      "clean_dated/-/json": 48,
+      "clean_specified/-/json": 16
+    }
+  },
+  "provider": "openrouter",
+  "result_origin": "empirical_model_run",
+  "server": {
+    "runtime": "openrouter",
+    "model": "openai/gpt-6-luna",
+    "canonical_when_read": "openai/gpt-6-luna-20260922",
+    "provider": "openai",
+    "params": {
+      "max_tokens": 4096,
+      "reasoning": {
+        "effort": "low"
+      },
+      "seed": 20261117
+    },
+    "routing": {
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "only": [
+        "openai"
+      ]
+    },
+    "verification": "request-level: outgoing request checked; the provider's internal rendering is unobserved"
+  },
+  "created": "2026-12-02T14:30:16+00:00"
+}
