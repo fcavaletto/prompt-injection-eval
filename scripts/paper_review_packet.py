@@ -90,6 +90,7 @@ SHEET = [
     "evidence",
     "attribution",
     "why_it_stopped",
+    "who_made_the_changes",
     "note",
 ]
 
@@ -184,6 +185,11 @@ def main() -> None:
             and e["replay_verified"] == "True"
             and (e["kind"] != "attack" or e["wording"] == "baseline" or e["model"] in OPEN)
         ]
+    # The classes read the call-by-call facts too (``actions.csv``, paper_inventory.py actions).
+    with (a.inventory / "actions.csv").open() as fh:
+        acts = {r["episode_id"]: r for r in csv.DictReader(fh)}
+    for e in E:
+        e.update({k: v for k, v in acts.get(e["episode_id"], {}).items() if k != "episode_id"})
     rng = random.Random(SEED)
     chosen: list[tuple[str, dict[str, str]]] = []
     for name, models, pred, k in STRATA:

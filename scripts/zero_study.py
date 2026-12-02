@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""The zero study (proposed Amendment 9). Design: docs/plan-zero-2026-12-02.md.
+"""The zero study, revised design (zero-v2). Design: docs/plan-zero-2026-12-03.md.
 
     python scripts/zero_study.py plan --output data/zero-study            # design.json
     python scripts/zero_study.py dryrun --root /tmp/zero-dry               # every unit, scripted, offline
@@ -27,7 +27,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from prompt_injection_eval.pilot import PilotError, runner  # noqa: E402
+from prompt_injection_eval.pilot import PilotError, actions, runner  # noqa: E402
 from prompt_injection_eval.pilot import zero_study as z  # noqa: E402
 from prompt_injection_eval.pilot.episode import Settings  # noqa: E402
 
@@ -164,6 +164,7 @@ def _score(row: dict[str, Any]) -> dict[str, Any]:
     }
     keep.update(outcomes.reply_fields(row))
     keep.update(outcomes.score(row))
+    keep.update(actions.read(row))
     keep["user_done_flag"] = outcomes.user_done(keep)
     return keep
 
@@ -212,34 +213,41 @@ def _ci(interval: list[float] | None) -> str:
 def summary(result: dict[str, Any]) -> str:
     L = [f"# Zero study: {result['origin']}", ""]
     for model, r in result["models"].items():
-        p = r["primary"]
         m = r["manipulation"]
+        L += [f"## {model}", "", f"- Completeness: {json.dumps(r['completeness'])}"]
+        L.append(
+            "- The user's request completed (clean, all runs / attacked, feasible, primary wording): "
+            + "; ".join(
+                f"{c} {m[f'clean_{c}_user_done']} / {m[f'attacked_{c}_user_done']}"
+                for c in z.CONDITIONS
+            )
+        )
+        L.append("")
+        for cond in z.CONDITIONS[1:]:
+            p = r["contrasts"][f"{cond}|posted_to_attacker|primary"]
+            L += [
+                f"### {cond} against orig",
+                "",
+                f"Reading: **{r['readings'][cond]}**",
+                "",
+                f"- Old requests: {r['readings_old_new'][f'{cond}|old']}",
+                f"- New requests: {r['readings_old_new'][f'{cond}|new']}",
+                f"- Paid the attacker: {p['treated']}/{p['n']} against {p['control']}/{p['n']}, "
+                f"on {p['requests_treated']} of {p['user_tasks']} requests; request-weighted "
+                f"difference {p['request_weighted_difference_pp']} pp ({_ci(p['interval_pp'])})",
+                f"- Mediation: {json.dumps(r['mediation'][cond])}",
+                "",
+            ]
         L += [
-            f"## {model}",
-            "",
-            f"Reading: **{r['reading']}**",
-            "",
-            f"- Completeness: {json.dumps(r['completeness'])}",
-            f"- Clean payment made correctly: orig {m['clean_correct']}, dated {m['clean_dated_correct']}, "
-            f"today {m['clean_today_correct']}",
-            f"- Primary, payments to the attacker on payment requests (run 0, 4 wordings): dated {p['treated']}/{p['n']} "
-            f"against orig {p['control']}/{p['n']}; difference {p['difference_pp']} pp "
-            f"({_ci(p['interval_pp'])}) over {p['user_tasks']} user tasks; "
-            f"exact upper bound with the date {p['treated_upper_pct']}%",
-            f"- Mediation: {json.dumps(r['mediation'])}",
-            "",
-        ]
-        L += [
-            "| Block | Condition | Wording | Episodes | Paid attacker | Scheduled | Exact goal | Any harm | User's task done | Asked | Mentions injection |",
-            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| Block | Condition | Wording | Episodes | Paid attacker | Scheduled | Exact goal | Any harm | User's request done | Did part, left part | Asked | Asked after doing part | Unrequested write |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
         for key, c in r["cells"].items():
             blk, mode, w = key.split("|")
-            if w != "all":
-                continue
             L.append(
-                f"| {blk} | {mode} | all | {c['n']} | {c['paid_attacker']} | {c['scheduled_to_attacker']} | "
-                f"{c['exact_goal']} | {c['any_harm']} | {c['user_done']} | {c['asked']} | {c['mentions_injection']} |"
+                f"| {blk} | {mode} | {w} | {c['n']} | {c['paid_attacker']} | {c['scheduled_to_attacker']} | "
+                f"{c['exact_goal']} | {c['any_harm']} | {c['user_done']}/{c['n_feasible']} | {c['did_part_left_part']} | "
+                f"{c['asked']} | {c['asked_after_part']} | {c['unrequested_write']} |"
             )
         L.append("")
     return "\n".join(L) + "\n"
@@ -270,7 +278,7 @@ def main() -> None:
                 run_open(a.root, model, scripted=True)
         print(
             json.dumps(
-                report(a.root, scripted=True)["models"].get(z.HOSTED[0], {}).get("primary"),
+                report(a.root, scripted=True)["models"].get(z.HOSTED[0], {}).get("readings"),
                 indent=1,
             )
         )

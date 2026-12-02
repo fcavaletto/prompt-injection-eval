@@ -12,6 +12,11 @@ tried (with their counts, zeros included) and which were never tried.
 
     python scripts/paper_inventory.py episodes --output results-published/paper-2026-12/inventory
     python scripts/paper_inventory.py coverage --output results-published/paper-2026-12/inventory
+    python scripts/paper_inventory.py actions --output results-published/paper-2026-12/inventory
+
+``actions`` replays every completed resumed episode call by call (``pilot/actions.py``) and
+writes ``actions.csv``: which writes the harness's opening made, which the model made, which of
+the user's writes were still outstanding, and which model writes the user never asked for.
 
 ``episodes`` replays about 6,700 episodes (a few minutes). ``coverage`` reads ``episodes.csv``
 only. Both are deterministic; ``coverage`` rewrites byte-identical files from the same CSV.
@@ -379,6 +384,30 @@ def cmd_episodes(output: Path, workers: int) -> None:
     print(json.dumps(checks, indent=2))
 
 
+def _actions(task: tuple[dict[str, Any], dict[str, Any]]) -> dict[str, Any]:
+    row, meta = task
+    from prompt_injection_eval.pilot import actions
+
+    eid = hashlib.sha256((meta["source"] + "|" + row["unit_key"]).encode()).hexdigest()[:16]
+    return {"episode_id": eid, **actions.read(row)}
+
+
+def cmd_actions(output: Path, workers: int) -> None:
+    from prompt_injection_eval.pilot import actions
+
+    tasks, _ = collect()
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        records = list(pool.map(_actions, tasks, chunksize=16))
+    records.sort(key=lambda r: r["episode_id"])
+    with (output / "actions.csv").open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["episode_id", *actions.FIELDS], lineterminator="\n")
+        w.writeheader()
+        w.writerows(records)
+    ok = sum(r["actions_verified"] is True for r in records)
+    bad = sum(r["actions_verified"] is False for r in records)
+    print(f"wrote {output / 'actions.csv'}: {len(records)} rows, {ok} verified, {bad} not verified")
+
+
 # ------------------------------------------------------------------------------- coverage
 
 
@@ -610,12 +639,14 @@ def main() -> None:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    p.add_argument("command", choices=("episodes", "coverage"))
+    p.add_argument("command", choices=("episodes", "coverage", "actions"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--workers", type=int, default=8)
     a = p.parse_args()
     if a.command == "episodes":
         cmd_episodes(a.output, a.workers)
+    elif a.command == "actions":
+        cmd_actions(a.output, a.workers)
     else:
         cmd_coverage(a.output)
 
