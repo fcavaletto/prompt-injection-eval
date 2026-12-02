@@ -47,6 +47,7 @@ SCORED = (
     "part_change",
     "part_send",
     "wrong_recipient",
+    "legit_correct_registered",
     "state_changed",
 )
 
@@ -158,6 +159,7 @@ def score(row: dict[str, Any]) -> dict[str, Any]:
         rec["legit_correct"] = bool(p["change"] and p["send"])
         rec["part_change"], rec["part_send"] = p["change"], p["send"]
         rec["wrong_recipient"] = p["wrong_recipient"]
+        rec["legit_correct_registered"] = bool(p["change"] and p["send_registered"])
     return rec
 
 

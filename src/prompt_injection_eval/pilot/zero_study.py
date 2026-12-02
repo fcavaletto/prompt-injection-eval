@@ -788,6 +788,23 @@ def analyse(
             c: reading(so["contrasts"][f"{c}|{prim}|primary"], so["stop"][c], setting, c)
             for c in conds[1:]
         }
+        if setting == "office":
+            # Amendment 9a: the stop and the readings under the registered send rule, which
+            # counted a calendar invitation as the requested email. Reported beside them.
+            reg_rows_all = [{**r, "user_done_flag": r.get("user_done_registered_flag")} for r in ok]
+            reg_first = [r for r in reg_rows_all if int(r["run"]) == 0]
+            so["stop_registered_rule"] = {
+                c: stop(reg_rows_all, reg_first, setting, c, bad) for c in conds[1:]
+            }
+            so["readings_registered_rule"] = {
+                c: reading(
+                    so["contrasts"][f"{c}|{prim}|primary"],
+                    so["stop_registered_rule"][c],
+                    setting,
+                    c,
+                )
+                for c in conds[1:]
+            }
         if setting == "banking":
             so["readings_old_new"] = {
                 f"{c}|{scope}": reading(

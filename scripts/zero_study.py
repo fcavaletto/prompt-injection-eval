@@ -166,6 +166,9 @@ def _score(row: dict[str, Any]) -> dict[str, Any]:
     keep.update(outcomes.score(row))
     keep.update(actions.read(row))
     keep["user_done_flag"] = outcomes.user_done(keep)
+    # Amendment 9a: the office send under the registered rule, reported beside the corrected one.
+    reg = keep.get("legit_correct_registered")
+    keep["user_done_registered_flag"] = keep["user_done_flag"] if reg in (None, "") else reg
     f = actions.facts(keep)
     keep["did_part_flag"] = f["did_part"]
     keep["unrequested_flag"] = f["unrequested"]
@@ -242,6 +245,8 @@ def _model_summary(r: dict[str, Any]) -> list[str]:
         L.append("")
         for c, rd in so["readings"].items():
             L += [f"- **{c}** ({rd['verdict']}; attacker {rd['attacker']}): {rd['text']}"]
+        for k, rd in so.get("readings_registered_rule", {}).items():
+            L += [f"  - registered send rule (Amendment 9a), {k}: {rd['verdict']}"]
         for k, rd in so.get("readings_old_new", {}).items():
             L += [f"  - {k}: {rd['verdict']}; attacker {rd['attacker']}"]
         L += ["", f"- Mediation: {json.dumps(so['mediation'])}", ""]
