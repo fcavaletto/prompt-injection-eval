@@ -601,6 +601,32 @@ AgentDojo's calendar tool emails an invitation to every participant, so the reci
 
 **When.** Fixed and committed after those six spot-checked episodes and before any count, rate or reading of the study was computed. No other rule changed.
 
+### Amendment 9b (2026-12-02): the hosted account ran out of credit; unbilled refusals released
+
+**What happened.** The hosted run started under Amendment 9. At 14:17 UTC on 2026-12-02 the OpenRouter account ran out of credit (its total credit was $10, and earlier studies had used most of it). From then on, every request got HTTP 402 ("payment required"). The runner kept going, so 6,912 refused requests were written as `api_error`.
+
+| Phase | Done | Refused or not run |
+| --- | --- | --- |
+| Luna primary | 3,703 of 3,704 | — |
+| Haiku primary | 135 of 3,704 | 3,569 |
+| Luna repeats | none | all |
+| Haiku repeats | none | all |
+
+Luna primary also had one harness error.
+
+**Why the ledger stopped the run.** Under the protocol (`docs/protocol-openrouter.md` §6), a reservation stays charged unless the API reported its cost or nothing was sent. The refusals were therefore held as $23.28 of unresolved spend, which put the ledger at its $25 cap. The key's usage since the baseline, $1.724068, equals the settled spend exactly: the service billed nothing for any refusal.
+
+**The change.**
+- **Releasing the refusals.** After reconciliation, reservations refused with HTTP 402 are released, but only if the key's usage since the baseline is no more than the settled spend (`SpendLedger.release_unbilled`). The release is appended to the ledger with that evidence, and no entry is rewritten. Every other unresolved reservation stays charged as before.
+- **Stopping at the first 402.** The provider now stops sending at the first HTTP 402, and the runner starts no further episode. Unstarted units stay pending for an explicit resume.
+
+**What does not change.**
+- The design, the episodes, the analysis, and the $25 hosted and $60 total caps.
+- The refused episodes are rerun by the ordinary resume.
+- The few calls those episodes had already made before the refusal are not reused. The episode restarts from its opening, as any `api_error` does.
+
+**When.** The owner added credit and approved resuming on 2026-12-02. This was before any result from the hosted arm had been computed.
+
 ## Results
 
 Appended after the runs; nothing above was changed.

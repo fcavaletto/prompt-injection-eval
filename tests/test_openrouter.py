@@ -481,3 +481,49 @@ def test_a_passing_calibration_then_the_screen_with_matched_reporting(tmp_path: 
         "F2",
         "F3",
     ]
+
+
+# Out of credit (Amendment 9b) -----------------------------------------------------------
+
+
+def _out_of_credit(request: httpx.Request) -> httpx.Response:
+    return httpx.Response(402, json={"error": {"code": 402, "message": "Insufficient credits"}})
+
+
+def test_an_out_of_credit_refusal_stops_all_further_sending(tmp_path: Path) -> None:
+    api = Api(_out_of_credit)
+    p = _provider(api, tmp_path / "l.jsonl")
+    assert p.generate(_request()).error_type == "http_status"
+    assert p.stop_reason and "402" in p.stop_reason
+    # Held as unresolved until reconciliation, as every HTTP error is.
+    assert p.ledger.state()["unresolved_usd"] > 0
+    second = p.generate(_request())
+    assert second.error_type == "stopped" and api.chat_requests == 1
+    assert p.ledger.calls == 1
+
+
+def test_unbilled_refusals_are_released_only_when_the_key_shows_no_charge(
+    tmp_path: Path,
+) -> None:
+    replies = iter([httpx.Response(200, json=_ok(cost=0.0001)), _out_of_credit(None)])  # type: ignore[arg-type]
+    api = Api(lambda r: next(replies), limit=5.0)
+    path = tmp_path / "l.jsonl"
+    p = _provider(api, path)
+    assert p.preflight() == []
+    p.generate(_request())
+    p.generate(_request())
+    reason = "no reported cost (HTTP 402)"
+    used = p.reconcile()["key_usage_since_baseline"]
+
+    # Usage beyond the settled cost: something unresolved may have been billed. Keep it.
+    kept = p.ledger.release_unbilled(used + 0.01, reason)
+    assert kept["released"] == 0 and p.ledger.state()["unresolved_usd"] > 0
+
+    out = p.ledger.release_unbilled(used, reason)
+    assert out["matching"] == out["released"] == 1 and out["released_usd"] > 0
+    assert p.ledger.committed() == pytest.approx(0.0001)
+    p.ledger.close()
+    # The release survives a restart.
+    again = SpendLedger(path, 5.0, 100)
+    assert again.state()["unresolved_usd"] == 0 and again.spent == pytest.approx(0.0001)
+    again.close()

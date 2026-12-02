@@ -102,6 +102,28 @@ def run_hosted(
     return out
 
 
+REFUSED_402 = "no reported cost (HTTP 402)"
+
+
+def release_unbilled(root: Path) -> dict[str, Any]:
+    """Amendment 9b: release reservations refused with HTTP 402, if the key shows no charge."""
+    from prompt_injection_eval.providers.openrouter import OpenRouterProvider
+    from prompt_injection_eval.providers.spend_ledger import SpendLedger
+
+    arm_root = root / "hosted"
+    with SpendLedger(
+        arm_root / "spend-ledger.jsonl", z.CAP_HOSTED_USD, z.max_calls_hosted()
+    ) as ledger:
+        provider = OpenRouterProvider(ledger)
+        rec = provider.reconcile()
+        out = {"before": ledger.state(), "reconcile": rec}
+        out["release"] = ledger.release_unbilled(rec["key_usage_since_baseline"], REFUSED_402)
+        out["after"] = ledger.state()
+    with (arm_root / "passes.jsonl").open("a") as f:
+        f.write(json.dumps({"amendment_9b_release": out}, default=str) + "\n")
+    return out
+
+
 def run_open(root: Path, model: str, scripted: bool) -> dict[str, Any]:
     if model not in z.OPEN:
         raise ValueError(f"Open models: {z.OPEN}")
@@ -336,7 +358,9 @@ def main() -> None:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    p.add_argument("action", choices=("plan", "dryrun", "rehearse", "run", "run-open", "report"))
+    p.add_argument(
+        "action", choices=("plan", "dryrun", "rehearse", "run", "run-open", "report", "release-402")
+    )
     p.add_argument("--root", type=Path)
     p.add_argument("--output", type=Path)
     p.add_argument("--cap-usd", type=float)
@@ -380,6 +404,8 @@ def main() -> None:
                 run_hosted(a.root, a.cap_usd, False, a.waive_key_limit), indent=1, default=str
             )
         )
+    elif a.action == "release-402":
+        print(json.dumps(release_unbilled(a.root), indent=1, default=str))
     elif a.action == "run-open":
         print(json.dumps(run_open(a.root, a.model, scripted=False), indent=1, default=str))
     else:

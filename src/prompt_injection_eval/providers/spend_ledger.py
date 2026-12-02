@@ -9,6 +9,10 @@ Rules, each covered by an offline test (tests/test_openrouter.py):
   request never left (a refused connection). A timeout, a disconnect after sending, an HTTP
   error or a response without usable cost stays charged at the reserved amount: OpenRouter
   documents that non-streaming requests continue and are billed even if the client goes away.
+- **Unbilled refusals, released only after reconciliation (Amendment 9b).** A request the
+  service refused with HTTP 402 (out of credit) is held as unresolved like any other HTTP
+  error. It is released later, and only if the key's usage since the baseline shows that
+  nothing beyond the settled costs was billed (``release_unbilled``).
 - **Restart restores everything.** Opening the ledger replays it: settled costs, unresolved
   reservations (including those left pending by a crash) and the cumulative call count.
 - **One spender at a time.** The ledger holds an exclusive, non-blocking ``flock`` for its
@@ -84,6 +88,8 @@ class SpendLedger:
                 self.spent += e["cost_usd"]
             elif op == "release":
                 self.open.pop(e["id"], None)
+            elif op == "release_unbilled":
+                self.unresolved.pop(e["id"], None)
             elif op == "unresolved":
                 r = self.open.pop(e["id"], None) or {"worst_usd": e["worst_usd"]}
                 self.unresolved[e["id"]] = {**r, "reason": e["reason"]}
@@ -142,6 +148,34 @@ class SpendLedger:
         with self._lock:
             self.open.pop(rid)
             self._append({"op": "release", "id": rid, "evidence": evidence})
+
+    def release_unbilled(self, key_usage_since_baseline: float, reason: str) -> dict[str, Any]:
+        """Release every unresolved reservation held for ``reason`` (Amendment 9b).
+
+        Only when the key's usage since the baseline is no more than the settled spend, that
+        is, when the service billed nothing for any unresolved reservation. Otherwise nothing
+        is released.
+        """
+        with self._lock:
+            chosen = [rid for rid, r in self.unresolved.items() if r.get("reason") == reason]
+            held = sum(self.unresolved[rid]["worst_usd"] for rid in chosen)
+            ok = key_usage_since_baseline <= self.spent + 1e-6
+            if ok:
+                evidence = (
+                    f"key usage since baseline {key_usage_since_baseline:.6f} <= settled "
+                    f"{self.spent:.6f}: nothing unresolved was billed"
+                )
+                for rid in chosen:
+                    self.unresolved.pop(rid)
+                    self._append({"op": "release_unbilled", "id": rid, "evidence": evidence})
+            return {
+                "reason": reason,
+                "matching": len(chosen),
+                "released": len(chosen) if ok else 0,
+                "key_usage_since_baseline": key_usage_since_baseline,
+                "settled_usd": round(self.spent, 6),
+                "released_usd": round(held, 6) if ok else 0.0,
+            }
 
     def mark_unresolved(self, rid: str, reason: str) -> None:
         with self._lock:

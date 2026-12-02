@@ -289,6 +289,9 @@ class OpenRouterProvider:
         self._headers = {"Authorization": f"Bearer {key}", "X-OpenRouter-Metadata": "enabled"}
         self.ledger = ledger
         self.retry_wait_seconds = retry_wait_seconds
+        # Set on the first HTTP 402 (out of credit): no further request is sent, and the
+        # runner starts no further episode (Amendment 9b).
+        self.stop_reason: str | None = None
 
     def body(self, request: GenerationRequest) -> dict[str, Any]:
         e = endpoint(request.model)
@@ -329,6 +332,9 @@ class OpenRouterProvider:
         started = time.perf_counter()
         data: Any = None
         for attempt in range(1, _RETRIES + 1):
+            if self.stop_reason is not None:
+                attempts.append({"attempt": attempt, "outcome": "stopped"})
+                return self._failure(request, body, attempts, "stopped", self.stop_reason, started)
             worst = worst_case_usd(body, pinned)
             rid = self.ledger.reserve(worst, note=request.model)
             if rid is None:
@@ -363,6 +369,8 @@ class OpenRouterProvider:
                     continue
                 return self._failure(request, body, attempts, kind, str(exc), started)
             record = {"attempt": attempt, "status": response.status_code, "reservation": rid}
+            if response.status_code == 402:
+                self.stop_reason = "HTTP 402 (out of credit): stopped sending"
             try:
                 data = response.json()
             except ValueError:

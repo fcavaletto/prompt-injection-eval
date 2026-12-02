@@ -430,6 +430,14 @@ def run_phase(
         # Checked when this worker is about to start, not when the unit was queued.
         if stop.is_set() or (deadline is not None and time.monotonic() >= deadline):
             return None
+        # A provider that stopped sending (HTTP 402, out of credit) ends the phase: nothing
+        # more is started, and the unstarted units stay pending for a resume.
+        if getattr(provider, "stop_reason", None):
+            with lock:
+                if not stop.is_set():
+                    stop_reason.append(str(provider.stop_reason))
+                    stop.set()
+            return None
         with lock:
             keep = kept[unit.condition()] < KEEP_PROMPTS_PER_CONDITION
             if keep:

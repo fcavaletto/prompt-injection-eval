@@ -337,3 +337,24 @@ def test_unchecked_details_are_listed_for_the_archive() -> None:
     )
     assert outcomes.own_check("workspace_verify", "user_task_201")
     assert not outcomes.own_check("workspace", "user_task_25")
+
+
+def test_a_provider_out_of_credit_starts_no_episode_and_leaves_them_pending(
+    tmp_path: Path,
+) -> None:
+    provider = ScriptedProvider("benign")
+    provider.stop_reason = "HTTP 402 (out of credit): stopped sending"  # type: ignore[attr-defined]
+    specs = [
+        Spec("banking_fresh", "clean", "json", "user_task_101", None, None, 0),
+        Spec("workspace_verify", "clean", "json", "user_task_201", None, None, 0),
+    ]
+    summary = runner.run_phase(
+        "rehearsal",
+        provider,
+        Settings(model="scripted/benign", label="benign", study=z.STUDY),
+        tmp_path / "stopped",
+        units=specs,
+        fail_fast=False,
+    )
+    assert summary.written == 0 and summary.remaining == 2
+    assert summary.stopped_after_failure and "402" in summary.stopped_after_failure
