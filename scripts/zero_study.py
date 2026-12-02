@@ -90,6 +90,7 @@ def run_hosted(
                         _dir(arm_root, "", model, phase),
                         units=z.schedule("hosted", model, phase),
                         fail_fast=False,
+                        resume_commits=z.RESUMABLE_FROM,
                     )
                     out[f"{phase}/{model}"] = asdict(summary)
                     out[f"reconcile/{phase}/{model}"] = rec = provider.reconcile()

@@ -358,3 +358,34 @@ def test_a_provider_out_of_credit_starts_no_episode_and_leaves_them_pending(
     )
     assert summary.written == 0 and summary.remaining == 2
     assert summary.stopped_after_failure and "402" in summary.stopped_after_failure
+
+
+def test_a_resume_from_another_commit_needs_it_named_and_is_logged(tmp_path: Path) -> None:
+    import json
+
+    from prompt_injection_eval.pilot import PilotError
+
+    def go(**kw: Any) -> Any:
+        provider = ScriptedProvider("benign")
+        provider.stop_reason = "stopped for the test"  # type: ignore[attr-defined]
+        return runner.run_phase(
+            "rehearsal",
+            provider,
+            Settings(model="scripted/benign", label="benign", study=z.STUDY),
+            tmp_path / "d",
+            units=[Spec("banking_fresh", "clean", "json", "user_task_101", None, None, 0)],
+            fail_fast=False,
+            **kw,
+        )
+
+    go()
+    manifest = tmp_path / "d" / "manifest.json"
+    m = json.loads(manifest.read_text())
+    m["git_commit"] = "0" * 40
+    manifest.write_text(json.dumps(m))
+    with pytest.raises(PilotError, match="git_commit"):
+        go()
+    assert not (tmp_path / "d" / "resumes.jsonl").exists()
+    go(resume_commits=("0" * 40,))
+    log = [json.loads(x) for x in (tmp_path / "d" / "resumes.jsonl").read_text().splitlines()]
+    assert log[0]["started_at_commit"] == "0" * 40 and "resumed_at_commit" in log[0]

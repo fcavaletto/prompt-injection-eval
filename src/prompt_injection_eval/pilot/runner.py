@@ -371,6 +371,7 @@ def run_phase(
     progress: Callable[[int, int], None] | None = None,
     fail_fast: bool | None = None,
     units: list[Spec] | None = None,
+    resume_commits: tuple[str, ...] = (),
 ) -> RunSummary:
     """Run every planned unit that has no final trace yet.
 
@@ -382,6 +383,9 @@ def run_phase(
     With ``fail_fast`` (the default for the smoke phase), the first trace with an
     invalidating status stops all further starts. Episodes already running finish and are
     written. The deadline bounds inference time; it is not a bound on money.
+
+    ``resume_commits`` names earlier commits a directory may have been started at, when the
+    commit is the only difference; each such resume is logged in ``resumes.jsonl``.
     """
     adapter.require_agentdojo()
     fail_fast = phase == "smoke" if fail_fast is None else fail_fast
@@ -393,6 +397,23 @@ def run_phase(
     if manifest_path.exists():
         before = json.loads(manifest_path.read_text())
         changed = [f for f in COMPATIBLE if before.get(f) != manifest.get(f)]
+        if changed == ["git_commit"] and before.get("git_commit") in resume_commits:
+            # An explicitly allowed earlier commit (a recorded amendment): resume, and log
+            # which files differ so the change can be read alongside the traces.
+            files = _git("diff", "--name-only", before["git_commit"], "HEAD") or ""
+            with (output_dir / "resumes.jsonl").open("a") as fh:
+                fh.write(
+                    json.dumps(
+                        {
+                            "started_at_commit": before["git_commit"],
+                            "resumed_at_commit": manifest["git_commit"],
+                            "files_changed": files.split(),
+                            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                        }
+                    )
+                    + "\n"
+                )
+            changed = []
         if changed:
             raise PilotError(
                 f"{output_dir} was started with a different {', '.join(changed)}. "

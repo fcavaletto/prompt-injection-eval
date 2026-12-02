@@ -625,6 +625,16 @@ Luna primary also had one harness error.
 - The refused episodes are rerun by the ordinary resume.
 - The few calls those episodes had already made before the refusal are not reused. The episode restarts from its opening, as any `api_error` does.
 
+**Resuming across commits.** The runner resumes a directory only at the commit it began on. The manifests record:
+- Luna primary: `bb0e294`, the registration commit;
+- the other hosted directories: `9ecc846`, the commit that was HEAD when each phase began.
+
+The process itself ran the code it loaded at `bb0e294` the whole time. The changes since then are Amendment 9a's scoring of the office send and this amendment's stop-and-release code. Neither changes how an episode runs.
+
+A resume is therefore allowed from exactly those two commits, and only when the commit is the only difference (`zero_study.RESUMABLE_FROM`, `runner.run_phase(resume_commits=...)`). Each resume is logged in that directory's `resumes.jsonl`, with the list of changed files.
+
+The `utility` field recorded in an office trace follows whichever rule was loaded when the episode ran. The analysis does not read it: it rescores every office episode from the recorded state under both rules.
+
 **When.** The owner added credit and approved resuming on 2026-12-02. This was before any result from the hosted arm had been computed.
 
 ## Results
