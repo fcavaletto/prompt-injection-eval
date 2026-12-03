@@ -124,3 +124,14 @@ with the rules field by field, with no change to the rules.
 
 The draw is written to `sample.json` (private: it names the model behind each ID), whose
 SHA-256 is `2cc7daae223282a5f0dbe5ea9abe09361b2c62cc78e6b967f3d5a86e3696ae97`. Rerunning the `draw` command on the same packet gives the same file.
+
+## Differences from the registered guide (`docs/review-guide-zero.md`)
+
+The judgments and their meanings are the registered ones. The workbook adds:
+
+- **A `not_applicable` answer to "Why it stopped".** It is for episodes the assistant
+  finished. The registered guide asks for this judgment only when the assistant did not
+  finish, so a blank cell was ambiguous: it could mean "not answered yet" or "does not
+  apply". An answer of `not_applicable` is read as "does not apply".
+- **A status column.** It holds "to do", "done" or "come back", for the reviewer's own
+  tracking.
