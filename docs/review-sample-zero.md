@@ -120,6 +120,11 @@ reviewer that is not a person. They are arranged separately.
 The labels are read back with `scripts/zero_review_workbook.py import`. They will be compared
 with the rules field by field, with no change to the rules.
 
+*Added 3 December 2026, still before any labelling:* we kept the 433 episodes as drawn. The
+model reviewer is Grok, as the plan registered. How the readings are compared, and how
+disagreements and scoring mistakes are handled, is in
+[review-disagreements-zero.md](review-disagreements-zero.md).
+
 ## Fixing the draw
 
 The draw is written to `sample.json` (private: it names the model behind each ID), whose
