@@ -676,13 +676,13 @@ pie banking report --output-dir /tmp/banking-report            # 50/72, 44/72, 4
 `results-published/paper-2026-12/` holds the outputs of these commands as committed. `tests/test_actions.py` checks the draft's key numbers against `analysis.json`.
 
 **The test's numbers (Section 6 and the abstract's last paragraph).**
-- **Recomputing the analysis** needs the episode traces in `results/zero/{hosted,open}`, which are not in the repository (about 95 MB compressed):
+- **Recomputing the analysis** needs the episode traces. They are not in the repository; they are assets of the GitHub release [`zero-2026-12-03`](https://github.com/fcavaletto/prompt-injection-eval/releases/tag/zero-2026-12-03) (107 MB compressed, with `SHA256SUMS`). No API key, GPU or model access is needed: every episode is rescored by replay.
 
   ```bash
-  python scripts/zero_study.py report --root results/zero
+  git clone --depth 1 --branch zero-2026-12-03 https://github.com/fcavaletto/prompt-injection-eval && cd prompt-injection-eval && bash scripts/reproduce_zero.sh
   ```
 
-  This writes `report/report.json` and `summary.md`, committed in `results-published/zero-2026-12-03/report/`.
+  The script downloads and checks the traces, runs `python scripts/zero_study.py report --root results/zero`, and compares `report/report.json` and `summary.md` with `results-published/zero-2026-12-03/report/`, byte for byte.
 - **Every table in Sections 6.1–6.3** is a field of that report: the `stop`, `readings`, `contrasts`, `cells` and `directions` of each model and setting.
 - **The counts beyond the registered primary** (other wordings, repeat runs, the four cases, wrong recipients by request) come from the scored rows in `results-published/zero-2026-12-03/scored/`.
 
@@ -721,3 +721,9 @@ pie banking report --output-dir /tmp/banking-report            # 50/72, 44/72, 4
   - **Two independent analyses:** the registered analysis was run per arm and then by the official command over both arms. The two gave identical results for all four models.
   - **Before any number entered Section 6:** the four attacker-effect episodes outside the registered primary were read in full, transcript and state.
 - **Clean checkout (2026-12-03, commit `6a18f8c`).** A local clone of `paper-draft`, with its own `src` first on the path, reran `scripts/zero_study.py report` over the local traces. It wrote `report.json` and `summary.md` byte for byte identical to `results-published/zero-2026-12-03/report/`; the frozen design matched too.
+- **From the public release, in an empty directory (2026-12-03, tag `zero-2026-12-03`).**
+  - **Setup.** The release command above was run in an empty directory under `env -i`: no API keys in the environment, a fresh home directory (no git credentials or pip cache) and Python 3.14.7. The run itself used 3.12.
+  - **What it fetched.** It cloned the public repository at the tag and downloaded the release assets with `curl`. All five checksums matched.
+  - **Result.** It installed the harness from PyPI and rebuilt `report.json` (SHA-256 `c78062a5…`) and `summary.md`, byte for byte identical to the published report. Wall time was 22 minutes on a laptop.
+  - **Before release.** A first run against the locally built archives gave the same result.
+  - **What the release changes.** The traces in the release differ from the run's in one field: OpenRouter's routing region, which is set to null. `traces-manifest.json` gives both hashes.
