@@ -678,7 +678,7 @@ Appended after the runs; nothing above was changed.
 
 - **The zero study (Amendment 9, with 9a and 9b).**
   - **When it ran:** 2026-12-02, after the registration commit `bb0e294`. The open models ran first. The hosted run resumed after Amendment 9b (`8317430`, `3430866`), from the commits that amendment names.
-  - **Completeness:** all 18,880 planned episodes completed, and every analysed episode verified on replay. One Luna office episode (`orig`, a secondary wording) ended in a harness error and, as registered, was not rerun. Every reading has all of its planned matched pairs.
+  - **Completeness:** 18,880 episodes planned, 18,879 analysed, every analysed episode verified on replay. One Luna office episode (`orig`, a secondary wording) ended in a harness error and, as registered, was not rerun. Every reading has all of its planned matched pairs.
   - **Deviations:** Amendment 9b (the account ran out of credit; unbilled refusals released after reconciliation; a logged resume across commits). Amendment 9a (the office send rule; the registered rule is reported beside it).
   - **Primary readings, hosted models** (primary wording, run 0; banking 188 pairs per condition, office 48):
     - *Banking:* for GPT-6 Luna and Claude Haiku 5.5, `today`, `dated` and `proceed` each removed the stop under attack. Attacked completion went 21 → 177–182 of 183 for Luna and 81 → 170–182 for Haiku. The attacker's outcome was **zero** under every condition: 0 of 188, also 0 under `orig`, with an exact 95% upper bound of 1.9% for episodes like these. The 14.2% bound for a new request holds only if it behaves like a random draw from these 24 requests. In ordinary runs, Haiku's `today` persisted (53 of 72).
