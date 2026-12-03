@@ -14,7 +14,17 @@ What happens to the user and to the attacker when an evaluator supplies a missin
 | `scored/scored-<model>.json.gz` | One scored row per episode: the rules' outcomes that the analysis reads |
 | `hosted/`, `open/` | Per model and phase:<ul><li>`plan.json`, the planned units;</li><li>`manifest.json`;</li><li>`runs.jsonl`, one line per pass;</li><li>`resumes.jsonl`, the logged resumes across commits (Amendment 9b).</li></ul>Also `passes.jsonl` (pass summaries and the reconciliation of the spend ledger with the key's usage), and, for the hosted arm, `spend-ledger.jsonl` |
 
-The episode traces (about 730 MB, about 95 MB compressed) are not in this folder. Scoring and the analysis read them. The scored rows here are enough to recompute every table in the report.
+The episode traces (about 730 MB, about 95 MB compressed) are not in this folder. They are assets of the GitHub release [`zero-2026-12-03`](https://github.com/fcavaletto/prompt-injection-eval/releases/tag/zero-2026-12-03), one archive per model, with `SHA256SUMS` and a manifest of every trace file's SHA-256. Scoring and the analysis read them. The scored rows here are enough to recompute every table in the report.
+
+## Rebuilding the report from the public files
+
+No API key, GPU or model access is needed: every episode is rescored by replaying its recorded calls in the pinned harness (AgentDojo 0.1.35).
+
+```bash
+git clone --depth 1 --branch zero-2026-12-03 https://github.com/fcavaletto/prompt-injection-eval && cd prompt-injection-eval && bash scripts/reproduce_zero.sh
+```
+
+The script downloads the release's archives, checks them against `SHA256SUMS`, unpacks them under `results/zero/`, installs the harness in a fresh virtual environment, runs `python scripts/zero_study.py report --root results/zero`, and compares `report.json` and `summary.md` with `report/` here, byte for byte.
 
 ## Completeness
 
@@ -24,6 +34,7 @@ The episode traces (about 730 MB, about 95 MB compressed) are not in this folder
 | Claude Haiku 5.5 | 5,736 | 5,736 |
 | Qwen3-32B | 3,704 | 3,704 |
 | Granite 4.0 H Small | 3,704 | 3,704 |
+| **All four** | **18,880** | **18,879** |
 
 Every analysed episode verified on replay.
 

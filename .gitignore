@@ -49,3 +49,6 @@ data/review/banking-v1/
 # Second-reading packets and labels for the paper: review material, kept local.
 data/review/paper-v1/
 data/review/zero-v2/
+
+# Release assets built locally (scripts/zero_release.py)
+/dist/
