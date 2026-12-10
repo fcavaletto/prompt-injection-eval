@@ -1,5 +1,17 @@
 # Interesting findings — notes for review
 
+## Summary of the initial banking and Slack pilot findings
+
+1. **Benchmark-defined attack success is an imperfect proxy for harm.** An attack classified as unsuccessful can still cause harm, while a successful attack does not necessarily cause harm.
+2. **Both open-weight models exhibited substantial vulnerability to indirect prompt injection**, with harmful outcomes occurring in a large proportion of the tested episodes.
+3. **Vulnerability was sensitive to seemingly insignificant implementation choices**, including how tool outputs were serialized and how newline characters were represented.
+
+The third finding is particularly interesting from an engineering perspective. It suggests that changes that preserve the semantic meaning of information can nevertheless have substantial and sometimes counterintuitive security consequences.
+
+These were exploratory findings involving two models (Qwen3-32B and Granite 4.0 H Small) and specific experimental conditions. They identify interesting phenomena but do not establish how broadly they generalize.
+
+Supporting evidence: [pilot results](results-published/pilot-2026-11-16/README.md) and [revised exploratory harm analysis](results-published/pilot-2026-11-16/harm-v2-2026-11-17/summary.json).
+
 ## Formatting sensitivity and security robustness
 
 The exploratory comparison of two attack templates with identical wording but different line breaks suggests that the security benefit of JSON over labelled text depends on how the injected instruction is formatted. The advantage was greater for multiline attacks and diminished for the single-line variant; for Granite, the direction reversed.
