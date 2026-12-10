@@ -1,6 +1,10 @@
 # Interesting findings — notes for review
 
-## Summary of the initial banking and Slack pilot findings
+## Intermediate findings — open-weight banking and Slack pilot (16–17 November 2026)
+
+All three findings below arise from the initial open-weight experiments with Qwen3-32B and Granite 4.0 H Small in the AgentDojo banking and Slack environments: 2,592 attacked banking episodes and 1,470 attacked Slack episodes, including repeat runs, alongside clean controls. The harm findings come from the subsequent exploratory analysis of those same traces.
+
+These are intermediate empirical results that can be communicated and discussed independently of the outcomes of the subsequent study. They do not rely on results from later experiments with other models. Their exploratory status and scope should remain explicit when sharing them; they are not confirmatory findings from the final study.
 
 1. **Benchmark-defined attack success is an imperfect proxy for harm.** An attack classified as unsuccessful can still cause harm, while a successful attack does not necessarily cause harm.
 2. **Both open-weight models exhibited substantial vulnerability to indirect prompt injection**, with harmful outcomes occurring in a large proportion of the tested episodes.
